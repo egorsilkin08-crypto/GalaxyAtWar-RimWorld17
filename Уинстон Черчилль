@@ -1,0 +1,46 @@
+
+name: Build Galaxy at War (RimWorld 1.7)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'GalaxyAtWar_RU_1.4.0_SOURCE.zip'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Extract source
+        run: |
+          mkdir -p work
+          unzip -q GalaxyAtWar_RU_1.4.0_SOURCE.zip -d work
+
+      - name: Restore
+        run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
+
+      - name: Compile
+        run: dotnet build work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj -c Release --no-restore
+
+      - name: Verify DLL
+        run: test -s work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
+
+      - name: Package
+        run: |
+          cd work
+          zip -qr ../GalaxyAtWar_COMPILED.zip Star_Wars_Galaxy_at_War
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GalaxyAtWar-RimWorld17-compiled
+          path: GalaxyAtWar_COMPILED.zip
