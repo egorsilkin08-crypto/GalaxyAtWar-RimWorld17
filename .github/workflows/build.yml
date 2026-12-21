@@ -26,6 +26,11 @@ jobs:
           mkdir -p work
           unzip -q GalaxyAtWar_RU_1.4.0_SOURCE.zip -d work
 
+      - name: Fix meditation namespace
+        run: |
+          FILE="work/Star_Wars_Galaxy_at_War/Source/MeditationTraining.cs"
+          grep -q '^using Verse\.AI;' "$FILE" || sed -i '1i using Verse.AI;' "$FILE"
+
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
 
