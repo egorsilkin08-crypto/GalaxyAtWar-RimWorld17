@@ -1,0 +1,75 @@
+name: Build Galaxy at War 1.7.0 - Jedi + Shadow Fiend
+
+on:
+  push:
+    branches:
+      - target-selection-update
+    paths:
+      - '.github/workflows/build-jedi-shadow-trees.yml'
+
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag'
+        required: true
+        default: 'v1.7.0-jedi-shadow-trees'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download corrected source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'v1.7.0-jedi-shadow-trees' }}
+        run: |
+          gh release download "$RELEASE_TAG" \\
+            --repo "$GITHUB_REPOSITORY" \\
+            --pattern "GalaxyAtWar_RU_1.7.0_JEDI_SHADOW_TREES_CORRECTED.zip" \\
+            --dir .
+          test -s GalaxyAtWar_RU_1.7.0_JEDI_SHADOW_TREES_CORRECTED.zip
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Extract mod
+        run: |
+          mkdir -p work
+          unzip -q GalaxyAtWar_RU_1.7.0_JEDI_SHADOW_TREES_CORRECTED.zip -d work
+          test -f work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
+
+      - name: Restore dependencies
+        run: |
+          dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
+
+      - name: Build mod
+        run: |
+          dotnet build work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj \\
+            -c Release --no-restore
+
+      - name: Verify compiled DLL
+        run: |
+          test -s work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
+
+      - name: Package mod
+        run: |
+          cd work
+          zip -qr ../GalaxyAtWar_RimWorld17_JEDI_SHADOW_TREES_COMPILED.zip Star_Wars_Galaxy_at_War
+
+      - name: Upload compiled mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: GalaxyAtWar-RimWorld17-JEDI-SHADOW-TREES
+          path: GalaxyAtWar_RimWorld17_JEDI_SHADOW_TREES_COMPILED.zip
+          if-no-files-found: error
+          retention-days: 30
