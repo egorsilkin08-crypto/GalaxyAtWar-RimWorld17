@@ -1,0 +1,59 @@
+name: Build Galaxy at War 1.7.0 (Jedi + Shadow Fiend Trees)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag containing GalaxyAtWar_RU_1.7.0_JEDI_SHADOW_TREES.zip"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download complete source from Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release download "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "GalaxyAtWar_RU_1.7.0_JEDI_SHADOW_TREES.zip" \
+            --dir .
+          test -s GalaxyAtWar_RU_1.7.0_JEDI_SHADOW_TREES.zip
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Extract source
+        run: |
+          mkdir -p work
+          unzip -q GalaxyAtWar_RU_1.7.0_JEDI_SHADOW_TREES.zip -d work
+          test -f work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
+
+      - name: Restore
+        run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
+
+      - name: Build
+        run: dotnet build work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj -c Release --no-restore
+
+      - name: Verify assembly
+        run: test -s work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
+
+      - name: Package complete mod
+        run: |
+          cd work
+          zip -qr ../GalaxyAtWar_RimWorld17_1.7.0_JEDI_SHADOW_TREES_COMPILED.zip Star_Wars_Galaxy_at_War
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GalaxyAtWar-RimWorld17-1.7.0-jedi-shadow-trees
+          path: GalaxyAtWar_RimWorld17_1.7.0_JEDI_SHADOW_TREES_COMPILED.zip
+          if-no-files-found: error
