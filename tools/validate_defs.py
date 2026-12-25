@@ -73,7 +73,7 @@ if not gate_source.is_file():
     errors.append("Missing Source/HuttCartelResearchGate.cs for the Hutt Cartel research gate.")
 else:
     source_text = gate_source.read_text(encoding="utf-8")
-    for required in ('"SW_HuttCartel"', '"SW_FactionSyndicate"', "PlayerGoodwill >= 20", "ResearchManager", "AddProgress"):
+    for required in ('"SW_HuttCartel"', '"SW_FactionSyndicate"', "CanUseBlackMarketResearch", "ResearchManager", "AddProgress"):
         if required not in source_text:
             errors.append(f"Hutt Cartel research gate is missing required logic: {required}")
 
