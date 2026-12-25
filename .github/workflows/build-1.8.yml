@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   build-baseline:
-    name: Build 1.7 baseline for 1.8 feature branch
+    name: Build 1.7 baseline plus 1.8 overlays
     runs-on: ubuntu-latest
     steps:
       - name: Checkout 1.8 branch
@@ -49,11 +49,24 @@ jobs:
           mkdir -p work
           unzip -q GalaxyAtWar_RU_1.7.0_REVISED_SOURCE.zip -d work
           test -f work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
+          test -d work/Star_Wars_Galaxy_at_War/Defs
+
+      - name: Overlay 1.8 definitions
+        run: |
+          cp Defs/*.xml work/Star_Wars_Galaxy_at_War/Defs/
+          python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+          files = glob.glob("work/Star_Wars_Galaxy_at_War/Defs/*.xml")
+          for path in files:
+              ET.parse(path)
+          print(f"Validated XML syntax for {len(files)} Defs files")
+          PY
 
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
 
-      - name: Build baseline
+      - name: Build
         run: dotnet build work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj -c Release --no-restore
 
       - name: Verify assembly
@@ -61,15 +74,15 @@ jobs:
           test -s work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
           file work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
 
-      - name: Package baseline artifact
+      - name: Package 1.8 development build
         run: |
           cd work
-          zip -qr ../GalaxyAtWar_1.8_BASELINE_COMPILED.zip Star_Wars_Galaxy_at_War
+          zip -qr ../GalaxyAtWar_1.8_DEV_BUILD.zip Star_Wars_Galaxy_at_War
 
-      - name: Upload baseline artifact
+      - name: Upload development artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GalaxyAtWar-1.8-baseline
-          path: GalaxyAtWar_1.8_BASELINE_COMPILED.zip
+          name: GalaxyAtWar-1.8-development
+          path: GalaxyAtWar_1.8_DEV_BUILD.zip
           if-no-files-found: error
           retention-days: 30
