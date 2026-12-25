@@ -41,7 +41,7 @@ namespace SWGalactic
 
             // No generated Cartel faction means no black-market access.
             // At +19 and below, only this research branch is paused; progress is not reset.
-            return cartel != null && cartel.PlayerGoodwill >= 20;
+            return cartel != null && HuttCartelRules.CanUseBlackMarketResearch(cartel.PlayerGoodwill);
         }
     }
 }
