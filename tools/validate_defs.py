@@ -38,13 +38,23 @@ for path in xml_files:
         continue
     for pawn_kind in tree.getroot().iter("PawnKindDef"):
         name_node = pawn_kind.find("defName")
+        kind_name = name_node.text.strip() if name_node is not None and name_node.text else "<unnamed>"
         faction_node = pawn_kind.find("defaultFactionDef")
         if faction_node is not None and faction_node.text:
             faction = faction_node.text.strip()
             if faction not in defs:
                 errors.append(
-                    f"{path}: PawnKindDef '{name_node.text if name_node is not None else '<unnamed>'}' "
+                    f"{path}: PawnKindDef '{kind_name}' "
                     f"references missing defaultFactionDef '{faction}'"
+                )
+
+        # Do not silently ship CIS droids rendered as ordinary human pawns.
+        race_node = pawn_kind.find("race")
+        if kind_name.startswith("SW_CIS_") and race_node is not None:
+            if (race_node.text or "").strip() == "Human":
+                errors.append(
+                    f"{path}: '{kind_name}' uses race=Human; add a dedicated droid race/ThingDef "
+                    "and renderer before enabling this pawn kind in a playable faction."
                 )
 
 if errors:
