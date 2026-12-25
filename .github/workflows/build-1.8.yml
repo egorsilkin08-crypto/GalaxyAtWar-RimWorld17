@@ -54,14 +54,9 @@ jobs:
       - name: Overlay 1.8 definitions
         run: |
           cp Defs/*.xml work/Star_Wars_Galaxy_at_War/Defs/
-          python3 - <<'PY'
-          import glob
-          import xml.etree.ElementTree as ET
-          files = glob.glob("work/Star_Wars_Galaxy_at_War/Defs/*.xml")
-          for path in files:
-              ET.parse(path)
-          print(f"Validated XML syntax for {len(files)} Defs files")
-          PY
+
+      - name: Validate all XML definitions and faction references
+        run: python3 tools/validate_defs.py work/Star_Wars_Galaxy_at_War/Defs
 
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
