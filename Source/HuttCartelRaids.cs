@@ -1,7 +1,8 @@
+using System;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
-using Verse;\nusing System;
+using Verse;
 
 namespace SWGalactic
 {
@@ -23,17 +24,16 @@ namespace SWGalactic
             var harmony = new Harmony(HarmonyId);
             var expose = AccessTools.Method(typeof(GalacticGame), nameof(GalacticGame.ExposeData));
             var tick = AccessTools.Method(typeof(GalacticGame), nameof(GalacticGame.GameComponentTick));
-            var save = AccessTools.Method(typeof(HuttCartelRaids), nameof(BeforeExposeData));
-            var afterTick = AccessTools.Method(typeof(HuttCartelRaids), nameof(AfterGameComponentTick));
-
-            if (expose == null || tick == null || save == null || afterTick == null)
+            if (expose == null || tick == null)
             {
                 Log.Error("[Galaxy at War] Hutt Cartel raid system could not find required game methods.");
                 return;
             }
 
-            harmony.Patch(expose, prefix: new HarmonyMethod(save));
-            harmony.Patch(tick, postfix: new HarmonyMethod(afterTick));
+            harmony.Patch(expose, prefix: new HarmonyMethod(
+                AccessTools.Method(typeof(HuttCartelRaids), nameof(BeforeExposeData))));
+            harmony.Patch(tick, postfix: new HarmonyMethod(
+                AccessTools.Method(typeof(HuttCartelRaids), nameof(AfterGameComponentTick))));
             Log.Message("[Galaxy at War] Hutt Cartel periodic raid system connected.");
         }
 
@@ -56,7 +56,6 @@ namespace SWGalactic
                 f != null && !f.defeated && f.def?.defName == CartelFactionDef);
             if (cartel == null) return;
 
-            // A first check is delayed, avoiding an immediate attack when a new colony starts.
             if (__instance.nextHuttCartelRaid <= 0)
             {
                 __instance.nextHuttCartelRaid = now + Rand.RangeInclusive(18, 24) * GenDate.TicksPerDay;
@@ -70,7 +69,6 @@ namespace SWGalactic
                 return;
             }
 
-            // Do not attack a tiny starting colony or repeatedly punish a wiped settlement.
             int colonists = home.mapPawns.FreeColonistsCount;
             if (now < 14 * GenDate.TicksPerDay || colonists < 3)
             {
@@ -78,14 +76,35 @@ namespace SWGalactic
                 return;
             }
 
-            // Wealth and colony progression both matter. RimWorld's vanilla ResearchManager
-            // does not expose a string-key lookup; use elapsed colony age as a safe progression
-            // tier until a dedicated technology-era service is wired to the mod's real research defs.
+            // Wealth plus colony age provide a conservative progression proxy.
+            // Replace with the mod's verified tech-era service when that system is implemented.
             float wealth = home.wealthWatcher?.WealthTotal ?? 0f;
             int colonyDays = now / GenDate.TicksPerDay;
             int era = colonyDays < 45 ? 0 : colonyDays < 120 ? 1 : colonyDays < 240 ? 2 : 3;
-
             float wealthPoints = wealth * 0.035f;
             float eraCap = era == 0 ? 380f : era == 1 ? 600f : era == 2 ? 850f : 1100f;
             float points = Math.Max(180f, Math.Min(wealthPoints, eraCap));
             int band = points < 360f ? 0 : points < 650f ? 1 : 2;
+
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, home);
+            parms.faction = cartel;
+            parms.points = points;
+
+            bool launched = IncidentDefOf.RaidEnemy.Worker.TryExecute(parms);
+            __instance.nextHuttCartelRaid = now + (launched
+                ? band == 0 ? Rand.RangeInclusive(24, 34) * GenDate.TicksPerDay
+                : band == 1 ? Rand.RangeInclusive(30, 42) * GenDate.TicksPerDay
+                : Rand.RangeInclusive(38, 52) * GenDate.TicksPerDay
+                : Rand.RangeInclusive(8, 12) * GenDate.TicksPerDay);
+
+            if (launched)
+            {
+                string bandName = band == 0 ? "small" : band == 1 ? "medium" : "dangerous";
+                Messages.Message(
+                    "The Hutt Cartel has sent a " + bandName + " mercenary raid.",
+                    new LookTargets(home),
+                    MessageTypeDefOf.ThreatBig);
+            }
+        }
+    }
+}
