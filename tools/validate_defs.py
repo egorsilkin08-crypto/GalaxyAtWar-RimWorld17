@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Static validation for Galaxy at War 1.8 XML overlays.
 
-This deliberately checks only invariants that can be verified without launching RimWorld:
-XML well-formedness, duplicate Def names, and PawnKindDef faction references.
-It does not claim that game-side Def schemas or textures have been validated.
+Checks XML syntax, duplicate Def names, faction references, the CIS droid race
+safeguard, and the complete Hutt Cartel research gate contract. This does not
+replace RimWorld Def loading or in-game testing.
 """
 from pathlib import Path
 import sys
@@ -17,9 +17,11 @@ if not xml_files:
 
 defs = {}
 errors = []
+trees = []
 for path in xml_files:
     try:
         tree = ET.parse(path)
+        trees.append((path, tree))
     except ET.ParseError as exc:
         errors.append(f"{path}: malformed XML: {exc}")
         continue
@@ -31,12 +33,7 @@ for path in xml_files:
             else:
                 defs[name] = path
 
-faction_names = {name for name in defs if name.startswith("SW_Faction")}
-for path in xml_files:
-    try:
-        tree = ET.parse(path)
-    except ET.ParseError:
-        continue
+for path, tree in trees:
     for pawn_kind in tree.getroot().iter("PawnKindDef"):
         name_node = pawn_kind.find("defName")
         kind_name = name_node.text.strip() if name_node is not None and name_node.text else "<unnamed>"
@@ -44,19 +41,41 @@ for path in xml_files:
         if faction_node is not None and faction_node.text:
             faction = faction_node.text.strip()
             if faction not in defs:
-                errors.append(
-                    f"{path}: PawnKindDef '{kind_name}' "
-                    f"references missing defaultFactionDef '{faction}'"
-                )
-
-        # Do not silently ship CIS droids rendered as ordinary human pawns.
+                errors.append(f"{path}: PawnKindDef '{kind_name}' references missing defaultFactionDef '{faction}'")
         race_node = pawn_kind.find("race")
-        if kind_name.startswith("SW_CIS_") and race_node is not None:
-            if (race_node.text or "").strip() == "Human":
-                errors.append(
-                    f"{path}: '{kind_name}' uses race=Human; add a dedicated droid race/ThingDef "
-                    "and renderer before enabling this pawn kind in a playable faction."
-                )
+        if kind_name.startswith("SW_CIS_") and race_node is not None and (race_node.text or "").strip() == "Human":
+            errors.append(f"{path}: '{kind_name}' uses race=Human; add a dedicated droid race/ThingDef and renderer.")
+
+hutt_projects = {name for name in defs if name.startswith("SW_HuttCartel")}
+required_hutt_projects = {
+    "SW_HuttCartelBlackMarket",
+    "SW_HuttCartelWeapons",
+    "SW_HuttCartelExplosives",
+    "SW_HuttCartelDisguise",
+    "SW_HuttCartelArmor",
+    "SW_HuttCartelMedicine",
+    "SW_HuttCartelInfrastructure",
+}
+if hutt_projects != required_hutt_projects:
+    errors.append("Hutt Cartel research branch mismatch: expected exactly " + ", ".join(sorted(required_hutt_projects)))
+
+for path, tree in trees:
+    for project in tree.getroot().iter("ResearchProjectDef"):
+        project_name = project.findtext("defName", default="").strip()
+        if project_name.startswith("SW_HuttCartel"):
+            for prerequisite in project.findall("./prerequisites/li"):
+                ref = (prerequisite.text or "").strip()
+                if ref.startswith("SW_") and ref not in defs:
+                    errors.append(f"{path}: research '{project_name}' references missing project '{ref}'")
+
+gate_source = Path(__file__).resolve().parent.parent / "Source" / "HuttCartelResearchGate.cs"
+if not gate_source.is_file():
+    errors.append("Missing Source/HuttCartelResearchGate.cs for the Hutt Cartel research gate.")
+else:
+    source_text = gate_source.read_text(encoding="utf-8")
+    for required in ('"SW_HuttCartel"', '"SW_FactionSyndicate"', "PlayerGoodwill >= 20", "ResearchManager", "AddProgress"):
+        if required not in source_text:
+            errors.append(f"Hutt Cartel research gate is missing required logic: {required}")
 
 if errors:
     print("\n".join(errors))
@@ -64,4 +83,5 @@ if errors:
 
 print(f"XML syntax OK: {len(xml_files)} files")
 print(f"Unique defName values: {len(defs)}")
-print("PawnKindDef defaultFactionDef references: OK")
+print(f"Hutt Cartel research projects: {len(hutt_projects)}")
+print("PawnKindDef faction references and Hutt research gate contract: OK")
