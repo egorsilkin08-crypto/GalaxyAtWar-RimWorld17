@@ -56,7 +56,11 @@ jobs:
         run: |
           if compgen -G "Defs/*.xml" > /dev/null; then cp Defs/*.xml work/Star_Wars_Galaxy_at_War/Defs/; fi
 
-      - name: Validate all XML definitions and faction references
+      - name: Overlay 1.8 C# source
+        run: |
+          if compgen -G "Source/*.cs" > /dev/null; then cp Source/*.cs work/Star_Wars_Galaxy_at_War/Source/; fi
+
+      - name: Validate all XML definitions and feature contracts
         run: python3 tools/validate_defs.py work/Star_Wars_Galaxy_at_War/Defs
 
       - name: Restore
