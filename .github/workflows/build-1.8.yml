@@ -1,0 +1,75 @@
+name: Galaxy at War 1.8 - CI
+
+on:
+  push:
+    branches:
+      - feature/1.8-hutt-cartel-and-cis
+    paths:
+      - '.github/workflows/build-1.8.yml'
+      - 'docs/**'
+      - 'Source/**'
+      - 'Defs/**'
+  workflow_dispatch:
+    inputs:
+      source_release_tag:
+        description: Stable source release tag used as the 1.8 baseline
+        required: true
+        default: v1.7.0-revised
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-baseline:
+    name: Build 1.7 baseline for 1.8 feature branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 1.8 branch
+        uses: actions/checkout@v4
+
+      - name: Download stable 1.7 source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_TAG: ${{ inputs.source_release_tag || 'v1.7.0-revised' }}
+        run: |
+          gh release download "$SOURCE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "GalaxyAtWar_RU_1.7.0_REVISED_SOURCE.zip" \
+            --dir .
+          test -s GalaxyAtWar_RU_1.7.0_REVISED_SOURCE.zip
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Extract stable source
+        run: |
+          mkdir -p work
+          unzip -q GalaxyAtWar_RU_1.7.0_REVISED_SOURCE.zip -d work
+          test -f work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
+
+      - name: Restore
+        run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
+
+      - name: Build baseline
+        run: dotnet build work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj -c Release --no-restore
+
+      - name: Verify assembly
+        run: |
+          test -s work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
+          file work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
+
+      - name: Package baseline artifact
+        run: |
+          cd work
+          zip -qr ../GalaxyAtWar_1.8_BASELINE_COMPILED.zip Star_Wars_Galaxy_at_War
+
+      - name: Upload baseline artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GalaxyAtWar-1.8-baseline
+          path: GalaxyAtWar_1.8_BASELINE_COMPILED.zip
+          if-no-files-found: error
+          retention-days: 30
