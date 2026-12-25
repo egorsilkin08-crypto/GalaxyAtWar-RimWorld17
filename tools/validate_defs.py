@@ -77,6 +77,58 @@ else:
         if required not in source_text:
             errors.append(f"Hutt Cartel research gate is missing required logic: {required}")
 
+
+# Contract checks for the independent Hutt Cartel systems. These are static
+# integration guards; they do not replace runtime/save-load tests in RimWorld.
+rules_source = Path(__file__).resolve().parent.parent / "Source" / "HuttCartelRules.cs"
+if not rules_source.is_file():
+    errors.append("Missing Source/HuttCartelRules.cs for centralized Cartel goodwill thresholds.")
+else:
+    rules_text = rules_source.read_text(encoding="utf-8")
+    for required in (
+        "goodwill <= -50",
+        "goodwill >= 20",
+        "goodwill >= -49",
+        "CanLaunchCartelRaid",
+        "CanUseBlackMarketResearch",
+    ):
+        if required not in rules_text:
+            errors.append(f"Cartel threshold rules are missing: {required}")
+
+raid_source = Path(__file__).resolve().parent.parent / "Source" / "HuttCartelRaids.cs"
+if not raid_source.is_file():
+    errors.append("Missing Source/HuttCartelRaids.cs for periodic hostile Cartel raids.")
+else:
+    raid_text = raid_source.read_text(encoding="utf-8")
+    for required in (
+        "CanLaunchCartelRaid",
+        "nextHuttCartelRaid",
+        "Scribe_Values.Look",
+        "IncidentDefOf.RaidEnemy",
+        "WealthTotal",
+        "GenDate.TicksPerDay",
+    ):
+        if required not in raid_text:
+            errors.append(f"Cartel raid implementation is missing: {required}")
+
+han_source = Path(__file__).resolve().parent.parent / "Source" / "HuttCartelHanDebt.cs"
+if not han_source.is_file():
+    errors.append("Missing Source/HuttCartelHanDebt.cs for the Han Solo debt easter egg.")
+else:
+    han_text = han_source.read_text(encoding="utf-8")
+    for required in (
+        "hanDebtPenaltyApplied",
+        "Scribe_Values.Look",
+        "TryAffectGoodwillWith",
+        "HanHeroSlot",
+    ):
+        if required not in han_text:
+            errors.append(f"Han debt easter egg is missing: {required}")
+
+visual_spec = Path(__file__).resolve().parent.parent / "docs" / "1.8-HUTT-CARTEL-VISUAL-ASSET-SPEC.md"
+if not visual_spec.is_file():
+    errors.append("Missing Hutt Cartel visual asset acceptance specification.")
+
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
