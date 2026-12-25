@@ -66,6 +66,9 @@ jobs:
       - name: Test Hutt Cartel goodwill boundaries
         run: python3 tools/test_hutt_cartel_rules.py
 
+      - name: Test Hutt mercenary roster
+        run: python3 tools/test_hutt_mercenary_roster.py
+
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
 
