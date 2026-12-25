@@ -9,6 +9,7 @@ on:
       - 'docs/**'
       - 'Source/**'
       - 'Defs/**'
+      - 'tools/**'
   workflow_dispatch:
     inputs:
       source_release_tag:
