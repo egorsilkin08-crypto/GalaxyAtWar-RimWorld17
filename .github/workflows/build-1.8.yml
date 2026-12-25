@@ -63,6 +63,9 @@ jobs:
       - name: Validate all XML definitions and feature contracts
         run: python3 tools/validate_defs.py work/Star_Wars_Galaxy_at_War/Defs
 
+      - name: Test Hutt Cartel goodwill boundaries
+        run: python3 tools/test_hutt_cartel_rules.py
+
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
 
