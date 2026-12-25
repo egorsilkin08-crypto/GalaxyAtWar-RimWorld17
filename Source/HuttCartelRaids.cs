@@ -102,7 +102,7 @@ namespace SWGalactic
                 string bandName = band == 0 ? "small" : band == 1 ? "medium" : "dangerous";
                 Messages.Message(
                     "The Hutt Cartel has sent a " + bandName + " mercenary raid.",
-                    new LookTargets(home),
+                    new LookTargets(home.mapPawns.FreeColonists.FirstOrDefault()),
                     MessageTypeDefOf.ThreatBig);
             }
         }
