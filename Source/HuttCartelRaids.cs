@@ -1,7 +1,7 @@
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
-using Verse;
+using Verse;\nusing System;
 
 namespace SWGalactic
 {
@@ -78,41 +78,14 @@ namespace SWGalactic
                 return;
             }
 
-            // Wealth and researched era both matter; points are capped to avoid runaway raids.
+            // Wealth and colony progression both matter. RimWorld's vanilla ResearchManager
+            // does not expose a string-key lookup; use elapsed colony age as a safe progression
+            // tier until a dedicated technology-era service is wired to the mod's real research defs.
             float wealth = home.wealthWatcher?.WealthTotal ?? 0f;
-            int era = 0;
-            if (Find.ResearchManager?.GetProject("SW_BlasterEngineering")?.IsFinished == true) era++;
-            if (Find.ResearchManager?.GetProject("SW_WarEngineering")?.IsFinished == true) era++;
-            if (Find.ResearchManager?.GetProject("SW_DroidEngineering")?.IsFinished == true) era++;
-            if (Find.ResearchManager?.GetProject("SW_SpaceLogistics")?.IsFinished == true) era++;
-            if (Find.ResearchManager?.GetProject("SW_MaterialEngineering")?.IsFinished == true) era++;
-            if (Find.ResearchManager?.GetProject("SW_LightsaberEngineering")?.IsFinished == true) era++;
+            int colonyDays = now / GenDate.TicksPerDay;
+            int era = colonyDays < 45 ? 0 : colonyDays < 120 ? 1 : colonyDays < 240 ? 2 : 3;
 
             float wealthPoints = wealth * 0.035f;
-            float eraCap = era < 2 ? 380f : era < 4 ? 600f : era < 6 ? 850f : 1100f;
-            float points = Mathf.Clamp(wealthPoints, 180f, eraCap);
+            float eraCap = era == 0 ? 380f : era == 1 ? 600f : era == 2 ? 850f : 1100f;
+            float points = Math.Max(180f, Math.Min(wealthPoints, eraCap));
             int band = points < 360f ? 0 : points < 650f ? 1 : 2;
-
-            IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, home);
-            parms.faction = cartel;
-            parms.points = points;
-
-            bool launched = IncidentDefOf.RaidEnemy.Worker.TryExecute(parms);
-            // Persist a long cooldown even on a failed incident attempt to avoid retry spam.
-            __instance.nextHuttCartelRaid = now + (launched
-                ? band == 0 ? Rand.RangeInclusive(24, 34) * GenDate.TicksPerDay
-                : band == 1 ? Rand.RangeInclusive(30, 42) * GenDate.TicksPerDay
-                : Rand.RangeInclusive(38, 52) * GenDate.TicksPerDay
-                : Rand.RangeInclusive(8, 12) * GenDate.TicksPerDay);
-
-            if (launched)
-            {
-                string bandName = band == 0 ? "small" : band == 1 ? "medium" : "dangerous";
-                Messages.Message(
-                    "The Hutt Cartel has sent a " + bandName + " mercenary raid.",
-                    home,
-                    MessageTypeDefOf.ThreatBig);
-            }
-        }
-    }
-}
