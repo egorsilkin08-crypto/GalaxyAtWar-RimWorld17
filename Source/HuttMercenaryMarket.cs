@@ -1,0 +1,202 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace SWGalactic
+{
+    public sealed partial class GalacticGame
+    {
+        internal List<string> huttMercenariesRecruited = new List<string>();
+    }
+
+    [StaticConstructorOnStartup]
+    internal static class HuttMercenaryMarket
+    {
+        private const string CartelFactionDef = "SW_FactionSyndicate";
+        private const string HarmonyId = "GalaxyAtWar.1_8.HuttMercenaryMarket";
+
+        static HuttMercenaryMarket()
+        {
+            var harmony = new Harmony(HarmonyId);
+            var expose = AccessTools.Method(typeof(GalacticGame), nameof(GalacticGame.ExposeData));
+            var gizmos = AccessTools.Method(typeof(Pawn), nameof(Pawn.GetGizmos));
+            if (expose == null || gizmos == null)
+            {
+                Log.Error("[Galaxy at War] Hutt mercenary market could not find required methods.");
+                return;
+            }
+
+            harmony.Patch(expose, prefix: new HarmonyMethod(
+                AccessTools.Method(typeof(HuttMercenaryMarket), nameof(BeforeExposeData))));
+            harmony.Patch(gizmos, postfix: new HarmonyMethod(
+                AccessTools.Method(typeof(HuttMercenaryMarket), nameof(AddMarketGizmo))));
+            Log.Message("[Galaxy at War] Hutt mercenary market interface connected.");
+        }
+
+        private static void BeforeExposeData(GalacticGame __instance)
+        {
+            if (__instance == null) return;
+            __instance.huttMercenariesRecruited ??= new List<string>();
+            Scribe_Collections.Look(ref __instance.huttMercenariesRecruited,
+                "swHuttMercenariesRecruited", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+                __instance.huttMercenariesRecruited ??= new List<string>();
+        }
+
+        private static void AddMarketGizmo(Pawn __instance, ref IEnumerable<Gizmo> __result)
+        {
+            if (__instance == null || !__instance.IsFreeColonist || __instance.Faction != Faction.OfPlayer ||
+                !__instance.Spawned || __instance.Map == null || !__instance.Map.IsPlayerHome ||
+                Find.Selector.SingleSelectedThing != __instance)
+                return;
+
+            __result = AppendMarketGizmo(__result, __instance.Map);
+        }
+
+        private static IEnumerable<Gizmo> AppendMarketGizmo(IEnumerable<Gizmo> original, Map map)
+        {
+            foreach (var gizmo in original) yield return gizmo;
+            yield return new Command_Action
+            {
+                defaultLabel = "Картель Хаттов",
+                defaultDesc = "Чёрный рынок и наёмники. Найм доступен при отношениях от -49 до +100.",
+                icon = TexCommand.Trade,
+                action = () => Find.WindowStack.Add(new HuttMercenaryMarketWindow(map))
+            };
+        }
+
+        internal static int CartelGoodwill
+        {
+            get
+            {
+                Faction cartel = Find.FactionManager?.AllFactionsVisible?.FirstOrDefault(f =>
+                    f != null && !f.defeated && f.def?.defName == CartelFactionDef);
+                return cartel?.PlayerGoodwill ?? -100;
+            }
+        }
+
+        internal static bool HasBeenRecruited(string id)
+        {
+            return GalacticGame.Get?.huttMercenariesRecruited?.Contains(id) == true;
+        }
+
+        internal static string BlockReason(Map map, HuttMercenaryProfile profile)
+        {
+            if (map == null || !map.IsPlayerHome) return "Нужна домашняя карта колонии.";
+            int goodwill = CartelGoodwill;
+            if (!HuttCartelRules.CanHire(goodwill)) return "Картель враждебен: найм закрыт при -50 и ниже.";
+            if (profile == null) return "Неизвестный наёмник.";
+            if (HasBeenRecruited(profile.Id)) return "Этот уникальный охотник уже состоит в колонии.";
+            string kindName = "SW_HuttMercenary_" + profile.Id;
+            if (DefDatabase<PawnKindDef>.GetNamedSilentFail(kindName) == null)
+                return "Уникальные PawnKindDef, экипировка и проверенные спрайты этого персонажа ещё не готовы.";
+            if (GalacticGame.Count(map, "Silver") < profile.Price)
+                return "Недостаточно серебра: нужно " + profile.Price + ".";
+            return null;
+        }
+
+        internal static bool Hire(Map map, HuttMercenaryProfile profile)
+        {
+            if (profile == null || BlockReason(map, profile) != null) return false;
+            var game = GalacticGame.Get;
+            if (game == null) return false;
+
+            string kindName = "SW_HuttMercenary_" + profile.Id;
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail(kindName);
+            if (kind == null || !GalacticGame.Pay(map, "Silver", profile.Price)) return false;
+
+            Pawn pawn = null;
+            try
+            {
+                pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                    kind, Faction.OfPlayer, forceGenerateNewPawn: true, canGeneratePawnRelations: false));
+                if (pawn == null) throw new InvalidOperationException("PawnGenerator returned null.");
+
+                IntVec3 cell;
+                if (!CellFinder.TryFindRandomSpawnCellForPawnNear(map.Center, map, out cell, 8))
+                    throw new InvalidOperationException("No safe arrival cell is available.");
+
+                GenSpawn.Spawn(pawn, cell, map);
+                if (!pawn.Spawned || pawn.Destroyed)
+                    throw new InvalidOperationException("The mercenary could not be spawned.");
+
+                // Record the unique recruit only after a successful spawn; the save-persistent
+                // ID prevents duplicate hiring after reloads and repeated UI clicks.
+                game.huttMercenariesRecruited.Add(profile.Id);
+                GalacticGame.Letter(
+                    GalacticGame.T("Mercenary hired", "Наёмник нанят"),
+                    profile.Name + GalacticGame.T(" has joined the colony as a full colonist.", " вступает в колонию как полноценный поселенец."),
+                    map);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Log.Warning("[Galaxy at War] Hutt mercenary hire failed for " + profile.Id + ": " + e);
+                if (pawn != null && !pawn.Destroyed) pawn.Destroy(DestroyMode.Vanish);
+                GalacticGame.Give(map, map.Center, "Silver", profile.Price);
+                return false;
+            }
+        }
+    }
+
+    internal sealed class HuttMercenaryMarketWindow : Window
+    {
+        private readonly Map map;
+
+        internal HuttMercenaryMarketWindow(Map map)
+        {
+            this.map = map;
+            doCloseX = true;
+            closeOnClickedOutside = true;
+            absorbInputAroundWindow = true;
+            forcePause = true;
+        }
+
+        public override Vector2 InitialSize => new Vector2(Math.Min(760, UI.screenWidth - 24), Math.Min(650, UI.screenHeight - 32));
+
+        public override void DoWindowContents(Rect rect)
+        {
+            Widgets.Label(new Rect(rect.x, rect.y, rect.width, 34), "КАРТЕЛЬ ХАТТОВ · ЧЁРНЫЙ РЫНОК");
+            int goodwill = HuttMercenaryMarket.CartelGoodwill;
+            Widgets.Label(new Rect(rect.x, rect.y + 36, rect.width, 28),
+                "Отношения: " + goodwill + "   ·   Серебро: " + GalacticGame.Count(map, "Silver"));
+            float y = rect.y + 72;
+            foreach (var profile in HuttMercenaryRoster.All)
+            {
+                if (y + 48 > rect.yMax - 8) break;
+                Rect row = new Rect(rect.x, y, rect.width, 46);
+                Widgets.DrawLightHighlight(row);
+                Widgets.Label(new Rect(row.x + 8, row.y + 3, row.width * 0.29f, 40),
+                    profile.Name + (profile.Elite ? " · ЭЛИТА" : ""));
+                Widgets.Label(new Rect(row.x + row.width * 0.30f, row.y + 3, row.width * 0.42f, 40),
+                    profile.Role + "\n" + profile.SignatureEquipment);
+                Widgets.Label(new Rect(row.x + row.width * 0.73f, row.y + 3, 90, 40), profile.Price + " серебра");
+                string reason = HuttMercenaryMarket.BlockReason(map, profile);
+                Rect button = new Rect(row.xMax - 112, row.y + 7, 104, 32);
+                if (reason == null)
+                {
+                    if (Widgets.ButtonText(button, "Нанять"))
+                    {
+                        if (HuttMercenaryMarket.Hire(map, profile)) Close();
+                        else Messages.Message("Найм не удался. Серебро не должно быть списано.", MessageTypeDefOf.RejectInput, false);
+                    }
+                }
+                else
+                {
+                    GUI.color = Color.gray;
+                    Widgets.ButtonText(button, HuttMercenaryMarket.HasBeenRecruited(profile.Id) ? "Нанят" : "Недоступен");
+                    GUI.color = Color.white;
+                    TooltipHandler.TipRegion(button, reason);
+                }
+                y += 50;
+            }
+            if (y + 25 <= rect.yMax)
+                Widgets.Label(new Rect(rect.x, y, rect.width, 24),
+                    "Найм становится доступен от -49. При -50 и ниже обычные контракты прекращаются.");
+        }
+    }
+}
