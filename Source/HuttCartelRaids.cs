@@ -21,12 +21,6 @@ namespace SWGalactic
 
         static HuttCartelRaids()
         {
-            foreach (string id in new[] { CartelFactionDef, CisFactionSystems.FactionId })
-            {
-                var factionDef = DefDatabase<FactionDef>.GetNamedSilentFail(id);
-                if (factionDef != null && (factionDef.goodwillToMakeHostile != -50 || factionDef.goodwillToStopHostile != -49))
-                    Log.Warning("[Galaxy at War] Native diplomacy thresholds were overridden for " + id);
-            }
             var harmony = new Harmony(HarmonyId);
             var expose = AccessTools.Method(typeof(GalacticGame), nameof(GalacticGame.ExposeData));
             var tick = AccessTools.Method(typeof(GalacticGame), nameof(GalacticGame.GameComponentTick));

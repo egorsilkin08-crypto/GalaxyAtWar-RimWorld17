@@ -28,7 +28,7 @@ check_asset(tank.findtext("./graphicData/texPath"))
 check_asset(defs["SW_CIS_SiegeModule"].findtext("./graphicData/texPath"))
 for f,trader in [("SW_FactionCIS","SW_CIS_IndustrialCaravan"),("SW_FactionSyndicate","SW_CartelContrabandCaravan")]:
     d=defs[f]
-    assert d.findtext("goodwillToMakeHostile")=="-50" and d.findtext("goodwillToStopHostile")=="-49"
+    assert d.findtext("goodwillToMakeHostile") is None and d.findtext("goodwillToStopHostile") is None
     assert trader in [e.text for e in d.findall("./caravanTraderKinds/li")]
     assert trader in [e.text for e in d.findall("./baseTraderKinds/li")]
     assert defs[trader].tag=="TraderKindDef"
@@ -63,6 +63,9 @@ def inspect(name,tokens):
     s=(src/(name+".cs")).read_text(encoding="utf-8")
     for token in tokens: assert token in s,(name,token)
     return s
+inspect("NativeFactionThresholds", ("nameof(Faction.TryAffectGoodwillWith)", "FactionRelation relation = f.RelationWith(player, true)",
+    "FactionRelation reciprocal = player.RelationWith(f, true)", "goodwill <= -50", "FactionRelationKind.Hostile",
+    "relation.kind = desired", "reciprocal.kind = desired", "Find.FactionManager.AllFactionsVisible.Where(Ours)"))
 v=inspect("CisSiegeVehicle",("Building, IThingHolder","ThingOwner<Thing>","Scribe_Deep.Look(ref crew",
     "GenAdj.OccupiedRect(anchor, Rot4.North, new IntVec2(2, 2))","ClearFootprint(Map, next, this)",
     "GenSpawn.Spawn(this, next, map, Rot4.North)","crew.TryAdd(pawn, false)","crew.TryDrop",

@@ -875,8 +875,6 @@
     <fixedLeaderKinds>
       <li>Villager</li>
     </fixedLeaderKinds>
-    <goodwillToMakeHostile>-50</goodwillToMakeHostile>
-    <goodwillToStopHostile>-49</goodwillToStopHostile>
   </FactionDef>
   <ResearchProjectDef>
     <defName>SW_CIS_ResearchSiege</defName>
