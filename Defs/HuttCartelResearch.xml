@@ -4,7 +4,7 @@
   <ResearchProjectDef>
     <defName>SW_HuttCartelBlackMarket</defName>
     <label>чёрный рынок хаттов</label>
-    <description>Установите каналы связи с преступным миром и получите доступ к закрытым технологиям Картеля Хаттов.</description>
+    <description>Установите каналы связи с преступным миром. Открывает альтернативный маршрут получения микросхем из стали и серебра.</description>
     <baseCost>550</baseCost>
     <techLevel>Industrial</techLevel>
     <tab>SW_GalacticResearch</tab>
@@ -15,7 +15,7 @@
   <ResearchProjectDef>
     <defName>SW_HuttCartelWeapons</defName>
     <label>контрабандное оружие</label>
-    <description>Откройте производство нелегальных бластерных пистолетов, винтовок и снайперских систем.</description>
+    <description>Откройте производство компактного импульсного пистолета КС-3 и дальнобойной винтовки ДВ-9.</description>
     <baseCost>900</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>SW_GalacticResearch</tab>
@@ -26,7 +26,7 @@
   <ResearchProjectDef>
     <defName>SW_HuttCartelExplosives</defName>
     <label>взрывчатка и ловушки</label>
-    <description>Изучите дымовые и светошумовые устройства, мины и нелегальные ловушки.</description>
+    <description>Откройте подпольные рецепты дымового гранатомёта и осколочных гранат.</description>
     <baseCost>850</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>SW_GalacticResearch</tab>
@@ -37,7 +37,7 @@
   <ResearchProjectDef>
     <defName>SW_HuttCartelDisguise</defName>
     <label>контрабандное оборудование</label>
-    <description>Откройте поддельные документы, комплекты маскировки, шифрованную связь и оборудование контрабандистов.</description>
+    <description>Откройте подпольный шифратор для переговоров с картелем.</description>
     <baseCost>700</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>SW_GalacticResearch</tab>
@@ -48,7 +48,7 @@
   <ResearchProjectDef>
     <defName>SW_HuttCartelArmor</defName>
     <label>броня наёмников</label>
-    <description>Изучите защитное снаряжение и шлемы, используемые профессиональными охотниками за головами.</description>
+    <description>Откройте альтернативный рецепт усиленного пилотского шлема из дюрастали.</description>
     <baseCost>1050</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>SW_GalacticResearch</tab>
@@ -59,7 +59,7 @@
   <ResearchProjectDef>
     <defName>SW_HuttCartelMedicine</defName>
     <label>нелегальная медицина</label>
-    <description>Изучите боевые аптечки, стимуляторы и экспериментальные препараты с ограниченным эффектом.</description>
+    <description>Откройте производство медицинских наборов на основе растительных медикаментов.</description>
     <baseCost>950</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>SW_GalacticResearch</tab>
@@ -70,7 +70,7 @@
   <ResearchProjectDef>
     <defName>SW_HuttCartelInfrastructure</defName>
     <label>криминальная инфраструктура</label>
-    <description>Откройте подпольные склады, нелегальные мастерские и специализированные помещения контрабандистов.</description>
+    <description>Откройте подпольную мастерскую с повышенной скоростью производства.</description>
     <baseCost>1200</baseCost>
     <techLevel>Spacer</techLevel>
     <tab>SW_GalacticResearch</tab>
@@ -79,3 +79,4 @@
     <prerequisites><li>SW_HuttCartelBlackMarket</li><li>Electricity</li></prerequisites>
   </ResearchProjectDef>
 </Defs>
+

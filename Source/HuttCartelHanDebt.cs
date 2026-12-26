@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using RimWorld;
 using System.Linq;
@@ -15,7 +16,7 @@ namespace SWGalactic
     [StaticConstructorOnStartup]
     internal static class HuttCartelHanDebt
     {
-        private const int HanHeroSlot = 7;
+        internal const int HanHeroSlot = 7;
         private const string CartelFactionDef = "SW_FactionSyndicate";
 
         static HuttCartelHanDebt()
@@ -52,6 +53,12 @@ namespace SWGalactic
                 __instance == null || __instance.hanDebtPenaltyApplied)
                 return;
 
+            ApplyInitialPenalty(__instance, map);
+        }
+
+        internal static void ApplyInitialPenalty(GalacticGame game, Map map)
+        {
+            if (game == null || game.hanDebtPenaltyApplied) return;
             Faction cartel = Find.FactionManager?.AllFactionsVisible?.FirstOrDefault(f =>
                 f != null && !f.defeated && f.def?.defName == CartelFactionDef);
 
@@ -62,12 +69,11 @@ namespace SWGalactic
             }
 
             int before = cartel.PlayerGoodwill;
-            if (before > -100 && cartel.CanChangeGoodwillFor(Faction.OfPlayer, -10))
-                cartel.TryAffectGoodwillWith(Faction.OfPlayer, -10, true, true);
-
-            // Persist even at the goodwill floor: the first successful Han recruitment
-            // consumes the easter egg exactly once and can never farm goodwill changes.
-            __instance.hanDebtPenaltyApplied = true;
+            // Mark before the side effect; loading or reentrant notifications cannot charge twice.
+            game.hanDebtPenaltyApplied = true;
+            int penalty = Math.Max(-100, before - 10) - before;
+            if (penalty != 0 && cartel.CanChangeGoodwillFor(Faction.OfPlayer, penalty))
+                cartel.TryAffectGoodwillWith(Faction.OfPlayer, penalty, true, true);
 
             int after = cartel.PlayerGoodwill;
             GalacticGame.Letter(
@@ -79,3 +85,4 @@ namespace SWGalactic
         }
     }
 }
+

@@ -9,6 +9,7 @@ on:
       - 'docs/**'
       - 'Source/**'
       - 'Defs/**'
+      - 'Textures/**'
       - 'tools/**'
   workflow_dispatch:
     inputs:
@@ -60,6 +61,10 @@ jobs:
         run: |
           if compgen -G "Source/*.cs" > /dev/null; then cp Source/*.cs work/Star_Wars_Galaxy_at_War/Source/; fi
 
+      - name: Overlay original 1.8 texture assets
+        run: |
+          if test -d Textures; then mkdir -p work/Star_Wars_Galaxy_at_War/Textures; cp -a Textures/. work/Star_Wars_Galaxy_at_War/Textures/; fi
+
       - name: Validate all XML definitions and feature contracts
         run: python3 tools/validate_defs.py work/Star_Wars_Galaxy_at_War/Defs
 
@@ -74,6 +79,9 @@ jobs:
 
       - name: Test Cartel bounty board integration
         run: python3 tools/test_hutt_bounty_board.py
+
+      - name: Test 1.8 expansion integration
+        run: python3 tools/test_expansion.py work/Star_Wars_Galaxy_at_War/Defs
 
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
@@ -98,3 +106,4 @@ jobs:
           path: GalaxyAtWar_1.8_DEV_BUILD.zip
           if-no-files-found: error
           retention-days: 30
+

@@ -142,12 +142,8 @@ namespace SWGalactic
 
                 // Record the unique recruit only after a successful spawn; the save-persistent
                 // ID prevents duplicate hiring after reloads and repeated UI clicks.
+                game.huttMercenariesRecruited ??= new List<string>();
                 game.huttMercenariesRecruited.Add(profile.Id);
-                GalacticGame.Letter(
-                    GalacticGame.T("Mercenary hired", "Наёмник нанят"),
-                    profile.Name + GalacticGame.T(" has joined the colony as a full colonist.", " вступает в колонию как полноценный поселенец."),
-                    map);
-                return true;
             }
             catch (Exception e)
             {
@@ -156,6 +152,16 @@ namespace SWGalactic
                 GalacticGame.Give(map, map.Center, "Silver", profile.Price);
                 return false;
             }
+            // A notification failure must never roll back an already committed hire.
+            try
+            {
+                GalacticGame.Letter(
+                    GalacticGame.T("Mercenary hired", "Наёмник нанят"),
+                    profile.Name + GalacticGame.T(" has joined the colony as a full colonist.", " вступает в колонию как полноценный поселенец."),
+                    map);
+            }
+            catch (Exception e) { Log.Warning("[Galaxy at War] Mercenary notification failed: " + e); }
+            return true;
         }
     }
 
@@ -177,9 +183,11 @@ namespace SWGalactic
 
         public override void DoWindowContents(Rect rect)
         {
-            Widgets.Label(new Rect(rect.x, rect.y, Math.Max(1, rect.width - 166), 34), "КАРТЕЛЬ ХАТТОВ · ЧЁРНЫЙ РЫНОК");
-            if (Widgets.ButtonText(new Rect(rect.xMax - 156, rect.y, 156, 32), "Доска заказов"))
+            Widgets.Label(new Rect(rect.x, rect.y, Math.Max(1, rect.width - 272), 34), "КАРТЕЛЬ ХАТТОВ · ЧЁРНЫЙ РЫНОК");
+            if (Widgets.ButtonText(new Rect(rect.xMax - 264, rect.y, 130, 32), "Доска заказов"))
                 Find.WindowStack.Add(new HuttBountyBoardWindow(map));
+            if (Widgets.ButtonText(new Rect(rect.xMax - 126, rect.y, 126, 32), "Долги"))
+                Find.WindowStack.Add(new HuttDebtOfficeWindow(map));
             int goodwill = HuttMercenaryMarket.CartelGoodwill;
             Widgets.Label(new Rect(rect.x, rect.y + 36, rect.width, 28),
                 "Отношения: " + goodwill + "   ·   Серебро: " + GalacticGame.Count(map, "Silver"));
@@ -232,3 +240,4 @@ namespace SWGalactic
         }
     }
 }
+
