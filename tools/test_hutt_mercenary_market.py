@@ -12,7 +12,8 @@ required = [
     'Scribe_Collections.Look',
     'forceGenerateNewPawn: true',
     'GenSpawn.Spawn(pawn, cell, map)',
-    'Find.Selector.SingleSelectedThing',\n    'TexCommand.Attack',
+    'Find.Selector.SingleSelectedThing',
+    'TexCommand.Attack',
 ]
 for token in required:
     assert token in source, f"missing market safety behavior: {token}"
