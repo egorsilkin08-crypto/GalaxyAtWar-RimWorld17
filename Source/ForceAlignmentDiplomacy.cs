@@ -11,6 +11,7 @@ namespace SWGalactic
     {
         internal PathSide politicalAlignment = PathSide.None;
         internal List<string> alignmentAppliedFactions = new List<string>();
+        internal List<int> disclosedRecruitAffiliations = new List<int>();
     }
 
     [StaticConstructorOnStartup]
@@ -47,10 +48,12 @@ namespace SWGalactic
         {
             Scribe_Values.Look(ref __instance.politicalAlignment, "swPoliticalAlignment", PathSide.None);
             Scribe_Collections.Look(ref __instance.alignmentAppliedFactions, "swAlignmentAppliedFactions", LookMode.Value);
+            Scribe_Collections.Look(ref __instance.disclosedRecruitAffiliations, "swDisclosedRecruitAffiliations", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (!Enum.IsDefined(typeof(PathSide), __instance.politicalAlignment))
                     __instance.politicalAlignment = PathSide.None;
+                __instance.disclosedRecruitAffiliations ??= new List<int>();
                 __instance.alignmentAppliedFactions ??= new List<string>();
                 __instance.alignmentAppliedFactions = __instance.alignmentAppliedFactions
                     .Where(id => AffectedFactions.Contains(id)).Distinct().ToList();
@@ -102,9 +105,40 @@ namespace SWGalactic
             }
         }
 
+        internal static bool AffiliationDisclosed(GalacticGame g, RecruitOffer offer) =>
+            offer != null && offer.hero >= 0 && offer.hero < Heroes.All.Length &&
+            (Heroes.All[offer.hero].Side == PathSide.None || g?.disclosedRecruitAffiliations?.Contains(offer.hero) == true);
+
+        private static bool HasInformant(Map map) => map != null && map.mapPawns.FreeColonistsSpawned.Any(p =>
+            !p.Dead && !p.Downed && (p.skills?.GetSkill(SkillDefOf.Social)?.Level ?? 0) >= 8);
+
+        private static bool RoutineCheckReady(RecruitOffer offer) => offer != null && GalacticGame.Now >= offer.expiry - 9 * Rules.TicksPerDay;
+        internal static string DossierReason(GalacticGame g, RecruitOffer offer, Map map)
+        {
+            if (g == null || offer == null || !g.offers.Contains(offer) || GalacticGame.Now >= offer.expiry)
+                return "Предложение уже недоступно.";
+            if (map == null || !map.IsPlayerHome) return "Откройте домашнюю карту.";
+            if (AffiliationDisclosed(g, offer)) return "Принадлежность уже раскрыта.";
+            return RoutineCheckReady(offer) || HasInformant(map) || GalacticGame.Count(map, "SW_CartelGearDocuments") > 0 ||
+                GalacticGame.Count(map, "SW_UnderworldCipher") > 0 ? null :
+                "Проверка станет бесплатной через сутки после предложения. Для немедленной нужны общение от 8, досье или шифратор.";
+        }
+        internal static bool Reveal(GalacticGame g, RecruitOffer offer, Map map)
+        {
+            if (DossierReason(g, offer, map) != null) return false;
+            if (!RoutineCheckReady(offer) && !HasInformant(map) && !GalacticGame.Pay(map, "SW_CartelGearDocuments", 1) &&
+                !GalacticGame.Pay(map, "SW_UnderworldCipher", 1)) return false;
+            g.disclosedRecruitAffiliations ??= new List<int>();
+            if (!g.disclosedRecruitAffiliations.Contains(offer.hero))
+                g.disclosedRecruitAffiliations.Add(offer.hero);
+            return true;
+        }
+
         internal static string RecruitBlockReason(GalacticGame game, RecruitOffer offer)
         {
             if (game == null || offer == null || offer.hero < 0 || offer.hero >= Heroes.All.Length) return null;
+            if (!AffiliationDisclosed(game, offer))
+                return "Сначала раскройте принадлежность кандидата в его досье.";
             PathSide faction = Heroes.All[offer.hero].Side;
             if (game.politicalAlignment == PathSide.None || faction == PathSide.None || faction == game.politicalAlignment)
                 return null;

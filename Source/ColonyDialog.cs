@@ -207,7 +207,11 @@ namespace SWGalactic
                 var ship=DefDatabase<ThingDef>.GetNamedSilentFail(shipId);
                 view.Info(ship?.label??"Личный корабль","Персональный корабль доставляет героя на карту; после высадки исчезает, не является управляемым транспортом.",
                     ContentFinder<Texture2D>.Get(Rules.ShipTexture(shipId),false));
-                view.Note("Путь · " + Words.Side(h.Side) + "     " + skill.Key.LabelCap + " · " + skill.Value + "     Оружие · " + gear);
+                bool disclosed = ForceAlignmentDiplomacy.AffiliationDisclosed(G, offer);
+                view.Note("Путь · " + (disclosed ? Words.Side(h.Side) : "не раскрыт") + "     " + skill.Key.LabelCap + " · " + skill.Value + "     Оружие · " + gear);
+                if (!disclosed)
+                    view.ActionRow("Проверить досье", "Раскрыть принадлежность кандидата. Бесплатно на следующий день; сразу — общение от 8 либо шифратор/досье.",
+                        () => ForceAlignmentDiplomacy.Reveal(G, offer, map), ForceAlignmentDiplomacy.DossierReason(G, offer, map));
                 int id = Powers.Hero + offer.hero;
                 view.Info(Powers.Title(id), Powers.Details(id), Powers.Icon(id), Powers.Stats(id));
                 view.ActionRow("Нанять за " + h.Price, "Личная экипировка входит в стоимость. До отлёта " + Left(offer.expiry) + ".", () => G.Recruit(offer, map), ForceAlignmentDiplomacy.RecruitBlockReason(G, offer) ?? Panel.Stock(map, "Silver", h.Price), "Нанять героя «" + Heroes.Nickname(offer.hero) + "» за " + h.Price + " серебра?", "Посадка не удалась. Проверьте место для челнока и серебро.");

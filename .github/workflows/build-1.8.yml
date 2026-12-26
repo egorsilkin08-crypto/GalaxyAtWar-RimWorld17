@@ -69,6 +69,7 @@ jobs:
       - name: Install CIS original directional art
         run: |
           unzip -q -o assets/CISOriginalArt.zip -d work/Star_Wars_Galaxy_at_War/Textures
+          unzip -q -o assets/CompletionOriginalArt.zip -d work/Star_Wars_Galaxy_at_War/Textures
 
       - name: Validate all XML definitions and feature contracts
         run: python3 tools/validate_defs.py work/Star_Wars_Galaxy_at_War/Defs
@@ -93,6 +94,9 @@ jobs:
 
       - name: Check unified UI, mercenary classes and contract persistence
         run: python3 tools/test_ui_integration.py work/Star_Wars_Galaxy_at_War/Defs
+
+      - name: Validate final mechanic integration and production assets
+        run: python3 tools/test_completion.py work/Star_Wars_Galaxy_at_War/Defs
 
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj

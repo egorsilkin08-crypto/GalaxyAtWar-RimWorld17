@@ -16,7 +16,7 @@ namespace SWGalactic
         internal int huttBountyState; // 0 idle, 1 accepted, 2 verified, 3 captive transferred and unpaid
         internal int huttBountyDeadline;
         internal int huttBountyNextOffer;
-        internal int huttBountyKind; // 0 elimination; 1 capture and transfer; 2 garrison
+        internal int huttBountyKind; // 0 elimination; 1 capture and transfer; 2 garrison; 3 dangerous hunter
         internal int huttBountyTargetId = -1;
         internal int huttBountyCompletedCount, huttBountyReputation;
         internal List<int> huttBountyCompletedIds = new List<int>();
@@ -55,7 +55,7 @@ namespace SWGalactic
                 if (huttBountyTargetId >= 0 && !completed.Contains(huttBountyTargetId))
                     completed.Add(huttBountyTargetId);
                 huttBountyCompletedCount++;
-                huttBountyReputation = Math.Min(100, huttBountyReputation + (huttBountyKind == 2 ? 4 : huttBountyKind == 1 ? 2 : 1));
+                huttBountyReputation = Math.Min(100, huttBountyReputation + (huttBountyKind == 2 ? 4 : huttBountyKind == 3 ? 3 : huttBountyKind == 1 ? 2 : 1));
                 HuttBountyBoard.Clear(this);
                 return true;
             }
@@ -70,6 +70,7 @@ namespace SWGalactic
         internal const int CaptureReward = 450;
         internal const int CaptureDuration = 180000;
         internal const int OutpostReward = 500;
+        internal const int DangerousReward = 500, DangerousDuration = 180000;
         internal const int OutpostDuration = 720000;
         internal const int Duration = 120000; // two RimWorld days
         internal const int Cooldown = 300000; // five RimWorld days between offers
@@ -97,7 +98,7 @@ namespace SWGalactic
             Ready = true;
         }
 
-        internal static int RewardFor(int kind) => kind == 2 ? OutpostReward : kind == 1 ? CaptureReward : Reward;
+        internal static int RewardFor(int kind) => kind == 3 ? DangerousReward : kind == 2 ? OutpostReward : kind == 1 ? CaptureReward : Reward;
         internal static bool Ready { get; private set; }
         private static HarmonyMethod Hook(string name) =>
             new HarmonyMethod(AccessTools.Method(typeof(HuttBountyBoard), name));
@@ -123,7 +124,7 @@ namespace SWGalactic
                 __instance.huttBountyCompletedOutposts ??= new List<int>();
                 if (__instance.huttBountyTarget != null)
                     __instance.huttBountyTargetId = __instance.huttBountyTarget.thingIDNumber;
-                if (__instance.huttBountyKind < 0 || __instance.huttBountyKind > 2)
+                if (__instance.huttBountyKind < 0 || __instance.huttBountyKind > 3)
                     Clear(__instance);
             }
         }
@@ -137,12 +138,16 @@ namespace SWGalactic
                 pawn.Faction.HostileTo(Faction.OfPlayer);
         }
 
-        internal static List<Pawn> FindTargets(Map map)
+        internal static bool Dangerous(Pawn pawn) => ValidTarget(pawn) &&
+            ((pawn.kindDef?.combatPower ?? 0f) >= 95f || (pawn.skills?.GetSkill(SkillDefOf.Shooting)?.Level ?? 0) >= 12 ||
+             (pawn.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 0) >= 14);
+
+        internal static List<Pawn> FindTargets(Map map, bool dangerousOnly = false)
         {
             var game = GalacticGame.Get;
             if (map == null || !map.IsPlayerHome || game == null) return new List<Pawn>();
             return map.mapPawns.AllPawnsSpawned.Where(p => ValidTarget(p) && !p.Downed && !p.Position.Fogged(map)
-                && !game.huttBountyCompletedIds.Contains(p.thingIDNumber))
+                && (!dangerousOnly || Dangerous(p)) && !game.huttBountyCompletedIds.Contains(p.thingIDNumber))
                 .OrderBy(p => p.thingIDNumber).Take(20).ToList();
         }
 
@@ -336,17 +341,17 @@ namespace SWGalactic
         {
             var game = GalacticGame.Get;
             Refresh(game);
-            if (!Ready || game == null || game.huttBountyState != 0 || (kind != 0 && kind != 1) ||
+            if (!Ready || game == null || game.huttBountyState != 0 || (kind != 0 && kind != 1 && kind != 3) ||
                 GalacticGame.Now < game.huttBountyNextOffer ||
                 !HuttCartelRules.CanHire(HuttMercenaryMarket.CartelGoodwill) ||
-                !ValidTarget(pawn) || pawn.Downed || pawn.Map != map || pawn.Position.Fogged(map) || game.huttBountyCompletedIds.Contains(pawn.thingIDNumber))
+                !ValidTarget(pawn) || (kind == 3 && !Dangerous(pawn)) || pawn.Downed || pawn.Map != map || pawn.Position.Fogged(map) || game.huttBountyCompletedIds.Contains(pawn.thingIDNumber))
                 return false;
 
             game.huttBountyTarget = pawn;
             game.huttBountyKind = kind;
             game.huttBountyTargetId = pawn.thingIDNumber;
             game.huttBountyLabel = pawn.LabelShort.ToString();
-            game.huttBountyDeadline = GalacticGame.Now + (kind == 1 ? CaptureDuration : Duration);
+            game.huttBountyDeadline = GalacticGame.Now + (kind == 3 ? DangerousDuration : kind == 1 ? CaptureDuration : Duration);
             game.huttBountyNextOffer = GalacticGame.Now + Cooldown;
             game.huttBountyState = 1;
             return true;
@@ -355,7 +360,7 @@ namespace SWGalactic
         private static void BeforeKill(Pawn __instance, out bool __state)
         {
             var game = GalacticGame.Get;
-            __state = Ready && game != null && game.huttBountyState == 1 && game.huttBountyKind == 0 &&
+            __state = Ready && game != null && game.huttBountyState == 1 && (game.huttBountyKind == 0 || game.huttBountyKind == 3) &&
                 game.huttBountyTarget == __instance && GalacticGame.Now < game.huttBountyDeadline &&
                 HuttCartelRules.CanHire(HuttMercenaryMarket.CartelGoodwill) && ValidTarget(__instance);
         }

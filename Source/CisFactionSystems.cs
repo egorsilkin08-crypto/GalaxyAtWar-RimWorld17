@@ -149,8 +149,9 @@ namespace SWGalactic
                 return;
             }
             float wealth = home.wealthWatcher?.WealthTotal ?? 0f;
-            int days = now / Day;
-            float cap = days < 45 ? 400f : days < 120 ? 700f : days < 240 ? 1000f : 1400f;
+            int era = new[] { "SW_BlasterEngineering", "SW_WarEngineering", "SW_DroidEngineering",
+                "SW_SpaceLogistics", "SW_MaterialEngineering", "SW_LightsaberEngineering" }.Count(GalacticGame.HasResearch);
+            float cap = era < 2 ? 400f : era < 4 ? 700f : era < 6 ? 1000f : 1400f;
             float points = Math.Min(parms.points, Math.Min(cap, Math.Max(100f, wealth * .025f)));
             parms.points = points;
             parms.faction = faction;

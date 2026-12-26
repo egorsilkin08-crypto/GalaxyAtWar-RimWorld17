@@ -43,6 +43,8 @@ namespace SWGalactic
                 {
                     p.Note("Найм и заказы открыты при отношениях выше −50; торговые технологии смотрите в исследованиях.");
                     IntegratedFactionPages.RenderDebt(g, p, m);
+                    string hunt = CartelBountyHunts.Status(g);
+                    if (hunt != null) p.Note(hunt, true);
                 }
                 if (f.def.defName == CisFactionSystems.FactionId)
                     p.Note("Технологии КНС: от +20; промышленные заказы: выше −50; при −50 и ниже возможны налёты.");

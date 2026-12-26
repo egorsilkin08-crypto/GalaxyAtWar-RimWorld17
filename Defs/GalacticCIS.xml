@@ -807,6 +807,7 @@
       <li>SW_GalacticCaravan</li>
       <li>Caravan_Outlander_BulkGoods</li>
       <li>Caravan_Outlander_CombatSupplier</li>
+      <li>SW_CIS_IndustrialCaravan</li>
     </caravanTraderKinds>
     <visitorTraderKinds>
       <li>Visitor_Outlander_Standard</li>
@@ -814,6 +815,7 @@
     <baseTraderKinds>
       <li>Base_Outlander_Standard</li>
       <li>SW_GalacticCaravan</li>
+      <li>SW_CIS_IndustrialCaravan</li>
     </baseTraderKinds>
     <raidCommonalityFromPointsCurve>
       <points>
@@ -873,5 +875,188 @@
     <fixedLeaderKinds>
       <li>Villager</li>
     </fixedLeaderKinds>
+    <goodwillToMakeHostile>-50</goodwillToMakeHostile>
+    <goodwillToStopHostile>-49</goodwillToStopHostile>
   </FactionDef>
+  <ResearchProjectDef>
+    <defName>SW_CIS_ResearchSiege</defName>
+    <label>производство тяжёлых машин</label>
+    <description>Открывает тяжёлую двухклеточную машину «Вал-12».</description>
+    <baseCost>2100</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>SW_CIS_IndustryTab</tab>
+    <researchViewX>3</researchViewX>
+    <researchViewY>0</researchViewY>
+    <prerequisites>
+      <li>SW_CIS_ResearchHeavy</li>
+      <li>SW_CIS_ResearchLogistics</li>
+      <li>SW_WarEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>SW_CIS_SiegeVehicle</defName>
+    <label>Вал-12 «Цитадель»</label>
+    <description>Тяжёлая машина 2×2, управляется поселенцем или дроидом; орудие дальнего боя с площадным уроном.</description>
+    <thingClass>SWGalactic.CisSiegeVehicle</thingClass>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <techLevel>Spacer</techLevel>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <canOverlapZones>false</canOverlapZones>
+    <stealable>false</stealable>
+    <graphicData>
+      <texPath>SWGAW/CIS/SiegeVehicle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.15,2.15)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>630</MaxHitPoints>
+      <MarketValue>4500</MarketValue>
+      <Mass>110</Mass>
+      <Flammability>0.08</Flammability>
+      <Beauty>-3</Beauty>
+    </statBases>
+    <building>
+      <isEdifice>true</isEdifice>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_CIS_SiegeModule</defName>
+    <label>шасси Вал-12</label>
+    <description>Собранное шасси тяжёлой машины. Разверните через существующий раздел «Дроиды».</description>
+    <stackLimit>1</stackLimit>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>SWGAW/CIS/SiegeModule</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <MarketValue>4500</MarketValue>
+      <Mass>24</Mass>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.35</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <RecipeDef>
+    <defName>SW_CIS_RecipeSiege</defName>
+    <label>собрать Вал-12</label>
+    <description>Изготовление: собрать Вал-12.</description>
+    <jobString>собрать Вал-12.</jobString>
+    <workAmount>55000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <researchPrerequisite>SW_CIS_ResearchSiege</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SW_Durasteel</li>
+          </thingDefs>
+        </filter>
+        <count>110</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SW_ElectronicParts</li>
+          </thingDefs>
+        </filter>
+        <count>18</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>35</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SW_ResonanceCore</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>SW_Durasteel</li>
+        <li>SW_ElectronicParts</li>
+        <li>ComponentIndustrial</li>
+        <li>Plasteel</li>
+        <li>SW_ResonanceCore</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <SW_CIS_SiegeModule>1</SW_CIS_SiegeModule>
+    </products>
+    <recipeUsers>
+      <li>SW_CIS_AssemblyBay</li>
+    </recipeUsers>
+  </RecipeDef>
+  <JobDef>
+    <defName>SW_CIS_BoardSiege</defName>
+    <driverClass>SWGalactic.JobDriver_CisBoardSiege</driverClass>
+    <reportString>садится в тяжёлую машину.</reportString>
+  </JobDef>
+  <TraderKindDef>
+    <defName>SW_CIS_IndustrialCaravan</defName>
+    <label>промышленный караван Торговой федерации</label>
+    <orbital>false</orbital>
+    <requestable>true</requestable>
+    <commonality>0.65</commonality>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>500~900</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Steel</thingDef>
+        <countRange>70~180</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>SW_Durasteel</thingDef>
+        <countRange>15~60</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>SW_ElectronicParts</thingDef>
+        <countRange>3~10</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ComponentIndustrial</thingDef>
+        <countRange>4~15</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>SW_CIS_ModuleLine</thingDef>
+        <countRange>0~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>SW_CIS_ModuleHeavy</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
 </Defs>

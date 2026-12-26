@@ -59,7 +59,7 @@ assert factory.findtext("thingClass")=="Building_WorkTable"
 check_png(art/(factory.findtext("./graphicData/texPath")+".png"))
 assert factory.findtext("./researchPrerequisites/li") == "SW_CIS_ResearchFoundation"
 projects=[e for n,e in defs.items() if n.startswith("SW_CIS_Research")]
-assert len(projects)==7 and all(e.tag=="ResearchProjectDef" for e in projects)
+assert len(projects)==8 and all(e.tag=="ResearchProjectDef" for e in projects)
 for e in projects:
     for pre in e.findall("./prerequisites/li"): assert pre.text in defs, pre.text
 s = Path("Source/CisFactionSystems.cs").read_text()
@@ -75,4 +75,4 @@ for token in ("Scribe_References.Look(ref attackTarget","Scribe_Values.Look(ref 
               "p.HostileTo(this)","d.Faction?.HostileTo(Faction.OfPlayer)","GalacticGame.Consume(Map",
               "injury.Heal(8f)","GenDraw.DrawRadiusRing","Retiring"):
     assert token in d, f"missing pawn behavior: {token}"
-print(f"CIS validation passed: 4 distinct mechanical chassis, {len(hashes)} independent directions, 4 modules, 7 research projects, faction and factory")
+print(f"CIS validation passed: 4 distinct mechanical chassis, {len(hashes)} independent directions, 4 modules, 8 research projects, faction and factory")

@@ -18,7 +18,12 @@ namespace SWGalactic
                 p.ActionRow(profile.Label + " · " + profile.Price, profile.Description,
                     () => CartelOrdinaryMercenaries.Hire(map, profile), CartelOrdinaryMercenaries.BlockReason(map, profile),
                     "Нанять за " + profile.Price + " серебра?");
-            p.Head("Уникальные охотники");
+            p.Head("Индивидуальные охотники картеля");
+            p.Note("Оригинальные охотники. Каждый может появиться в кампании один раз — при найме или в редком опасном рейде.");
+            foreach (var elite in CartelEliteMercenaries.All)
+                p.ActionRow(elite.Name + " · " + elite.Price, elite.Detail, () => CartelEliteMercenaries.Hire(g, map, elite),
+                    CartelEliteMercenaries.BlockReason(g, map, elite), "Нанять за " + elite.Price + " серебра?");
+            p.Head("Именные досье");
             p.Note("Каждый уникальный охотник доступен только один раз. Для найма нужны отдельная экипировка и проверенная графика.");
             foreach (var profile in HuttMercenaryRoster.All)
             {
@@ -35,13 +40,15 @@ namespace SWGalactic
         {
             HuttBountyBoard.Refresh(g);
             p.Head("Заказы картеля");
+            string hunt = CartelBountyHunts.Status(g);
+            if (hunt != null) p.Note(hunt, true);
             p.Note("Выполнено: " + g.huttBountyCompletedCount + " · Репутация: " + g.huttBountyReputation + "/100. Один заказ одновременно.");
             string access = map == null || !map.IsPlayerHome ? "Откройте домашнюю карту."
                 : HuttDebtOffice.Cartel == null || !HuttCartelRules.CanHire(HuttMercenaryMarket.CartelGoodwill) ? "Картель недоступен при отношениях −50 и ниже." : null;
             if (g.huttBountyState != 0)
             {
                 int kind = g.huttBountyKind;
-                p.Info(g.huttBountyLabel, (kind == 2 ? "Подавить вражеский гарнизон" : kind == 1 ? "Захватить живым и передать картелю" : "Устранить вражескую цель") +
+                p.Info(g.huttBountyLabel, (kind == 2 ? "Подавить вражеский гарнизон" : kind == 1 ? "Захватить живым и передать картелю" : kind == 3 ? "Устранить опасного охотника" : "Устранить вражескую цель") +
                     " · " + HuttBountyBoard.RewardFor(kind) + " серебра");
                 if (g.huttBountyState == 1)
                 {
@@ -65,21 +72,21 @@ namespace SWGalactic
             }
             string blocked = access ?? (HuttBountyBoard.Ready ? null : "Система заказов недоступна.") ?? Panel.Wait(g.huttBountyNextOffer);
             var targets = HuttBountyBoard.FindTargets(map);
-            foreach (int kind in new[] { 0, 1 })
+            foreach (int kind in new[] { 0, 1, 3 })
             {
                 int choice = kind;
-                p.ActionRow(kind == 0 ? "Заказ на устранение" : "Заказ на захват",
+                p.ActionRow(kind == 0 ? "Заказ на устранение" : kind == 1 ? "Заказ на захват" : "Розыск опасной цели",
                     HuttBountyBoard.RewardFor(kind) + " серебра · выберите реальную видимую вражескую цель на домашней карте.",
                     () =>
                     {
-                        var options = HuttBountyBoard.FindTargets(map).Select(t => new FloatMenuOption(t.LabelShort + " · " + t.Faction.Name, () =>
+                        var options = HuttBountyBoard.FindTargets(map, choice == 3).Select(t => new FloatMenuOption(t.LabelShort + " · " + t.Faction.Name, () =>
                         {
                             if (!HuttBountyBoard.Accept(map, t, choice)) GalacticGame.Notice("Цель или заказ больше недоступны.");
                         })).ToList();
                         if (options.Count == 0) return false;
                         Find.WindowStack.Add(new FloatMenu(options));
                         return true;
-                    }, blocked ?? (targets.Count == 0 ? "Нет подходящих целей." : null));
+                    }, blocked ?? ((kind == 3 ? HuttBountyBoard.FindTargets(map, true).Count : targets.Count) == 0 ? "Нет подходящих целей." : null));
             }
             p.ActionRow("Заказ на гарнизон", "500 серебра · 12 суток · подавить защитников вражеского поселения с участием ваших бойцов.", () =>
             {
@@ -141,6 +148,12 @@ namespace SWGalactic
                     def?.uiIcon);
                 p.ActionRow("Развернуть", "Создать дроида рядом с владельцем.", () => CisFactionSystems.Deploy(owner, profile), CisFactionSystems.DeployReason(owner, profile));
             }
+            p.Head("Тяжёлая машина");
+            var vehicle = DefDatabase<ThingDef>.GetNamedSilentFail(CisSiegeVehicle.ModuleId);
+            p.Info("Вал-12 «Цитадель»", "Машина 2×2. Экипаж: поселенец или дроид КНС. Площадной урон, разброс и длительная перезарядка.",
+                vehicle?.uiIcon);
+            p.ActionRow("Развернуть машину", "Соберите шасси на сборочном терминале. Нужна свободная площадка 2×2.",
+                () => CisSiegeVehicle.Deploy(owner), CisSiegeVehicle.DeployReason(owner));
         }
     }
 }
