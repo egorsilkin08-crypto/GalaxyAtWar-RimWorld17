@@ -64,7 +64,7 @@ namespace SWGalactic
             {
                 defaultLabel = "Картель Хаттов",
                 defaultDesc = "Чёрный рынок и наёмники. Найм доступен при отношениях от -49 до +100.",
-                icon = TexCommand.Trade,
+                icon = TexCommand.Attack,
                 action = () => Find.WindowStack.Add(new HuttMercenaryMarketWindow(map))
             };
         }
