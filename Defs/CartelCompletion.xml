@@ -735,7 +735,6 @@
         </filter>
       </fixedStorageSettings>
       <defaultStorageSettings>
-        <priority>Important</priority>
         <filter>
           <thingDefs>
             <li>SW_CartelGearHeavyPistol</li>
@@ -983,8 +982,8 @@
       <li Class="CompProperties_Explosive">
         <explosiveRadius>2.1</explosiveRadius>
         <explosiveDamageType>Bomb</explosiveDamageType>
-        <explosiveDamageAmountBase>24</explosiveDamageAmountBase>
-        <explosiveArmorPenetrationBase>0.1</explosiveArmorPenetrationBase>
+        <damageAmountBase>24</damageAmountBase>
+        <armorPenetrationBase>0.1</armorPenetrationBase>
       </li>
     </comps>
   </ThingDef>

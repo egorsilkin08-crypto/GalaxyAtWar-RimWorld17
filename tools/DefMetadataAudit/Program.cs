@@ -7,6 +7,12 @@ if (args.Length != 2) throw new ArgumentException("Pass Assembly-CSharp.dll and 
 using var stream = File.OpenRead(args[0]);
 using var pe = new PEReader(stream);
 var md = pe.GetMetadataReader();
+if(args[1]=="--assembly-version")
+{
+    var assembly=md.GetAssemblyDefinition();
+    Console.WriteLine(md.GetString(assembly.Name)+" "+assembly.Version);
+    return md.GetString(assembly.Name)=="GalaxyAtWar" && assembly.Version==new Version(1,8,0,0)?0:1;
+}
 var names = new Dictionary<string, List<TypeDefinitionHandle>>(StringComparer.Ordinal);
 foreach (var handle in md.TypeDefinitions)
 {
@@ -45,7 +51,16 @@ void CheckMember(string type,XElement field,string context)
     members++;
     var handles=Resolve(type).ToArray();
     if(handles.Length==0){errors.Add("Missing metadata type: "+type+" ("+context+")");return;}
-    if(!handles.Any(h=>HasMember(h,field.Name.LocalName,new()))) errors.Add(context+": "+type+"."+field.Name.LocalName);
+    if(!handles.Any(h=>HasMember(h,field.Name.LocalName,new())))
+    {
+        errors.Add(context+": "+type+"."+field.Name.LocalName);
+        foreach(var h in handles)
+        {
+            var metadata=md.GetTypeDefinition(h);
+            var fields=metadata.GetFields().Select(x=>md.GetString(md.GetFieldDefinition(x).Name)).Order();
+            Console.WriteLine("Known members of "+type+": "+string.Join(", ",fields));
+        }
+    }
 }
 void CheckType(string type,string context)
 {

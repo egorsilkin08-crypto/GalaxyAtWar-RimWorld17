@@ -120,6 +120,7 @@ jobs:
         run: |
           test -s work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
           file work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
+          dotnet run --project tools/DefMetadataAudit/DefMetadataAudit.csproj -- work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll --assembly-version
 
       - name: Package 1.8.0 release candidate
         run: |
