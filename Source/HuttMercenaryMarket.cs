@@ -115,6 +115,7 @@ namespace SWGalactic
                 pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
                     kind, Faction.OfPlayer, forceGenerateNewPawn: true, canGeneratePawnRelations: false));
                 if (pawn == null) throw new InvalidOperationException("PawnGenerator returned null.");
+                pawn.Name = new NameSingle(profile.Name);
 
                 IntVec3 cell;
                 if (!CellFinder.TryFindRandomSpawnCellForPawnNear(map.Center, map, out cell, 8))
