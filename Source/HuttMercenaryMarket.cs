@@ -162,6 +162,7 @@ namespace SWGalactic
     internal sealed class HuttMercenaryMarketWindow : Window
     {
         private readonly Map map;
+        private Vector2 scroll;
 
         internal HuttMercenaryMarketWindow(Map map)
         {
@@ -176,43 +177,58 @@ namespace SWGalactic
 
         public override void DoWindowContents(Rect rect)
         {
-            Widgets.Label(new Rect(rect.x, rect.y, rect.width, 34), "КАРТЕЛЬ ХАТТОВ · ЧЁРНЫЙ РЫНОК");
+            Widgets.Label(new Rect(rect.x, rect.y, Math.Max(1, rect.width - 166), 34), "КАРТЕЛЬ ХАТТОВ · ЧЁРНЫЙ РЫНОК");
+            if (Widgets.ButtonText(new Rect(rect.xMax - 156, rect.y, 156, 32), "Доска заказов"))
+                Find.WindowStack.Add(new HuttBountyBoardWindow(map));
             int goodwill = HuttMercenaryMarket.CartelGoodwill;
             Widgets.Label(new Rect(rect.x, rect.y + 36, rect.width, 28),
                 "Отношения: " + goodwill + "   ·   Серебро: " + GalacticGame.Count(map, "Silver"));
-            float y = rect.y + 72;
-            foreach (var profile in HuttMercenaryRoster.All)
+            Rect viewport = new Rect(rect.x, rect.y + 72, rect.width, Math.Max(1, rect.height - 106));
+            Rect content = new Rect(0, 0, Math.Max(1, viewport.width - 22),
+                Math.Max(viewport.height, HuttMercenaryRoster.All.Count * 65f));
+            Widgets.BeginScrollView(viewport, ref scroll, content);
+            try
             {
-                if (y + 48 > rect.yMax - 8) break;
-                Rect row = new Rect(rect.x, y, rect.width, 46);
-                Widgets.DrawLightHighlight(row);
-                Widgets.Label(new Rect(row.x + 8, row.y + 3, row.width * 0.29f, 40),
-                    profile.Name + (profile.Elite ? " · ЭЛИТА" : ""));
-                Widgets.Label(new Rect(row.x + row.width * 0.30f, row.y + 3, row.width * 0.42f, 40),
-                    profile.Role + "\n" + profile.SignatureEquipment);
-                Widgets.Label(new Rect(row.x + row.width * 0.73f, row.y + 3, 90, 40), profile.Price + " серебра");
-                string reason = HuttMercenaryMarket.BlockReason(map, profile);
-                Rect button = new Rect(row.xMax - 112, row.y + 7, 104, 32);
-                if (reason == null)
+                float y = 0;
+                foreach (var profile in HuttMercenaryRoster.All)
                 {
-                    if (Widgets.ButtonText(button, "Нанять"))
+                    Rect row = new Rect(0, y, content.width, 62);
+                    Widgets.DrawLightHighlight(row);
+                    Widgets.Label(new Rect(row.x + 8, row.y + 3, row.width * 0.24f, 56),
+                        profile.Name + (profile.Elite ? " · ЭЛИТА" : ""));
+                    Widgets.Label(new Rect(row.x + row.width * 0.25f, row.y + 3, row.width * 0.37f, 56),
+                        profile.Role + "\n" + profile.SignatureEquipment);
+                    Widgets.Label(new Rect(row.x + row.width * 0.63f, row.y + 3, row.width * 0.15f, 56), profile.Price + " серебра");
+                    string reason = HuttMercenaryMarket.BlockReason(map, profile);
+                    Rect button = new Rect(row.x + row.width * 0.79f, row.y + 12, row.width * 0.20f, 32);
+                    if (reason == null)
                     {
-                        if (HuttMercenaryMarket.Hire(map, profile)) Close();
-                        else Messages.Message("Найм не удался. Серебро не должно быть списано.", MessageTypeDefOf.RejectInput, false);
+                        if (Widgets.ButtonText(button, "Нанять"))
+                        {
+                            if (HuttMercenaryMarket.Hire(map, profile))
+                            {
+                                Close();
+                                return;
+                            }
+                            else Messages.Message("Найм не удался. Серебро не должно быть списано.", MessageTypeDefOf.RejectInput, false);
+                        }
                     }
+                    else
+                    {
+                        GUI.color = Color.gray;
+                        Widgets.ButtonText(button, HuttMercenaryMarket.HasBeenRecruited(profile.Id) ? "Нанят" : "Недоступен");
+                        GUI.color = Color.white;
+                        TooltipHandler.TipRegion(button, reason);
+                    }
+                    y += 65;
                 }
-                else
-                {
-                    GUI.color = Color.gray;
-                    Widgets.ButtonText(button, HuttMercenaryMarket.HasBeenRecruited(profile.Id) ? "Нанят" : "Недоступен");
-                    GUI.color = Color.white;
-                    TooltipHandler.TipRegion(button, reason);
-                }
-                y += 50;
             }
-            if (y + 25 <= rect.yMax)
-                Widgets.Label(new Rect(rect.x, y, rect.width, 24),
-                    "Найм становится доступен от -49. При -50 и ниже обычные контракты прекращаются.");
+            finally
+            {
+                Widgets.EndScrollView();
+            }
+            Widgets.Label(new Rect(rect.x, rect.yMax - 32, rect.width, 32),
+                "Найм доступен от -49. При -50 и ниже обычные контракты прекращаются.");
         }
     }
 }
