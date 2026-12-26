@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>SW_StationResearch</defName>
+    <label>Станция научного дроида</label>
+    <description>Автономно начисляет 2,5 очка текущего исследования каждые 1000 тиков при наличии электричества.</description>
+    <thingClass>SWGalactic.StationaryDroid</thingClass>
+    <category>Building</category>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>SWGAW/Resources/ResearchDroid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <isAutoAttackableMapObject>true</isAutoAttackableMapObject>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.38</fillPercent>
+    <designationCategory>Production</designationCategory>
+    <statBases>
+      <WorkToBuild>1600</WorkToBuild>
+      <MaxHitPoints>110</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <costList>
+      <SW_ResearchDroid>1</SW_ResearchDroid>
+      <Steel>20</Steel>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>SW_DroidEngineering</li>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>100</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+    <building>
+      <isInert>false</isInert>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>SW_StationRepair</defName>
+    <label>Станция ремонтного дроида</label>
+    <description>Периодически ремонтирует повреждённые постройки рядом. Не ремонтирует другие станции.</description>
+    <thingClass>SWGalactic.StationaryDroid</thingClass>
+    <category>Building</category>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>SWGAW/Resources/RepairDroid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <isAutoAttackableMapObject>true</isAutoAttackableMapObject>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.38</fillPercent>
+    <designationCategory>Production</designationCategory>
+    <statBases>
+      <WorkToBuild>1600</WorkToBuild>
+      <MaxHitPoints>130</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <costList>
+      <SW_RepairDroid>1</SW_RepairDroid>
+      <Steel>25</Steel>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>SW_DroidEngineering</li>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>120</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+    <building>
+      <isInert>false</isInert>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>SW_StationCombat</defName>
+    <label>Пост боевого дроида</label>
+    <description>Автономная боевая установка: 9 урона каждые 500 тиков, радиус 9 клеток, требуется видимость и электричество.</description>
+    <thingClass>SWGalactic.StationaryDroid</thingClass>
+    <category>Building</category>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>SWGAW/Resources/CombatDroid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <isAutoAttackableMapObject>true</isAutoAttackableMapObject>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.38</fillPercent>
+    <designationCategory>Production</designationCategory>
+    <statBases>
+      <WorkToBuild>1600</WorkToBuild>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <costList>
+      <SW_CombatDroid>1</SW_CombatDroid>
+      <Steel>30</Steel>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>SW_DroidEngineering</li>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+    <building>
+      <isInert>false</isInert>
+    </building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>SW_StationWalker</defName>
+    <label>Позиция шагохода</label>
+    <description>Тяжёлая опорная установка: 15 урона каждые 500 тиков, радиус 12 клеток, требуется видимость и питание.</description>
+    <thingClass>SWGalactic.StationaryDroid</thingClass>
+    <category>Building</category>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>SWGAW/Resources/WalkerDroid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <isAutoAttackableMapObject>true</isAutoAttackableMapObject>
+    <passability>PassThroughOnly</passability>
+    <pathCost>25</pathCost>
+    <fillPercent>0.38</fillPercent>
+    <designationCategory>Production</designationCategory>
+    <statBases>
+      <WorkToBuild>1600</WorkToBuild>
+      <MaxHitPoints>210</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <costList>
+      <SW_WalkerDroid>1</SW_WalkerDroid>
+      <Steel>45</Steel>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>SW_WarEngineering</li>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>240</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+    <building>
+      <isInert>false</isInert>
+    </building>
+  </ThingDef>
+</Defs>

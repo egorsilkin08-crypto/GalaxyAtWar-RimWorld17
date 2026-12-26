@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_NeedNebulaTonic.label>тоник туманности</SW_NeedNebulaTonic.label>
+  <SW_NeedNebulaTonic.description>Вымышленная зависимость порождает потребность в веществе.</SW_NeedNebulaTonic.description>
+  <SW_NeedStarbrew.label>звёздный эль</SW_NeedStarbrew.label>
+  <SW_NeedStarbrew.description>Вымышленная зависимость порождает потребность в веществе.</SW_NeedStarbrew.description>
+  <SW_NeedDreamVapor.label>сонный пар</SW_NeedDreamVapor.label>
+  <SW_NeedDreamVapor.description>Вымышленная зависимость порождает потребность в веществе.</SW_NeedDreamVapor.description>
+</LanguageData>

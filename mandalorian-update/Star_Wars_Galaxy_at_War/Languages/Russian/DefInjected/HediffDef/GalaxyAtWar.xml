@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_ForceWard.label>эгида Силы</SW_ForceWard.label>
+  <SW_ForceWard.description>Эгида снижает входящий урон на 36% примерно на 37 секунд.</SW_ForceWard.description>
+  <SW_PhantomMantle.label>призрачная мантия</SW_PhantomMantle.label>
+  <SW_PhantomMantle.description>На 45 секунд снижает входящий урон на 28%, ускоряет передвижение и повышает шанс уклонения.</SW_PhantomMantle.description>
+  <SW_Mounted.label>ездовой спутник</SW_Mounted.label>
+  <SW_Mounted.description>Скорость передвижения повышена на 0,65, пока спутник находится в пределах 14 клеток.</SW_Mounted.description>
+  <SW_Ironkin.label>наследие железнорождённых</SW_Ironkin.label>
+  <SW_Ironkin.description>Высокий болевой порог позволяет дольше оставаться на ногах, но скорость передвижения снижена.</SW_Ironkin.description>
+  <SW_Sandkin.label>наследие дюнных кланов</SW_Sandkin.label>
+  <SW_Sandkin.description>Жаркий климат переносится легче, скорость передвижения немного выше.</SW_Sandkin.description>
+  <SW_Frostkin.label>наследие морозных кланов</SW_Frostkin.label>
+  <SW_Frostkin.description>Устойчивость к холоду сочетается с повышенной скоростью исследований.</SW_Frostkin.description>
+  <SW_Starborn.label>наследие звёздных странников</SW_Starborn.label>
+  <SW_Starborn.description>Повышены точность стрельбы и социальное влияние.</SW_Starborn.description>
+  <SW_HighNebulaTonic.label>эффект: тоник туманности</SW_HighNebulaTonic.label>
+  <SW_HighNebulaTonic.description>Временный вымышленный эффект.</SW_HighNebulaTonic.description>
+  <SW_TolNebulaTonic.label>толерантность: тоник туманности</SW_TolNebulaTonic.label>
+  <SW_TolNebulaTonic.description>Привыкание ослабляет действие вещества при повторном употреблении.</SW_TolNebulaTonic.description>
+  <SW_AddNebulaTonic.label>зависимость: тоник туманности</SW_AddNebulaTonic.label>
+  <SW_AddNebulaTonic.description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</SW_AddNebulaTonic.description>
+  <SW_AddNebulaTonic.stages.1.label>отмена</SW_AddNebulaTonic.stages.1.label>
+  <SW_HighStarbrew.label>эффект: звёздный эль</SW_HighStarbrew.label>
+  <SW_HighStarbrew.description>Временный вымышленный эффект.</SW_HighStarbrew.description>
+  <SW_TolStarbrew.label>толерантность: звёздный эль</SW_TolStarbrew.label>
+  <SW_TolStarbrew.description>Привыкание ослабляет действие вещества при повторном употреблении.</SW_TolStarbrew.description>
+  <SW_AddStarbrew.label>зависимость: звёздный эль</SW_AddStarbrew.label>
+  <SW_AddStarbrew.description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</SW_AddStarbrew.description>
+  <SW_AddStarbrew.stages.1.label>отмена</SW_AddStarbrew.stages.1.label>
+  <SW_HighDreamVapor.label>эффект: сонный пар</SW_HighDreamVapor.label>
+  <SW_HighDreamVapor.description>Временный вымышленный эффект.</SW_HighDreamVapor.description>
+  <SW_TolDreamVapor.label>толерантность: сонный пар</SW_TolDreamVapor.label>
+  <SW_TolDreamVapor.description>Привыкание ослабляет действие вещества при повторном употреблении.</SW_TolDreamVapor.description>
+  <SW_AddDreamVapor.label>зависимость: сонный пар</SW_AddDreamVapor.label>
+  <SW_AddDreamVapor.description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</SW_AddDreamVapor.description>
+  <SW_AddDreamVapor.stages.1.label>отмена</SW_AddDreamVapor.stages.1.label>
+  <SW_HighNebulaTonic.labelNoun>эффект: тоник туманности</SW_HighNebulaTonic.labelNoun>
+  <SW_HighStarbrew.labelNoun>эффект: звёздный эль</SW_HighStarbrew.labelNoun>
+  <SW_HighDreamVapor.labelNoun>эффект: сонный пар</SW_HighDreamVapor.labelNoun>
+  <SW_PilotFocus.label>концентрация пилота</SW_PilotFocus.label>
+  <SW_PilotFocus.description>На 50 секунд повышает точность стрельбы и ускоряет прицеливание.</SW_PilotFocus.description>
+  <SW_CouncilResolve.label>решимость сената</SW_CouncilResolve.label>
+  <SW_CouncilResolve.description>На 50 секунд повышает социальное влияние и снижает порог нервного срыва.</SW_CouncilResolve.description>
+</LanguageData>

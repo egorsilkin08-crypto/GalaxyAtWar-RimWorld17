@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_TrooperBoltLine.label>энергетический импульс винтовки</SW_TrooperBoltLine.label>
+  <SW_TrooperLineRifle.label>импульсная винтовка «Дозор»</SW_TrooperLineRifle.label>
+  <SW_TrooperLineRifle.description>Стандартное оружие штурмовиков: короткая очередь, средняя дальность и хороший темп.</SW_TrooperLineRifle.description>
+  <SW_TrooperBoltScout.label>энергетический импульс карабина</SW_TrooperBoltScout.label>
+  <SW_TrooperScoutCarbine.label>карабин разведчика «Горизонт»</SW_TrooperScoutCarbine.label>
+  <SW_TrooperScoutCarbine.description>Точный одиночный импульс для разведки и прикрытия с большой дистанции; невысокий темп.</SW_TrooperScoutCarbine.description>
+  <SW_TrooperBoltHeavy.label>энергетический импульс повторителя</SW_TrooperBoltHeavy.label>
+  <SW_TrooperHeavyRepeater.label>тяжёлый повторитель «Бастион»</SW_TrooperHeavyRepeater.label>
+  <SW_TrooperHeavyRepeater.description>Пять импульсов за очередь на малой и средней дистанции. Тяжёлый корпус замедляет носителя.</SW_TrooperHeavyRepeater.description>
+  <SW_TrooperBoltOfficer.label>энергетический импульс пистолета</SW_TrooperBoltOfficer.label>
+  <SW_TrooperOfficerPistol.label>командный бластер «Сигнал»</SW_TrooperOfficerPistol.label>
+  <SW_TrooperOfficerPistol.description>Лёгкое личное оружие офицера; два импульса, быстрое прицеливание, меньшая дальность.</SW_TrooperOfficerPistol.description>
+  <SW_TrooperLineArmor.label>броня штурмовика «Дозор»</SW_TrooperLineArmor.label>
+  <SW_TrooperLineArmor.description>Универсальная белая керамическая броня штурмовой пехоты.</SW_TrooperLineArmor.description>
+  <SW_TrooperScoutArmor.label>броня разведчика «Горизонт»</SW_TrooperScoutArmor.label>
+  <SW_TrooperScoutArmor.description>Облегчённые панели и мягкая защита. Быстрое перемещение, более слабая броня.</SW_TrooperScoutArmor.description>
+  <SW_TrooperHeavyArmor.label>броня тяжёлого штурмовика «Бастион»</SW_TrooperHeavyArmor.label>
+  <SW_TrooperHeavyArmor.description>Толстые бескаровые пластины. Сильная защита за счёт скорости и массы.</SW_TrooperHeavyArmor.description>
+  <SW_TrooperLineHelmet.label>шлем штурмовика «Дозор»</SW_TrooperLineHelmet.label>
+  <SW_TrooperLineHelmet.description>Универсальный защищённый шлем с закрытым визором.</SW_TrooperLineHelmet.description>
+  <SW_TrooperScoutHelmet.label>шлем разведчика «Горизонт»</SW_TrooperScoutHelmet.label>
+  <SW_TrooperScoutHelmet.description>Лёгкий визор помогает прицеливанию и не перегружает голову.</SW_TrooperScoutHelmet.description>
+  <SW_TrooperHeavyHelmet.label>шлем тяжёлого штурмовика «Бастион»</SW_TrooperHeavyHelmet.label>
+  <SW_TrooperHeavyHelmet.description>Усиленная защита головы, большая масса.</SW_TrooperHeavyHelmet.description>
+  <SW_TrooperOfficerHelmet.label>офицерский шлем «Сигнал»</SW_TrooperOfficerHelmet.label>
+  <SW_TrooperOfficerHelmet.description>Белый командный шлем с красным знаком подразделения и связью.</SW_TrooperOfficerHelmet.description>
+  <SW_ShipSmugglerIncoming.label>грузовик «Звёздный Стриж»</SW_ShipSmugglerIncoming.label>
+  <SW_ShipDarkWingIncoming.label>перехватчик «Чёрное Крыло»</SW_ShipDarkWingIncoming.label>
+  <SW_ShipCrimsonIncoming.label>штабной челнок «Багровая Стрела»</SW_ShipCrimsonIncoming.label>
+  <SW_ShipExplorerIncoming.label>истребитель «Световой Путь»</SW_ShipExplorerIncoming.label>
+  <SW_ShipEnvoyIncoming.label>дипломатический шаттл «Вестник»</SW_ShipEnvoyIncoming.label>
+  <SW_ShipCourierIncoming.label>курьер «Свободный Ветер»</SW_ShipCourierIncoming.label>
+  <SW_TrooperLineRifle.tools.0.label>корпус</SW_TrooperLineRifle.tools.0.label>
+  <SW_TrooperScoutCarbine.tools.0.label>корпус</SW_TrooperScoutCarbine.tools.0.label>
+  <SW_TrooperHeavyRepeater.tools.0.label>корпус</SW_TrooperHeavyRepeater.tools.0.label>
+  <SW_TrooperOfficerPistol.tools.0.label>корпус</SW_TrooperOfficerPistol.tools.0.label>
+</LanguageData>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_HighCantinaAlcohol.label>эффект: кантинный алкоголь</SW_HighCantinaAlcohol.label>
+  <SW_HighCantinaAlcohol.description>Условная игровая механика: эффект, толерантность и возможная зависимость.</SW_HighCantinaAlcohol.description>
+  <SW_HighCantinaAlcohol.labelNoun>эффект: кантинный алкоголь</SW_HighCantinaAlcohol.labelNoun>
+  <SW_TolCantinaAlcohol.label>толерантность: кантинный алкоголь</SW_TolCantinaAlcohol.label>
+  <SW_TolCantinaAlcohol.description>Привыкание ослабляет действие вещества при повторном употреблении.</SW_TolCantinaAlcohol.description>
+  <SW_AddCantinaAlcohol.stages.1.label>синдром отмены</SW_AddCantinaAlcohol.stages.1.label>
+  <SW_AddCantinaAlcohol.label>зависимость: кантинный алкоголь</SW_AddCantinaAlcohol.label>
+  <SW_AddCantinaAlcohol.description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</SW_AddCantinaAlcohol.description>
+  <SW_HighCloudTobacco.label>эффект: туманный табак</SW_HighCloudTobacco.label>
+  <SW_HighCloudTobacco.description>Условная игровая механика: эффект, толерантность и возможная зависимость.</SW_HighCloudTobacco.description>
+  <SW_HighCloudTobacco.labelNoun>эффект: туманный табак</SW_HighCloudTobacco.labelNoun>
+  <SW_TolCloudTobacco.label>толерантность: туманный табак</SW_TolCloudTobacco.label>
+  <SW_TolCloudTobacco.description>Привыкание ослабляет действие вещества при повторном употреблении.</SW_TolCloudTobacco.description>
+  <SW_AddCloudTobacco.stages.1.label>синдром отмены</SW_AddCloudTobacco.stages.1.label>
+  <SW_AddCloudTobacco.label>зависимость: туманный табак</SW_AddCloudTobacco.label>
+  <SW_AddCloudTobacco.description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</SW_AddCloudTobacco.description>
+  <SW_SoulResonance.label>Резонанс душ</SW_SoulResonance.label>
+  <SW_SoulResonance.description>Постоянный бонус за рост ранга собранных душ.</SW_SoulResonance.description>
+  <SW_SoulResonance.stages.0.label>Шёпот</SW_SoulResonance.stages.0.label>
+  <SW_SoulResonance.stages.1.label>Эхо</SW_SoulResonance.stages.1.label>
+  <SW_SoulResonance.stages.2.label>Призрак</SW_SoulResonance.stages.2.label>
+  <SW_SoulResonance.stages.3.label>Вознесённая Пустота</SW_SoulResonance.stages.3.label>
+  <SW_SoulSeal.label>Печать эха</SW_SoulSeal.label>
+  <SW_SoulSeal.description>В течение 25 секунд отмеченная цель получает на 18% больше урона.</SW_SoulSeal.description>
+</LanguageData>

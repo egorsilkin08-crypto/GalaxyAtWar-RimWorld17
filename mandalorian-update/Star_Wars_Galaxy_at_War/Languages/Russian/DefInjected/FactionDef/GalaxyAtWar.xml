@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_FactionDominion.label>Галактическая Империя</SW_FactionDominion.label>
+  <SW_FactionDominion.description>Галактическая Империя стремится восстановить контроль над Внешним Кольцом и подавляет сопротивление военной силой.</SW_FactionDominion.description>
+  <SW_FactionDominion.fixedName>Галактическая Империя</SW_FactionDominion.fixedName>
+  <SW_FactionDominion.pawnSingular>галактический гражданин</SW_FactionDominion.pawnSingular>
+  <SW_FactionDominion.pawnsPlural>галактические граждане</SW_FactionDominion.pawnsPlural>
+  <SW_FactionDominion.leaderTitle>командир</SW_FactionDominion.leaderTitle>
+  <SW_FactionAlliance.label>Альянс повстанцев</SW_FactionAlliance.label>
+  <SW_FactionAlliance.description>Альянс повстанцев объединяет миры и ячейки сопротивления, выступающие против Империи.</SW_FactionAlliance.description>
+  <SW_FactionAlliance.fixedName>Альянс повстанцев</SW_FactionAlliance.fixedName>
+  <SW_FactionAlliance.pawnSingular>галактический гражданин</SW_FactionAlliance.pawnSingular>
+  <SW_FactionAlliance.pawnsPlural>галактические граждане</SW_FactionAlliance.pawnsPlural>
+  <SW_FactionAlliance.leaderTitle>командир</SW_FactionAlliance.leaderTitle>
+  <SW_FactionSyndicate.label>Картель Хаттов</SW_FactionSyndicate.label>
+  <SW_FactionSyndicate.description>Картель Хаттов контролирует торговые маршруты, контрабанду и наёмные отряды.</SW_FactionSyndicate.description>
+  <SW_FactionSyndicate.fixedName>Картель Хаттов</SW_FactionSyndicate.fixedName>
+  <SW_FactionSyndicate.pawnSingular>галактический гражданин</SW_FactionSyndicate.pawnSingular>
+  <SW_FactionSyndicate.pawnsPlural>галактические граждане</SW_FactionSyndicate.pawnsPlural>
+  <SW_FactionSyndicate.leaderTitle>командир</SW_FactionSyndicate.leaderTitle>
+  <SW_FactionMandalorians.label>Мандалорцы</SW_FactionMandalorians.label>
+  <SW_FactionMandalorians.description>Кланы Мандалора — независимые воины и охотники за головами.</SW_FactionMandalorians.description>
+  <SW_FactionMandalorians.fixedName>Мандалорцы</SW_FactionMandalorians.fixedName>
+  <SW_FactionMandalorians.pawnSingular>мандалорец</SW_FactionMandalorians.pawnSingular>
+  <SW_FactionMandalorians.pawnsPlural>мандалорцы</SW_FactionMandalorians.pawnsPlural>
+  <SW_FactionMandalorians.leaderTitle>манда'лор</SW_FactionMandalorians.leaderTitle>
+</LanguageData>

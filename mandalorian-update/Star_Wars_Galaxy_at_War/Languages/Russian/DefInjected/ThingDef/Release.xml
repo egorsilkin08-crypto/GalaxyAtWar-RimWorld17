@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_CantinaBench.label>Кантинная пивоварня</SW_CantinaBench.label>
+  <SW_CantinaBench.description>Здесь варят пиво и готовят крепкие напитки для кантины.</SW_CantinaBench.description>
+  <SW_SmokeBench.label>Мастерская табака</SW_SmokeBench.label>
+  <SW_SmokeBench.description>Мастерская для изготовления сигар из туманного листа.</SW_SmokeBench.description>
+  <SW_CantinaBeer.label>Кантинное пиво</SW_CantinaBeer.label>
+  <SW_CantinaBeer.description>Игровой продукт из вымышленного сырья. Может вызывать временный эффект, толерантность и зависимость.</SW_CantinaBeer.description>
+  <SW_CantinaVodka.label>Кантинная водка</SW_CantinaVodka.label>
+  <SW_CantinaVodka.description>Игровой продукт из вымышленного сырья. Может вызывать временный эффект, толерантность и зависимость.</SW_CantinaVodka.description>
+  <SW_CloudCigar.label>Сигара из туманного табака</SW_CloudCigar.label>
+  <SW_CloudCigar.description>Игровой продукт из вымышленного сырья. Может вызывать временный эффект, толерантность и зависимость.</SW_CloudCigar.description>
+  <SW_CantinaBeer.ingestible.ingestCommandString>Выпить {0}</SW_CantinaBeer.ingestible.ingestCommandString>
+  <SW_CantinaBeer.ingestible.ingestReportString>Пьёт {0}.</SW_CantinaBeer.ingestible.ingestReportString>
+  <SW_CantinaVodka.ingestible.ingestCommandString>Выпить {0}</SW_CantinaVodka.ingestible.ingestCommandString>
+  <SW_CantinaVodka.ingestible.ingestReportString>Пьёт {0}.</SW_CantinaVodka.ingestible.ingestReportString>
+  <SW_CloudCigar.ingestible.ingestCommandString>Выкурить {0}</SW_CloudCigar.ingestible.ingestCommandString>
+  <SW_CloudCigar.ingestible.ingestReportString>Курит {0}.</SW_CloudCigar.ingestible.ingestReportString>
+</LanguageData>

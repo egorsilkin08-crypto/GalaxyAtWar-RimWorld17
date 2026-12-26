@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <HediffDef>
+    <defName>SW_ForceWard</defName>
+    <label>эгида Силы</label>
+    <description>Эгида снижает входящий урон на 36% примерно на 37 секунд.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.64</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2200</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef>
+    <defName>SW_PhantomMantle</defName>
+    <label>призрачная мантия</label>
+    <description>На 45 секунд снижает входящий урон на 28%, ускоряет передвижение и повышает шанс уклонения.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.45</MoveSpeed>
+          <MeleeDodgeChance>0.1</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.72</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2700</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef>
+    <defName>SW_Mounted</defName>
+    <label>ездовой спутник</label>
+    <description>Скорость передвижения повышена на 0,65, пока спутник находится в пределах 14 клеток.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.65</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>SW_Ironkin</defName>
+    <label>наследие железнорождённых</label>
+    <description>Высокий болевой порог позволяет дольше оставаться на ногах, но скорость передвижения снижена.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <PainShockThreshold>0.08</PainShockThreshold>
+          <MoveSpeed>-0.1</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>SW_Sandkin</defName>
+    <label>наследие дюнных кланов</label>
+    <description>Жаркий климат переносится легче, скорость передвижения немного выше.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMax>9</ComfyTemperatureMax>
+          <MoveSpeed>0.1</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>SW_Frostkin</defName>
+    <label>наследие морозных кланов</label>
+    <description>Устойчивость к холоду сочетается с повышенной скоростью исследований.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMin>-12</ComfyTemperatureMin>
+          <ResearchSpeed>0.08</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>SW_Starborn</defName>
+    <label>наследие звёздных странников</label>
+    <description>Повышены точность стрельбы и социальное влияние.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.05</ShootingAccuracyPawn>
+          <SocialImpact>0.06</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>SW_PilotFocus</defName>
+    <label>концентрация пилота</label>
+    <description>На 50 секунд повышает точность стрельбы и ускоряет прицеливание.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.12</ShootingAccuracyPawn>
+          <AimingDelayFactor>-0.12</AimingDelayFactor>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef>
+    <defName>SW_CouncilResolve</defName>
+    <label>решимость сената</label>
+    <description>На 50 секунд повышает социальное влияние и снижает порог нервного срыва.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.15</MentalBreakThreshold>
+          <SocialImpact>0.1</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>3000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

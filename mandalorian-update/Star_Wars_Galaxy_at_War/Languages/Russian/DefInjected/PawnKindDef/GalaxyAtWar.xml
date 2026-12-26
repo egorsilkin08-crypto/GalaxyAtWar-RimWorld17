@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_SoldierDominion.label>имперский солдат</SW_SoldierDominion.label>
+  <SW_SoldierAlliance.label>боец Альянса повстанцев</SW_SoldierAlliance.label>
+  <SW_SoldierSyndicate.label>боец Картеля Хаттов</SW_SoldierSyndicate.label>
+  <SW_KindDunehorn.label>дюнорог</SW_KindDunehorn.label>
+  <SW_KindDunehorn.labelPlural>дюнороги</SW_KindDunehorn.labelPlural>
+  <SW_KindSandskink.label>песчаный сцинк</SW_KindSandskink.label>
+  <SW_KindSandskink.labelPlural>песчаные сцинки</SW_KindSandskink.labelPlural>
+  <SW_KindFroststrider.label>ледоход</SW_KindFroststrider.label>
+  <SW_KindFroststrider.labelPlural>ледоходы</SW_KindFroststrider.labelPlural>
+  <SW_KindGravtusk.label>гравобивень</SW_KindGravtusk.label>
+  <SW_KindGravtusk.labelPlural>гравобивни</SW_KindGravtusk.labelPlural>
+  <SW_KindSnowclaw.label>снегокоготь</SW_KindSnowclaw.label>
+  <SW_KindSnowclaw.labelPlural>снегокогти</SW_KindSnowclaw.labelPlural>
+  <SW_KindSparkcat.label>искрокот</SW_KindSparkcat.label>
+  <SW_KindSparkcat.labelPlural>искрокоты</SW_KindSparkcat.labelPlural>
+  <SW_KindBantha.label>банта</SW_KindBantha.label>
+  <SW_KindBantha.labelPlural>банты</SW_KindBantha.labelPlural>
+  <SW_KindTauntaun.label>таунтаун</SW_KindTauntaun.label>
+  <SW_KindTauntaun.labelPlural>таунтауны</SW_KindTauntaun.labelPlural>
+  <SW_KindDewback.label>дьюбэк</SW_KindDewback.label>
+  <SW_KindDewback.labelPlural>дьюбэки</SW_KindDewback.labelPlural>
+  <SW_KindNexu.label>нексу</SW_KindNexu.label>
+  <SW_KindNexu.labelPlural>нексу</SW_KindNexu.labelPlural>
+  <SW_KindRancor.label>ранкор</SW_KindRancor.label>
+  <SW_KindRancor.labelPlural>ранкоры</SW_KindRancor.labelPlural>
+  <SW_KindVaractyl.label>варактил</SW_KindVaractyl.label>
+  <SW_KindVaractyl.labelPlural>варактилы</SW_KindVaractyl.labelPlural>
+</LanguageData>

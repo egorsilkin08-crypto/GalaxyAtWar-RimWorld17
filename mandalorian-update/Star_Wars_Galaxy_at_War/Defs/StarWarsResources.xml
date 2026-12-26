@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_KyberCrystal</defName>
+    <label>кайбер-кристалл</label>
+    <description>Стабильный фокусирующий кристалл, выращенный в промышленной резонансной камере.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/KyberCrystal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>105</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_Durasteel</defName>
+    <label>дюрасталь</label>
+    <description>Плотный сплав для каркасов и энергетических камер.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/Durasteel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>0.04</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_ElectronicParts</defName>
+    <label>улучшенные электронные детали</label>
+    <description>Управляющие микросхемы и компактные регуляторы энергии.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/ElectronicParts</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>50</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>18</MarketValue>
+      <Mass>0.03</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_ResonanceCore</defName>
+    <label>резонансное ядро</label>
+    <description>Усовершенствованный регулятор энергии для элитной экипировки.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/ResonanceCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>220</MarketValue>
+      <Mass>0.14</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_ForceCrystal</defName>
+    <label>редкий кристалл Силы</label>
+    <description>Редкий минерал из караванов, поставок и экспедиций.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/ForceCrystal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>260</MarketValue>
+      <Mass>0.1</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_Beskar</defName>
+    <label>бескаровый сплав</label>
+    <description>Редкий усиленный сплав для элитной экипировки.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/Beskar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>28</MarketValue>
+      <Mass>0.08</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_Holocron</defName>
+    <label>голокрон</label>
+    <description>Хранилище знаний о Силе. Положите на склад и откройте «Галактика → Сила», чтобы выбрать путь одного поселенца.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/Holocron</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>410</MarketValue>
+      <Mass>0.25</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_SoulPrism</defName>
+    <label>призма душ</label>
+    <description>Положите призму на склад и откройте «Галактика → Души». При заключении договора расходуется одна призма.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/SoulPrism</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>590</MarketValue>
+      <Mass>0.35</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_ResearchDroid</defName>
+    <label>модуль научного дроида</label>
+    <description>Разворачивает мобильного исследователя. Выберите поселенца вне боя и нажмите «Дроиды». Из модуля также можно построить научную станцию.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/ResearchDroid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>600</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_RepairDroid</defName>
+    <label>модуль ремонтного дроида</label>
+    <description>Разворачивает мобильного ремонтного дроида, который чинит здания в радиусе 12 клеток от собственной позиции. Из модуля также можно построить ремонтную станцию.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/RepairDroid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>520</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_CombatDroid</defName>
+    <label>модуль боевого дроида</label>
+    <description>Разворачивает подвижного боевого дроида. Выберите противника или прикажите следовать за владельцем. Из модуля также можно построить боевой пост.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/CombatDroid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>750</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_WalkerDroid</defName>
+    <label>модуль боевого шагохода</label>
+    <description>Разворачивает подвижного боевого шагохода с дальностью 12 клеток. Из модуля также можно построить стационарную позицию.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/WalkerDroid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>1350</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_LandingBeacon</defName>
+    <label>посадочный маяк</label>
+    <description>Маяк отмечает место прибытия героя на личном челноке.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/LandingBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>200</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_ShuttleModel</defName>
+    <label>маркер звёздного челнока</label>
+    <description>Маркер прибытия личного челнока. Его можно переместить на склад.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/Shuttle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>250</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_ProbeDroid</defName>
+    <label>модуль разведывательного зонда</label>
+    <description>Модуль быстрого зонда. Разверните через меню «Дроиды». Помечает видимых врагов для мобильных боевых дроидов: +20% к их урону, без суммирования.</description>
+    <graphicData>
+      <texPath>SWGAW/Effects/DroneOrbit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>440</MarketValue>
+      <Mass>1.5</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+</Defs>

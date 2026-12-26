@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_GeneDune.label>дюнорождённые</SW_GeneDune.label>
+  <SW_GeneDune.description>Жаркий климат переносится легче, скорость передвижения немного выше.</SW_GeneDune.description>
+  <SW_GeneFrost.label>морозорождённые</SW_GeneFrost.label>
+  <SW_GeneFrost.description>Устойчивость к холоду сочетается с повышенной скоростью исследований.</SW_GeneFrost.description>
+  <SW_GeneIron.label>железнорождённые</SW_GeneIron.label>
+  <SW_GeneIron.description>Высокий болевой порог позволяет дольше оставаться на ногах, но скорость передвижения снижена.</SW_GeneIron.description>
+  <SW_GeneStar.label>звёздорождённые</SW_GeneStar.label>
+  <SW_GeneStar.description>Повышены точность стрельбы и социальное влияние.</SW_GeneStar.description>
+  <SW_GeneHollow.label>пустотники</SW_GeneHollow.label>
+  <SW_GeneHollow.description>Повышенная психическая чувствительность и уклонение в ближнем бою, но немного выше порог нервного срыва. Без дополнительной метаболической нагрузки.</SW_GeneHollow.description>
+</LanguageData>

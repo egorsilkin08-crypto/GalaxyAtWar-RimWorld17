@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_MobileResearch.label>научный дроид</SW_MobileResearch.label>
+  <SW_MobileResearch.description>Мобильный научный дроид. Начисляет 3 очка текущего исследования раз в 750 тиков, если владелец на той же карте и способен изучать технологии.</SW_MobileResearch.description>
+  <SW_MobileResearch.tools.0.label>корпус</SW_MobileResearch.tools.0.label>
+  <SW_MobileRepair.label>ремонтный дроид</SW_MobileRepair.label>
+  <SW_MobileRepair.description>Мобильный ремонтник. Каждые 750 тиков восстанавливает до 4 ед. повреждения дружественного дроида (без восстановления утраченных деталей) или 5 прочности здания в пределах 12 клеток.</SW_MobileRepair.description>
+  <SW_MobileRepair.tools.0.label>корпус</SW_MobileRepair.tools.0.label>
+  <SW_MobileCombat.label>боевой дроид</SW_MobileCombat.label>
+  <SW_MobileCombat.description>Личный боевой дроид: 9 урона каждые 300 тиков (5 секунд при обычной скорости), дальность 10 клеток. Нужна видимость цели.</SW_MobileCombat.description>
+  <SW_MobileCombat.tools.0.label>корпус</SW_MobileCombat.tools.0.label>
+  <SW_MobileWalker.label>боевой шагоход</SW_MobileWalker.label>
+  <SW_MobileWalker.description>Тяжёлый двухклеточный шагоход с двухногой механической ходовой частью, бронированной кабиной и красными оптическими сенсорами. 14 урона каждые 300 тиков (5 секунд при обычной скорости), дальность 12 клеток. Нужна видимость цели.</SW_MobileWalker.description>
+  <SW_MobileWalker.tools.0.label>корпус</SW_MobileWalker.tools.0.label>
+  <SW_MobileProbe.label>разведывательный зонд</SW_MobileProbe.label>
+  <SW_MobileProbe.description>Быстрый невооружённый зонд. Видимые им враги в пределах 9 клеток получают на 20% больше урона от мобильных боевых дроидов. Бонус не суммируется.</SW_MobileProbe.description>
+  <SW_MobileProbe.tools.0.label>корпус</SW_MobileProbe.tools.0.label>
+  <SW_ProbeDroid.label>модуль разведывательного зонда</SW_ProbeDroid.label>
+  <SW_ProbeDroid.description>Модуль быстрого зонда. Разверните через меню «Дроиды». Помечает видимых врагов для мобильных боевых дроидов: +20% к их урону, без суммирования.</SW_ProbeDroid.description>
+</LanguageData>

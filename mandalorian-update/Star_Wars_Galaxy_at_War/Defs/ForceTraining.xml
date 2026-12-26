@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>SW_ForceMeditate</defName>
+    <label>медитация Силы</label>
+    <driverClass>SWGalactic.JobDriver_ForceMeditate</driverClass>
+    <reportString>медитирует.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

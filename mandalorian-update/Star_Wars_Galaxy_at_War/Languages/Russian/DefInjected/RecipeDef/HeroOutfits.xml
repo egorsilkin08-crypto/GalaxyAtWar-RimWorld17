@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_MakeHeroVarekArmor.label>Изготовить: Броня Железного регента</SW_MakeHeroVarekArmor.label>
+  <SW_MakeHeroVarekArmor.description>Изготовить предмет из личного комплекта героя — Броня Железного регента.</SW_MakeHeroVarekArmor.description>
+  <SW_MakeHeroVarekArmor.jobString>изготовление: Броня Железного регента</SW_MakeHeroVarekArmor.jobString>
+  <SW_MakeHeroVarekHeadgear.label>Изготовить: Шлем Железного регента</SW_MakeHeroVarekHeadgear.label>
+  <SW_MakeHeroVarekHeadgear.description>Изготовить предмет из личного комплекта героя — Шлем Железного регента.</SW_MakeHeroVarekHeadgear.description>
+  <SW_MakeHeroVarekHeadgear.jobString>изготовление: Шлем Железного регента</SW_MakeHeroVarekHeadgear.jobString>
+  <SW_MakeHeroLiorArmor.label>Изготовить: Одеяния Странника рассвета</SW_MakeHeroLiorArmor.label>
+  <SW_MakeHeroLiorArmor.description>Изготовить предмет из личного комплекта героя — Одеяния Странника рассвета.</SW_MakeHeroLiorArmor.description>
+  <SW_MakeHeroLiorArmor.jobString>изготовление: Одеяния Странника рассвета</SW_MakeHeroLiorArmor.jobString>
+  <SW_MakeHeroLiorHeadgear.label>Изготовить: Капюшон Странника рассвета</SW_MakeHeroLiorHeadgear.label>
+  <SW_MakeHeroLiorHeadgear.description>Изготовить предмет из личного комплекта героя — Капюшон Странника рассвета.</SW_MakeHeroLiorHeadgear.description>
+  <SW_MakeHeroLiorHeadgear.jobString>изготовление: Капюшон Странника рассвета</SW_MakeHeroLiorHeadgear.jobString>
+  <SW_MakeHeroSerevArmor.label>Изготовить: Ризы Старейшины пепла</SW_MakeHeroSerevArmor.label>
+  <SW_MakeHeroSerevArmor.description>Изготовить предмет из личного комплекта героя — Ризы Старейшины пепла.</SW_MakeHeroSerevArmor.description>
+  <SW_MakeHeroSerevArmor.jobString>изготовление: Ризы Старейшины пепла</SW_MakeHeroSerevArmor.jobString>
+  <SW_MakeHeroSerevHeadgear.label>Изготовить: Маска Старейшины пепла</SW_MakeHeroSerevHeadgear.label>
+  <SW_MakeHeroSerevHeadgear.description>Изготовить предмет из личного комплекта героя — Маска Старейшины пепла.</SW_MakeHeroSerevHeadgear.description>
+  <SW_MakeHeroSerevHeadgear.jobString>изготовление: Маска Старейшины пепла</SW_MakeHeroSerevHeadgear.jobString>
+  <SW_MakeHeroArenArmor.label>Изготовить: Одеяния Тихого наставника</SW_MakeHeroArenArmor.label>
+  <SW_MakeHeroArenArmor.description>Изготовить предмет из личного комплекта героя — Одеяния Тихого наставника.</SW_MakeHeroArenArmor.description>
+  <SW_MakeHeroArenArmor.jobString>изготовление: Одеяния Тихого наставника</SW_MakeHeroArenArmor.jobString>
+  <SW_MakeHeroArenHeadgear.label>Изготовить: Клобук Тихого наставника</SW_MakeHeroArenHeadgear.label>
+  <SW_MakeHeroArenHeadgear.description>Изготовить предмет из личного комплекта героя — Клобук Тихого наставника.</SW_MakeHeroArenHeadgear.description>
+  <SW_MakeHeroArenHeadgear.jobString>изготовление: Клобук Тихого наставника</SW_MakeHeroArenHeadgear.jobString>
+  <SW_MakeHeroIyrenArmor.label>Изготовить: Накидка Мудреца рощи</SW_MakeHeroIyrenArmor.label>
+  <SW_MakeHeroIyrenArmor.description>Изготовить предмет из личного комплекта героя — Накидка Мудреца рощи.</SW_MakeHeroIyrenArmor.description>
+  <SW_MakeHeroIyrenArmor.jobString>изготовление: Накидка Мудреца рощи</SW_MakeHeroIyrenArmor.jobString>
+  <SW_MakeHeroIyrenHeadgear.label>Изготовить: Головной убор Мудреца рощи</SW_MakeHeroIyrenHeadgear.label>
+  <SW_MakeHeroIyrenHeadgear.description>Изготовить предмет из личного комплекта героя — Головной убор Мудреца рощи.</SW_MakeHeroIyrenHeadgear.description>
+  <SW_MakeHeroIyrenHeadgear.jobString>изготовление: Головной убор Мудреца рощи</SW_MakeHeroIyrenHeadgear.jobString>
+  <SW_MakeHeroMarekArmor.label>Изготовить: Кираса Двойного клинка</SW_MakeHeroMarekArmor.label>
+  <SW_MakeHeroMarekArmor.description>Изготовить предмет из личного комплекта героя — Кираса Двойного клинка.</SW_MakeHeroMarekArmor.description>
+  <SW_MakeHeroMarekArmor.jobString>изготовление: Кираса Двойного клинка</SW_MakeHeroMarekArmor.jobString>
+  <SW_MakeHeroMarekHeadgear.label>Изготовить: Маска Двойного клинка</SW_MakeHeroMarekHeadgear.label>
+  <SW_MakeHeroMarekHeadgear.description>Изготовить предмет из личного комплекта героя — Маска Двойного клинка.</SW_MakeHeroMarekHeadgear.description>
+  <SW_MakeHeroMarekHeadgear.jobString>изготовление: Маска Двойного клинка</SW_MakeHeroMarekHeadgear.jobString>
+  <SW_MakeHeroAsiraArmor.label>Изготовить: Доспехи Странницы</SW_MakeHeroAsiraArmor.label>
+  <SW_MakeHeroAsiraArmor.description>Изготовить предмет из личного комплекта героя — Доспехи Странницы.</SW_MakeHeroAsiraArmor.description>
+  <SW_MakeHeroAsiraArmor.jobString>изготовление: Доспехи Странницы</SW_MakeHeroAsiraArmor.jobString>
+  <SW_MakeHeroAsiraHeadgear.label>Изготовить: Капюшон Странницы</SW_MakeHeroAsiraHeadgear.label>
+  <SW_MakeHeroAsiraHeadgear.description>Изготовить предмет из личного комплекта героя — Капюшон Странницы.</SW_MakeHeroAsiraHeadgear.description>
+  <SW_MakeHeroAsiraHeadgear.jobString>изготовление: Капюшон Странницы</SW_MakeHeroAsiraHeadgear.jobString>
+  <SW_MakeHeroKellanArmor.label>Изготовить: Лётная куртка Вольного пилота</SW_MakeHeroKellanArmor.label>
+  <SW_MakeHeroKellanArmor.description>Изготовить предмет из личного комплекта героя — Лётная куртка Вольного пилота.</SW_MakeHeroKellanArmor.description>
+  <SW_MakeHeroKellanArmor.jobString>изготовление: Лётная куртка Вольного пилота</SW_MakeHeroKellanArmor.jobString>
+  <SW_MakeHeroKellanHeadgear.label>Изготовить: Шлем Вольного пилота</SW_MakeHeroKellanHeadgear.label>
+  <SW_MakeHeroKellanHeadgear.description>Изготовить предмет из личного комплекта героя — Шлем Вольного пилота.</SW_MakeHeroKellanHeadgear.description>
+  <SW_MakeHeroKellanHeadgear.jobString>изготовление: Шлем Вольного пилота</SW_MakeHeroKellanHeadgear.jobString>
+  <SW_MakeHeroChurchillArmor.label>Изготовить: Костюм Черчиля</SW_MakeHeroChurchillArmor.label>
+  <SW_MakeHeroChurchillArmor.description>Изготовить предмет из личного комплекта героя — Костюм Черчиля.</SW_MakeHeroChurchillArmor.description>
+  <SW_MakeHeroChurchillArmor.jobString>изготовление: Костюм Черчиля</SW_MakeHeroChurchillArmor.jobString>
+  <SW_MakeHeroChurchillHeadgear.label>Изготовить: Котелок Черчиля</SW_MakeHeroChurchillHeadgear.label>
+  <SW_MakeHeroChurchillHeadgear.description>Изготовить предмет из личного комплекта героя — Котелок Черчиля.</SW_MakeHeroChurchillHeadgear.description>
+  <SW_MakeHeroChurchillHeadgear.jobString>изготовление: Котелок Черчиля</SW_MakeHeroChurchillHeadgear.jobString>
+</LanguageData>

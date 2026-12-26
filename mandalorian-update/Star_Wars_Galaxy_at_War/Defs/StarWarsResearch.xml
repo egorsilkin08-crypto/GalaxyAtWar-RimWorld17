@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ResearchTabDef>
+    <defName>SW_GalacticResearch</defName>
+    <label>Галактика в огне</label>
+    <generalTitle>Галактическая мастерская</generalTitle>
+    <generalDescription>Материалы, энергетическое оружие и резонансная инженерия.</generalDescription>
+  </ResearchTabDef>
+  <ResearchProjectDef>
+    <defName>SW_MaterialEngineering</defName>
+    <label>галактические материалы</label>
+    <description>Переработка обычных минералов в материалы для энергетического оборудования.</description>
+    <baseCost>650</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_BlasterEngineering</defName>
+    <label>бластерная инженерия</label>
+    <description>Научитесь создавать компактные импульсные излучатели.</description>
+    <baseCost>900</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>1</researchViewX>
+    <researchViewY>0</researchViewY>
+    <prerequisites>
+      <li>SW_MaterialEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_LightsaberEngineering</defName>
+    <label>инженерия световых мечей</label>
+    <description>Изучите фокусировку кайбер-кристаллов для изготовления энергетических клинков.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>1</researchViewX>
+    <researchViewY>0.7</researchViewY>
+    <prerequisites>
+      <li>SW_MaterialEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_ResonanceEngineering</defName>
+    <label>резонансная инженерия</label>
+    <description>Создание улучшенных регуляторов для специализированного оружия.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>2</researchViewX>
+    <researchViewY>0.7</researchViewY>
+    <prerequisites>
+      <li>SW_LightsaberEngineering</li>
+      <li>SW_BlasterEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_ForceStudies</defName>
+    <label>изучение Силы</label>
+    <description>Открывает изготовление голокронов, выбор пути Света или Тьмы и экспедиции в храм.</description>
+    <baseCost>900</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>2</researchViewX>
+    <researchViewY>1.4</researchViewY>
+    <prerequisites>
+      <li>SW_LightsaberEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_SoulStudies</defName>
+    <label>изучение договора Пустоты</label>
+    <description>Открывает создание призмы душ. С её помощью поселенец может заключить договор Пустоты и развивать способности душ.</description>
+    <baseCost>1100</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>3</researchViewX>
+    <researchViewY>2.1</researchViewY>
+    <prerequisites>
+      <li>SW_ForceStudies</li>
+      <li>SW_ResonanceEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_DroidEngineering</defName>
+    <label>дроидотехника</label>
+    <description>Создавайте научных, ремонтных и боевых дроидов.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>2</researchViewX>
+    <researchViewY>0</researchViewY>
+    <prerequisites>
+      <li>SW_BlasterEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_WarEngineering</defName>
+    <label>военная инженерия</label>
+    <description>Усовершенствованные клинки, броня и тяжёлое оружие.</description>
+    <baseCost>1300</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>3</researchViewX>
+    <researchViewY>0.7</researchViewY>
+    <prerequisites>
+      <li>SW_ResonanceEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_SpaceLogistics</defName>
+    <label>космическая логистика</label>
+    <description>Изготовление посадочных маяков и снабжение экспедиций.</description>
+    <baseCost>950</baseCost>
+    <techLevel>Spacer</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>3</researchViewX>
+    <researchViewY>1.4</researchViewY>
+    <prerequisites>
+      <li>SW_ForceStudies</li>
+      <li>SW_DroidEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_Xenobiology</defName>
+    <label>ксенобиология</label>
+    <description>Уход за экзотическими вьючными животными и изучение иной физиологии.</description>
+    <baseCost>850</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>1</researchViewX>
+    <researchViewY>2.1</researchViewY>
+    <prerequisites>
+      <li>SW_MaterialEngineering</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_StarChemistry</defName>
+    <label>галактическая химия</label>
+    <description>Выращивайте вымышленные культуры и производите игровые расходники.</description>
+    <baseCost>750</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>1</researchViewX>
+    <researchViewY>2.8</researchViewY>
+    <prerequisites>
+      <li>SW_MaterialEngineering</li>
+      <li>DrugProduction</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_DeepChemistry</defName>
+    <label>углублённая галактическая химия</label>
+    <description>Изучите более сильные вымышленные составы и средства восстановления.</description>
+    <baseCost>1050</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>2</researchViewX>
+    <researchViewY>2.8</researchViewY>
+    <prerequisites>
+      <li>SW_StarChemistry</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <!-- Independent Mandalorian craft branch. The Harmony gate freezes only these projects below +20 goodwill. -->
+  <ResearchProjectDef>
+    <defName>SW_MandalorianTraditions</defName><label>традиции Мандалора</label>
+    <description>Изучение клановых ремёсел и доступа к мандалорским технологиям.</description>
+    <baseCost>500</baseCost><techLevel>Industrial</techLevel><tab>SW_GalacticResearch</tab>
+    <researchViewX>5</researchViewX><researchViewY>0</researchViewY>
+    <prerequisites><li>Machining</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_MandalorianForge</defName><label>мандалорская кузня</label>
+    <description>Открывает строительство специализированной кузни для обработки бескара и кланового снаряжения.</description>
+    <baseCost>700</baseCost><techLevel>Industrial</techLevel><tab>SW_GalacticResearch</tab>
+    <researchViewX>6</researchViewX><researchViewY>0</researchViewY>
+    <prerequisites><li>SW_MandalorianTraditions</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_MandalorianBeskar</defName><label>обработка бескара</label>
+    <description>Технология изготовления и ремонта защитных пластин из бескара.</description>
+    <baseCost>1100</baseCost><techLevel>Spacer</techLevel><tab>SW_GalacticResearch</tab>
+    <researchViewX>7</researchViewX><researchViewY>0</researchViewY>
+    <prerequisites><li>SW_MandalorianForge</li><li>SW_MaterialEngineering</li><li>SW_WarEngineering</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_MandalorianArms</defName><label>оружейное искусство Мандалора</label>
+    <description>Разработка и производство мандалорских бластерных пистолетов.</description>
+    <baseCost>950</baseCost><techLevel>Spacer</techLevel><tab>SW_GalacticResearch</tab>
+    <researchViewX>7</researchViewX><researchViewY>1</researchViewY>
+    <prerequisites><li>SW_MandalorianForge</li><li>SW_BlasterEngineering</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_MandalorianOrdnance</defName><label>клановые взрывные устройства</label>
+    <description>Изучение компактных импульсных и оглушающих гранат мандалорских отрядов.</description>
+    <baseCost>850</baseCost><techLevel>Spacer</techLevel><tab>SW_GalacticResearch</tab>
+    <researchViewX>8</researchViewX><researchViewY>1</researchViewY>
+    <prerequisites><li>SW_MandalorianArms</li></prerequisites>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>SW_MandalorianArmory</defName><label>арсенал кланов</label>
+    <description>Комплексная подготовка мастеров для создания полного комплекта мандалорского снаряжения.</description>
+    <baseCost>1400</baseCost><techLevel>Spacer</techLevel><tab>SW_GalacticResearch</tab>
+    <researchViewX>9</researchViewX><researchViewY>0</researchViewY>
+    <prerequisites><li>SW_MandalorianBeskar</li><li>SW_MandalorianOrdnance</li></prerequisites>
+  </ResearchProjectDef>
+</Defs>

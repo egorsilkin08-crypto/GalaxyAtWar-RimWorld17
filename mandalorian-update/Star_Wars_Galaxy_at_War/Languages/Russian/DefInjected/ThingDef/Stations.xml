@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_StationResearch.label>Станция научного дроида</SW_StationResearch.label>
+  <SW_StationResearch.description>Автономно начисляет 2,5 очка текущего исследования каждые 1000 тиков при наличии электричества.</SW_StationResearch.description>
+  <SW_StationRepair.label>Станция ремонтного дроида</SW_StationRepair.label>
+  <SW_StationRepair.description>Периодически ремонтирует повреждённые постройки рядом. Не ремонтирует другие станции.</SW_StationRepair.description>
+  <SW_StationCombat.label>Пост боевого дроида</SW_StationCombat.label>
+  <SW_StationCombat.description>Автономная боевая установка: 9 урона каждые 500 тиков, радиус 9 клеток, требуется видимость и электричество.</SW_StationCombat.description>
+  <SW_StationWalker.label>Позиция шагохода</SW_StationWalker.label>
+  <SW_StationWalker.description>Тяжёлая опорная установка: 15 урона каждые 500 тиков, радиус 12 клеток, требуется видимость и питание.</SW_StationWalker.description>
+</LanguageData>

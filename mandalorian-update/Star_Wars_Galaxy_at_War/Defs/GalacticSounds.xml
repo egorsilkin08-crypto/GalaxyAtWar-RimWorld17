@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SoundDef>
+    <defName>SW_CouncilVoice</defName>
+    <label>тарабарщина сената</label>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <volumeRange>25~32</volumeRange>
+        <pitchRange>0.95~1.05</pitchRange>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>SWGAW/CouncilVoice1</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>SWGAW/CouncilVoice2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>SWGAW/CouncilVoice3</clipPath>
+          </li>
+        </grains>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

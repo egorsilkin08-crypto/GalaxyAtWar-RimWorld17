@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_ThoughtPleasureCantinaAlcohol.stages.0.label>эффект: кантинный алкоголь</SW_ThoughtPleasureCantinaAlcohol.stages.0.label>
+  <SW_ThoughtPleasureCantinaAlcohol.stages.0.description>На душе стало легче, хотя это чувство скоро пройдёт.</SW_ThoughtPleasureCantinaAlcohol.stages.0.description>
+  <SW_ThoughtPleasureCantinaAlcohol.label>эффект: кантинный алкоголь</SW_ThoughtPleasureCantinaAlcohol.label>
+  <SW_ThoughtWithdrawalCantinaAlcohol.stages.1.label>отмена: кантинный алкоголь</SW_ThoughtWithdrawalCantinaAlcohol.stages.1.label>
+  <SW_ThoughtWithdrawalCantinaAlcohol.stages.1.description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</SW_ThoughtWithdrawalCantinaAlcohol.stages.1.description>
+  <SW_ThoughtWithdrawalCantinaAlcohol.label>отмена: кантинный алкоголь</SW_ThoughtWithdrawalCantinaAlcohol.label>
+  <SW_ThoughtPleasureCloudTobacco.stages.0.label>эффект: туманный табак</SW_ThoughtPleasureCloudTobacco.stages.0.label>
+  <SW_ThoughtPleasureCloudTobacco.stages.0.description>На душе стало легче, хотя это чувство скоро пройдёт.</SW_ThoughtPleasureCloudTobacco.stages.0.description>
+  <SW_ThoughtPleasureCloudTobacco.label>эффект: туманный табак</SW_ThoughtPleasureCloudTobacco.label>
+  <SW_ThoughtWithdrawalCloudTobacco.stages.1.label>отмена: туманный табак</SW_ThoughtWithdrawalCloudTobacco.stages.1.label>
+  <SW_ThoughtWithdrawalCloudTobacco.stages.1.description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</SW_ThoughtWithdrawalCloudTobacco.stages.1.description>
+  <SW_ThoughtWithdrawalCloudTobacco.label>отмена: туманный табак</SW_ThoughtWithdrawalCloudTobacco.label>
+  <SW_SpectralDanceThought.label>Призрачный танец</SW_SpectralDanceThought.label>
+  <SW_SpectralDanceThought.stages.0.label>Призрачный танец</SW_SpectralDanceThought.stages.0.label>
+  <SW_SpectralDanceThought.stages.0.description>Я вдоволь насладился призрачным танцем.</SW_SpectralDanceThought.stages.0.description>
+</LanguageData>

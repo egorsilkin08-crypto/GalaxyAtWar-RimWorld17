@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_MakeCantinaBeer.label>Изготовить: Кантинное пиво</SW_MakeCantinaBeer.label>
+  <SW_MakeCantinaBeer.description>Абстрактный рецепт в игре.</SW_MakeCantinaBeer.description>
+  <SW_MakeCantinaBeer.jobString>изготовление: Кантинное пиво</SW_MakeCantinaBeer.jobString>
+  <SW_MakeCantinaVodka.label>Изготовить: Кантинная водка</SW_MakeCantinaVodka.label>
+  <SW_MakeCantinaVodka.description>Абстрактный рецепт в игре.</SW_MakeCantinaVodka.description>
+  <SW_MakeCantinaVodka.jobString>изготовление: Кантинная водка</SW_MakeCantinaVodka.jobString>
+  <SW_MakeCloudCigar.label>Изготовить: Сигара из туманного табака</SW_MakeCloudCigar.label>
+  <SW_MakeCloudCigar.description>Абстрактный рецепт в игре.</SW_MakeCloudCigar.description>
+  <SW_MakeCloudCigar.jobString>изготовление: Сигара из туманного табака</SW_MakeCloudCigar.jobString>
+</LanguageData>

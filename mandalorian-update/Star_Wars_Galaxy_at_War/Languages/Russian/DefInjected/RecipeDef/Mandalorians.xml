@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_MakeWESTAR35.label>Изготовить ВЕСТАР-35</SW_MakeWESTAR35.label>
+  <SW_MakeWESTAR35.description>Собрать лёгкий мандалорский бластерный пистолет.</SW_MakeWESTAR35.description>
+  <SW_MakeWESTAR35.jobString>Изготовление ВЕСТАР-35.</SW_MakeWESTAR35.jobString>
+  <SW_MakeWESTAR34.label>Изготовить ВЕСТАР-34</SW_MakeWESTAR34.label>
+  <SW_MakeWESTAR34.description>Собрать тяжёлый мандалорский бластерный пистолет.</SW_MakeWESTAR34.description>
+  <SW_MakeWESTAR34.jobString>Изготовление ВЕСТАР-34.</SW_MakeWESTAR34.jobString>
+  <SW_MakeMandalorianArmorClanRed.label>Изготовить мандалорский доспех (красной расцветка)</SW_MakeMandalorianArmorClanRed.label>
+  <SW_MakeMandalorianArmorClanRed.description>Изготовить кланский доспех красной расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanRed.description>
+  <SW_MakeMandalorianArmorClanRed.jobString>Изготовить мандалорский доспех (красной расцветка).</SW_MakeMandalorianArmorClanRed.jobString>
+  <SW_MakeMandalorianHelmetClanRed.label>Изготовить мандалорский шлем (красной расцветка)</SW_MakeMandalorianHelmetClanRed.label>
+  <SW_MakeMandalorianHelmetClanRed.description>Изготовить кланский шлем красной расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanRed.description>
+  <SW_MakeMandalorianHelmetClanRed.jobString>Изготовить мандалорский шлем (красной расцветка).</SW_MakeMandalorianHelmetClanRed.jobString>
+  <SW_MakeMandalorianArmorClanBlue.label>Изготовить мандалорский доспех (синей расцветка)</SW_MakeMandalorianArmorClanBlue.label>
+  <SW_MakeMandalorianArmorClanBlue.description>Изготовить кланский доспех синей расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanBlue.description>
+  <SW_MakeMandalorianArmorClanBlue.jobString>Изготовить мандалорский доспех (синей расцветка).</SW_MakeMandalorianArmorClanBlue.jobString>
+  <SW_MakeMandalorianHelmetClanBlue.label>Изготовить мандалорский шлем (синей расцветка)</SW_MakeMandalorianHelmetClanBlue.label>
+  <SW_MakeMandalorianHelmetClanBlue.description>Изготовить кланский шлем синей расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanBlue.description>
+  <SW_MakeMandalorianHelmetClanBlue.jobString>Изготовить мандалорский шлем (синей расцветка).</SW_MakeMandalorianHelmetClanBlue.jobString>
+  <SW_MakeMandalorianArmorClanGreen.label>Изготовить мандалорский доспех (зелёной расцветка)</SW_MakeMandalorianArmorClanGreen.label>
+  <SW_MakeMandalorianArmorClanGreen.description>Изготовить кланский доспех зелёной расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanGreen.description>
+  <SW_MakeMandalorianArmorClanGreen.jobString>Изготовить мандалорский доспех (зелёной расцветка).</SW_MakeMandalorianArmorClanGreen.jobString>
+  <SW_MakeMandalorianHelmetClanGreen.label>Изготовить мандалорский шлем (зелёной расцветка)</SW_MakeMandalorianHelmetClanGreen.label>
+  <SW_MakeMandalorianHelmetClanGreen.description>Изготовить кланский шлем зелёной расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanGreen.description>
+  <SW_MakeMandalorianHelmetClanGreen.jobString>Изготовить мандалорский шлем (зелёной расцветка).</SW_MakeMandalorianHelmetClanGreen.jobString>
+  <SW_MakeMandalorianArmorClanYellow.label>Изготовить мандалорский доспех (жёлтой расцветка)</SW_MakeMandalorianArmorClanYellow.label>
+  <SW_MakeMandalorianArmorClanYellow.description>Изготовить кланский доспех жёлтой расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanYellow.description>
+  <SW_MakeMandalorianArmorClanYellow.jobString>Изготовить мандалорский доспех (жёлтой расцветка).</SW_MakeMandalorianArmorClanYellow.jobString>
+  <SW_MakeMandalorianHelmetClanYellow.label>Изготовить мандалорский шлем (жёлтой расцветка)</SW_MakeMandalorianHelmetClanYellow.label>
+  <SW_MakeMandalorianHelmetClanYellow.description>Изготовить кланский шлем жёлтой расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanYellow.description>
+  <SW_MakeMandalorianHelmetClanYellow.jobString>Изготовить мандалорский шлем (жёлтой расцветка).</SW_MakeMandalorianHelmetClanYellow.jobString>
+  <SW_MakeMandalorianArmorClanWhite.label>Изготовить мандалорский доспех (костяной расцветка)</SW_MakeMandalorianArmorClanWhite.label>
+  <SW_MakeMandalorianArmorClanWhite.description>Изготовить кланский доспех костяной расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanWhite.description>
+  <SW_MakeMandalorianArmorClanWhite.jobString>Изготовить мандалорский доспех (костяной расцветка).</SW_MakeMandalorianArmorClanWhite.jobString>
+  <SW_MakeMandalorianHelmetClanWhite.label>Изготовить мандалорский шлем (костяной расцветка)</SW_MakeMandalorianHelmetClanWhite.label>
+  <SW_MakeMandalorianHelmetClanWhite.description>Изготовить кланский шлем костяной расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanWhite.description>
+  <SW_MakeMandalorianHelmetClanWhite.jobString>Изготовить мандалорский шлем (костяной расцветка).</SW_MakeMandalorianHelmetClanWhite.jobString>
+  <SW_MakeMandalorianArmorClanPurple.label>Изготовить мандалорский доспех (фиолетовой расцветка)</SW_MakeMandalorianArmorClanPurple.label>
+  <SW_MakeMandalorianArmorClanPurple.description>Изготовить кланский доспех фиолетовой расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanPurple.description>
+  <SW_MakeMandalorianArmorClanPurple.jobString>Изготовить мандалорский доспех (фиолетовой расцветка).</SW_MakeMandalorianArmorClanPurple.jobString>
+  <SW_MakeMandalorianHelmetClanPurple.label>Изготовить мандалорский шлем (фиолетовой расцветка)</SW_MakeMandalorianHelmetClanPurple.label>
+  <SW_MakeMandalorianHelmetClanPurple.description>Изготовить кланский шлем фиолетовой расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanPurple.description>
+  <SW_MakeMandalorianHelmetClanPurple.jobString>Изготовить мандалорский шлем (фиолетовой расцветка).</SW_MakeMandalorianHelmetClanPurple.jobString>
+  <SW_MakeMandalorianArmorClanCopper.label>Изготовить мандалорский доспех (медной расцветка)</SW_MakeMandalorianArmorClanCopper.label>
+  <SW_MakeMandalorianArmorClanCopper.description>Изготовить кланский доспех медной расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanCopper.description>
+  <SW_MakeMandalorianArmorClanCopper.jobString>Изготовить мандалорский доспех (медной расцветка).</SW_MakeMandalorianArmorClanCopper.jobString>
+  <SW_MakeMandalorianHelmetClanCopper.label>Изготовить мандалорский шлем (медной расцветка)</SW_MakeMandalorianHelmetClanCopper.label>
+  <SW_MakeMandalorianHelmetClanCopper.description>Изготовить кланский шлем медной расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanCopper.description>
+  <SW_MakeMandalorianHelmetClanCopper.jobString>Изготовить мандалорский шлем (медной расцветка).</SW_MakeMandalorianHelmetClanCopper.jobString>
+  <SW_MakeMandalorianArmorClanSand.label>Изготовить мандалорский доспех (песочной расцветка)</SW_MakeMandalorianArmorClanSand.label>
+  <SW_MakeMandalorianArmorClanSand.description>Изготовить кланский доспех песочной расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanSand.description>
+  <SW_MakeMandalorianArmorClanSand.jobString>Изготовить мандалорский доспех (песочной расцветка).</SW_MakeMandalorianArmorClanSand.jobString>
+  <SW_MakeMandalorianHelmetClanSand.label>Изготовить мандалорский шлем (песочной расцветка)</SW_MakeMandalorianHelmetClanSand.label>
+  <SW_MakeMandalorianHelmetClanSand.description>Изготовить кланский шлем песочной расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanSand.description>
+  <SW_MakeMandalorianHelmetClanSand.jobString>Изготовить мандалорский шлем (песочной расцветка).</SW_MakeMandalorianHelmetClanSand.jobString>
+  <SW_MakeMandalorianArmorClanBurgundy.label>Изготовить мандалорский доспех (бордовой расцветка)</SW_MakeMandalorianArmorClanBurgundy.label>
+  <SW_MakeMandalorianArmorClanBurgundy.description>Изготовить кланский доспех бордовой расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanBurgundy.description>
+  <SW_MakeMandalorianArmorClanBurgundy.jobString>Изготовить мандалорский доспех (бордовой расцветка).</SW_MakeMandalorianArmorClanBurgundy.jobString>
+  <SW_MakeMandalorianHelmetClanBurgundy.label>Изготовить мандалорский шлем (бордовой расцветка)</SW_MakeMandalorianHelmetClanBurgundy.label>
+  <SW_MakeMandalorianHelmetClanBurgundy.description>Изготовить кланский шлем бордовой расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanBurgundy.description>
+  <SW_MakeMandalorianHelmetClanBurgundy.jobString>Изготовить мандалорский шлем (бордовой расцветка).</SW_MakeMandalorianHelmetClanBurgundy.jobString>
+  <SW_MakeMandalorianArmorClanGraphite.label>Изготовить мандалорский доспех (графитовой расцветка)</SW_MakeMandalorianArmorClanGraphite.label>
+  <SW_MakeMandalorianArmorClanGraphite.description>Изготовить кланский доспех графитовой расцветки в мандалорской кузне.</SW_MakeMandalorianArmorClanGraphite.description>
+  <SW_MakeMandalorianArmorClanGraphite.jobString>Изготовить мандалорский доспех (графитовой расцветка).</SW_MakeMandalorianArmorClanGraphite.jobString>
+  <SW_MakeMandalorianHelmetClanGraphite.label>Изготовить мандалорский шлем (графитовой расцветка)</SW_MakeMandalorianHelmetClanGraphite.label>
+  <SW_MakeMandalorianHelmetClanGraphite.description>Изготовить кланский шлем графитовой расцветки в мандалорской кузне.</SW_MakeMandalorianHelmetClanGraphite.description>
+  <SW_MakeMandalorianHelmetClanGraphite.jobString>Изготовить мандалорский шлем (графитовой расцветка).</SW_MakeMandalorianHelmetClanGraphite.jobString>
+  <SW_MakeMandalorianBeskarArmor.label>Изготовить бескаровый доспех</SW_MakeMandalorianBeskarArmor.label>
+  <SW_MakeMandalorianBeskarArmor.description>Изготовить усиленный бескаровый доспех в мандалорской кузне.</SW_MakeMandalorianBeskarArmor.description>
+  <SW_MakeMandalorianBeskarArmor.jobString>Изготовление бескарового доспеха.</SW_MakeMandalorianBeskarArmor.jobString>
+</LanguageData>

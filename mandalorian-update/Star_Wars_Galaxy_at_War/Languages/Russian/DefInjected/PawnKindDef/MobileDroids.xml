@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_MobileKindResearch.label>научный дроид</SW_MobileKindResearch.label>
+  <SW_MobileKindRepair.label>ремонтный дроид</SW_MobileKindRepair.label>
+  <SW_MobileKindCombat.label>боевой дроид</SW_MobileKindCombat.label>
+  <SW_MobileKindWalker.label>боевой шагоход</SW_MobileKindWalker.label>
+  <SW_MobileKindProbe.label>разведывательный зонд</SW_MobileKindProbe.label>
+</LanguageData>

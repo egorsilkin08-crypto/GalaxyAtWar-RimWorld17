@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_KyberCrystal.label>кайбер-кристалл</SW_KyberCrystal.label>
+  <SW_KyberCrystal.description>Стабильный фокусирующий кристалл, выращенный в промышленной резонансной камере.</SW_KyberCrystal.description>
+  <SW_Durasteel.label>дюрасталь</SW_Durasteel.label>
+  <SW_Durasteel.description>Плотный сплав для каркасов и энергетических камер.</SW_Durasteel.description>
+  <SW_ElectronicParts.label>улучшенные электронные детали</SW_ElectronicParts.label>
+  <SW_ElectronicParts.description>Управляющие микросхемы и компактные регуляторы энергии.</SW_ElectronicParts.description>
+  <SW_ResonanceCore.label>резонансное ядро</SW_ResonanceCore.label>
+  <SW_ResonanceCore.description>Усовершенствованный регулятор энергии для элитной экипировки.</SW_ResonanceCore.description>
+  <SW_LightsaberBlue.label>синий световой меч</SW_LightsaberBlue.label>
+  <SW_LightsaberBlue.description>Энергетический клинок с фокусирующим кристаллом. Цвет обозначает внешний вид: боевые параметры четырёх обычных мечей одинаковы.</SW_LightsaberBlue.description>
+  <SW_LightsaberBlue.tools.0.label>энергетическая кромка</SW_LightsaberBlue.tools.0.label>
+  <SW_LightsaberRed.label>красный световой меч</SW_LightsaberRed.label>
+  <SW_LightsaberRed.description>Энергетический клинок с фокусирующим кристаллом. Цвет обозначает внешний вид: боевые параметры четырёх обычных мечей одинаковы.</SW_LightsaberRed.description>
+  <SW_LightsaberRed.tools.0.label>энергетическая кромка</SW_LightsaberRed.tools.0.label>
+  <SW_LightsaberGreen.label>зелёный световой меч</SW_LightsaberGreen.label>
+  <SW_LightsaberGreen.description>Энергетический клинок с фокусирующим кристаллом. Цвет обозначает внешний вид: боевые параметры четырёх обычных мечей одинаковы.</SW_LightsaberGreen.description>
+  <SW_LightsaberGreen.tools.0.label>энергетическая кромка</SW_LightsaberGreen.tools.0.label>
+  <SW_LightsaberPurple.label>фиолетовый световой меч</SW_LightsaberPurple.label>
+  <SW_LightsaberPurple.description>Энергетический клинок с фокусирующим кристаллом. Цвет обозначает внешний вид: боевые параметры четырёх обычных мечей одинаковы.</SW_LightsaberPurple.description>
+  <SW_LightsaberPurple.tools.0.label>энергетическая кромка</SW_LightsaberPurple.tools.0.label>
+  <SW_TrainingStaff.label>тренировочный посох</SW_TrainingStaff.label>
+  <SW_TrainingStaff.description>Учебное оружие с изолированной рукоятью и маломощным наконечником. Первый шаг для будущего ордена.</SW_TrainingStaff.description>
+  <SW_TrainingStaff.tools.0.label>наконечник</SW_TrainingStaff.tools.0.label>
+  <SW_ResonanceGlaive.label>резонансная глефа</SW_ResonanceGlaive.label>
+  <SW_ResonanceGlaive.description>Древковое энергетическое оружие. Сильные пробивающие удары, но медленнее стандартного светового меча.</SW_ResonanceGlaive.description>
+  <SW_ResonanceGlaive.tools.0.label>энергетическая кромка</SW_ResonanceGlaive.tools.0.label>
+  <SW_ProjectileBlasterBolt.label>бластерный импульс</SW_ProjectileBlasterBolt.label>
+  <SW_ProjectilePulseBolt.label>резонансный импульс</SW_ProjectilePulseBolt.label>
+  <SW_BlasterPistol.label>бластерный пистолет</SW_BlasterPistol.label>
+  <SW_BlasterPistol.description>Однозарядный бластер с быстрой подготовкой выстрела. Дальность — 26 клеток.</SW_BlasterPistol.description>
+  <SW_BlasterPistol.tools.0.label>корпус</SW_BlasterPistol.tools.0.label>
+  <SW_BlasterRifle.label>бластерная винтовка</SW_BlasterRifle.label>
+  <SW_BlasterRifle.description>Винтовка выпускает очередь из трёх импульсов. Дальность — 34 клетки.</SW_BlasterRifle.description>
+  <SW_BlasterRifle.tools.0.label>корпус</SW_BlasterRifle.tools.0.label>
+  <SW_PulseCarbine.label>резонансный карабин</SW_PulseCarbine.label>
+  <SW_PulseCarbine.description>Резонансный карабин стреляет очередями по два импульса. Дальность — 30 клеток.</SW_PulseCarbine.description>
+  <SW_PulseCarbine.tools.0.label>корпус</SW_PulseCarbine.tools.0.label>
+  <SW_ForceCrystal.label>редкий кристалл Силы</SW_ForceCrystal.label>
+  <SW_ForceCrystal.description>Редкий минерал из караванов, поставок и экспедиций.</SW_ForceCrystal.description>
+  <SW_Beskar.label>бескаровый сплав</SW_Beskar.label>
+  <SW_Beskar.description>Редкий усиленный сплав для элитной экипировки.</SW_Beskar.description>
+  <SW_Holocron.label>голокрон</SW_Holocron.label>
+  <SW_Holocron.description>Хранилище знаний о Силе. Положите на склад и откройте «Галактика → Сила», чтобы выбрать путь одного поселенца.</SW_Holocron.description>
+  <SW_SoulPrism.label>призма душ</SW_SoulPrism.label>
+  <SW_SoulPrism.description>Положите призму на склад и откройте «Галактика → Души». При заключении договора расходуется одна призма.</SW_SoulPrism.description>
+  <SW_ResearchDroid.label>модуль научного дроида</SW_ResearchDroid.label>
+  <SW_ResearchDroid.description>Разворачивает мобильного исследователя. Выберите поселенца вне боя и нажмите «Дроиды». Из модуля также можно построить научную станцию.</SW_ResearchDroid.description>
+  <SW_RepairDroid.label>модуль ремонтного дроида</SW_RepairDroid.label>
+  <SW_RepairDroid.description>Разворачивает мобильного ремонтного дроида, который чинит здания в радиусе 12 клеток от собственной позиции. Из модуля также можно построить ремонтную станцию.</SW_RepairDroid.description>
+  <SW_CombatDroid.label>модуль боевого дроида</SW_CombatDroid.label>
+  <SW_CombatDroid.description>Разворачивает подвижного боевого дроида. Выберите противника или прикажите следовать за владельцем. Из модуля также можно построить боевой пост.</SW_CombatDroid.description>
+  <SW_WalkerDroid.label>модуль боевого шагохода</SW_WalkerDroid.label>
+  <SW_WalkerDroid.description>Разворачивает подвижного боевого шагохода с дальностью 12 клеток. Из модуля также можно построить стационарную позицию.</SW_WalkerDroid.description>
+  <SW_LandingBeacon.label>посадочный маяк</SW_LandingBeacon.label>
+  <SW_LandingBeacon.description>Маяк отмечает место прибытия героя на личном челноке.</SW_LandingBeacon.description>
+  <SW_ShuttleModel.label>маркер звёздного челнока</SW_ShuttleModel.label>
+  <SW_ShuttleModel.description>Маркер прибытия личного челнока. Его можно переместить на склад.</SW_ShuttleModel.description>
+  <SW_DoubleBlade.label>двусторонний энергетический клинок</SW_DoubleBlade.label>
+  <SW_DoubleBlade.description>Двусторонний клинок с быстрыми тяжёлыми ударами. Требует два кристалла Силы.</SW_DoubleBlade.description>
+  <SW_DoubleBlade.tools.0.label>лезвие</SW_DoubleBlade.tools.0.label>
+  <SW_CrossguardBlade.label>энергетический клинок с гардой</SW_CrossguardBlade.label>
+  <SW_CrossguardBlade.description>Клинок с защитным перекрестьем. Усиленное пробитие брони, размеренный темп ударов.</SW_CrossguardBlade.description>
+  <SW_CrossguardBlade.tools.0.label>лезвие</SW_CrossguardBlade.tools.0.label>
+  <SW_CurvedBlade.label>изогнутый энергетический меч</SW_CurvedBlade.label>
+  <SW_CurvedBlade.description>Лёгкий дуэльный клинок, быстрые удары и сравнительно доступный рецепт.</SW_CurvedBlade.description>
+  <SW_CurvedBlade.tools.0.label>лезвие</SW_CurvedBlade.tools.0.label>
+  <SW_HeavyBlade.label>тяжёлый энергетический меч</SW_HeavyBlade.label>
+  <SW_HeavyBlade.description>Тяжёлый энергетический клинок: самый сильный одиночный удар и высокое пробитие, но медленный темп.</SW_HeavyBlade.description>
+  <SW_HeavyBlade.tools.0.label>лезвие</SW_HeavyBlade.tools.0.label>
+  <SW_PairedBlade.label>парные энергетические клинки</SW_PairedBlade.label>
+  <SW_PairedBlade.description>Парные клинки: высокая частота ударов, ниже пробитие тяжёлой брони. Два кристалла Силы.</SW_PairedBlade.description>
+  <SW_PairedBlade.tools.0.label>лезвие</SW_PairedBlade.tools.0.label>
+  <SW_HollowScepter.label>скипетр Пустоты</SW_HollowScepter.label>
+  <SW_HollowScepter.description>Призрачное оружие, улучшающее мобильность и концентрацию.</SW_HollowScepter.description>
+  <SW_HollowScepter.tools.0.label>лезвие</SW_HollowScepter.tools.0.label>
+  <SW_GreatCigar.label>великая сигара</SW_GreatCigar.label>
+  <SW_GreatCigar.description>Церемониальный сувенир сената. Служит оружием ближнего боя и не расходуется.</SW_GreatCigar.description>
+  <SW_GreatCigar.tools.0.label>удар</SW_GreatCigar.tools.0.label>
+  <SW_FieldArmor.label>бескаровая полевая броня</SW_FieldArmor.label>
+  <SW_FieldArmor.description>Бескаровая полевая броня с усиленными пластинами и подкладкой. Надёжнее обычной одежды, но легче тяжёлой штурмовой брони.</SW_FieldArmor.description>
+  <SW_PilotHelmet.label>шлем звёздного пилота</SW_PilotHelmet.label>
+  <SW_PilotHelmet.description>Оригинальная защитная экипировка галактических исследователей.</SW_PilotHelmet.description>
+  <SW_HollowMantle.label>мантия Пустоты</SW_HollowMantle.label>
+  <SW_HollowMantle.description>Оригинальная защитная экипировка галактических исследователей.</SW_HollowMantle.description>
+  <SW_HollowCrown.label>корона Пустоты</SW_HollowCrown.label>
+  <SW_HollowCrown.description>Оригинальная защитная экипировка галактических исследователей.</SW_HollowCrown.description>
+  <SW_AnimalDunehorn.label>дюнорог</SW_AnimalDunehorn.label>
+  <SW_AnimalDunehorn.description>Вьючное животное. После приручения подведите поселенца на расстояние до 7 клеток и выберите «Животные → Ездовые спутники».</SW_AnimalDunehorn.description>
+  <SW_AnimalDunehorn.tools.0.label>укус</SW_AnimalDunehorn.tools.0.label>
+  <SW_AnimalSandskink.label>песчаный сцинк</SW_AnimalSandskink.label>
+  <SW_AnimalSandskink.description>Вьючное животное. После приручения подведите поселенца на расстояние до 7 клеток и выберите «Животные → Ездовые спутники».</SW_AnimalSandskink.description>
+  <SW_AnimalSandskink.tools.0.label>укус</SW_AnimalSandskink.tools.0.label>
+  <SW_AnimalFroststrider.label>ледоход</SW_AnimalFroststrider.label>
+  <SW_AnimalFroststrider.description>Вьючное животное. После приручения подведите поселенца на расстояние до 7 клеток и выберите «Животные → Ездовые спутники».</SW_AnimalFroststrider.description>
+  <SW_AnimalFroststrider.tools.0.label>укус</SW_AnimalFroststrider.tools.0.label>
+  <SW_AnimalGravtusk.label>гравобивень</SW_AnimalGravtusk.label>
+  <SW_AnimalGravtusk.description>Вьючное животное. После приручения подведите поселенца на расстояние до 7 клеток и выберите «Животные → Ездовые спутники».</SW_AnimalGravtusk.description>
+  <SW_AnimalGravtusk.tools.0.label>укус</SW_AnimalGravtusk.tools.0.label>
+  <SW_AnimalSnowclaw.label>снегокоготь</SW_AnimalSnowclaw.label>
+  <SW_AnimalSnowclaw.description>Вьючное животное. После приручения подведите поселенца на расстояние до 7 клеток и выберите «Животные → Ездовые спутники».</SW_AnimalSnowclaw.description>
+  <SW_AnimalSnowclaw.tools.0.label>укус</SW_AnimalSnowclaw.tools.0.label>
+  <SW_AnimalSparkcat.label>искрокот</SW_AnimalSparkcat.label>
+  <SW_AnimalSparkcat.description>Небольшой питомец. Искрокот не подходит для езды.</SW_AnimalSparkcat.description>
+  <SW_AnimalSparkcat.tools.0.label>укус</SW_AnimalSparkcat.tools.0.label>
+  <SW_NebulaLeaf.label>лист туманности</SW_NebulaLeaf.label>
+  <SW_NebulaLeaf.description>Вымышленное сырьё галактической культуры.</SW_NebulaLeaf.description>
+  <SW_DreamBloom.label>сонноцвет</SW_DreamBloom.label>
+  <SW_DreamBloom.description>Вымышленное светящееся растительное сырьё.</SW_DreamBloom.description>
+  <SW_NebulaCrop.label>росток туманности</SW_NebulaCrop.label>
+  <SW_NebulaCrop.description>Вымышленное растение, используется только в игровых рецептах.</SW_NebulaCrop.description>
+  <SW_DreamCrop.label>растение сонноцвета</SW_DreamCrop.label>
+  <SW_DreamCrop.description>Вымышленное растение, используется только в игровых рецептах.</SW_DreamCrop.description>
+  <SW_NebulaTonic.label>тоник туманности</SW_NebulaTonic.label>
+  <SW_NebulaTonic.description>Вымышленный игровой расходник: временные эффекты, толерантность и возможная зависимость.</SW_NebulaTonic.description>
+  <SW_NebulaTonic.ingestible.ingestCommandString>Употребить {0}</SW_NebulaTonic.ingestible.ingestCommandString>
+  <SW_NebulaTonic.ingestible.ingestReportString>Употребляет {0}.</SW_NebulaTonic.ingestible.ingestReportString>
+  <SW_Starbrew.label>звёздный эль</SW_Starbrew.label>
+  <SW_Starbrew.description>Вымышленный игровой расходник: временные эффекты, толерантность и возможная зависимость.</SW_Starbrew.description>
+  <SW_Starbrew.ingestible.ingestCommandString>Употребить {0}</SW_Starbrew.ingestible.ingestCommandString>
+  <SW_Starbrew.ingestible.ingestReportString>Употребляет {0}.</SW_Starbrew.ingestible.ingestReportString>
+  <SW_DreamVapor.label>сонный пар</SW_DreamVapor.label>
+  <SW_DreamVapor.description>Вымышленный игровой расходник: временные эффекты, толерантность и возможная зависимость.</SW_DreamVapor.description>
+  <SW_DreamVapor.ingestible.ingestCommandString>Употребить {0}</SW_DreamVapor.ingestible.ingestCommandString>
+  <SW_DreamVapor.ingestible.ingestReportString>Употребляет {0}.</SW_DreamVapor.ingestible.ingestReportString>
+  <SW_RecoveryAid.label>восстановительный набор</SW_RecoveryAid.label>
+  <SW_RecoveryAid.description>Однократное применение снижает тяжесть зависимостей и привыкания к веществам из этого мода на 0,15.</SW_RecoveryAid.description>
+  <SW_ShipInterceptorIncoming.label>перехватчик «Разлом»</SW_ShipInterceptorIncoming.label>
+  <SW_ShipFreighterIncoming.label>пограничный транспорт</SW_ShipFreighterIncoming.label>
+  <SW_ShipDiplomatIncoming.label>курьер сената</SW_ShipDiplomatIncoming.label>
+  <SW_AnimalBantha.label>банта</SW_AnimalBantha.label>
+  <SW_AnimalBantha.description>Крупное выносливое травоядное животное Татуина. Приручённые банты перевозят тяжёлые грузы и повышают скорость каравана. Предпочитает жаркие пустынные биомы.</SW_AnimalBantha.description>
+  <SW_AnimalBantha.tools.0.label>укус</SW_AnimalBantha.tools.0.label>
+  <SW_AnimalTauntaun.label>таунтаун</SW_AnimalTauntaun.label>
+  <SW_AnimalTauntaun.description>Выносливое холодостойкое ездовое животное с ледяных миров. Хорошо переносит мороз, подходит для караванов и перевозки лёгких грузов.</SW_AnimalTauntaun.description>
+  <SW_AnimalTauntaun.tools.0.label>укус</SW_AnimalTauntaun.tools.0.label>
+  <SW_AnimalDewback.label>дьюбэк</SW_AnimalDewback.label>
+  <SW_AnimalDewback.description>Массивная ящерица пустынных планет. Медлителен, устойчив к жаре и отлично переносит поклажу. Приручённые дьюбэки полезны в дальних караванах.</SW_AnimalDewback.description>
+  <SW_AnimalDewback.tools.0.label>укус</SW_AnimalDewback.tools.0.label>
+  <SW_AnimalNexu.label>нексу</SW_AnimalNexu.label>
+  <SW_AnimalNexu.description>Быстрый хищник с острыми когтями и развитым обонянием. Охотится в лесах и джунглях, опасен для одиночных пешек. Приручение требует опытного дрессировщика.</SW_AnimalNexu.description>
+  <SW_AnimalNexu.tools.0.label>укус</SW_AnimalNexu.tools.0.label>
+  <SW_AnimalRancor.label>ранкор</SW_AnimalRancor.label>
+  <SW_AnimalRancor.description>Гигантский территориальный хищник. Обладает огромной силой и крайне опасен в ближнем бою. Приручение почти невозможно без выдающегося навыка дрессировки; в дикой природе встречается поодиночке.</SW_AnimalRancor.description>
+  <SW_AnimalRancor.tools.0.label>укус</SW_AnimalRancor.tools.0.label>
+  <SW_AnimalVaractyl.label>варактил</SW_AnimalVaractyl.label>
+  <SW_AnimalVaractyl.description>Крупная проворная рептилия с перьевым гребнем. Обитает в тёплых влажных регионах, быстро передвигается и может использоваться как ездовое животное.</SW_AnimalVaractyl.description>
+  <SW_AnimalVaractyl.tools.0.label>укус</SW_AnimalVaractyl.tools.0.label>
+</LanguageData>

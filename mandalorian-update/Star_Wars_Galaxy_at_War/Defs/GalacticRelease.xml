@@ -1,0 +1,688 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>SW_CantinaIndustry</defName>
+    <label>Промышленность кантины</label>
+    <description>Открывает игровые мастерские для напитков и табачных изделий.</description>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <tab>SW_GalacticResearch</tab>
+    <researchViewX>2</researchViewX>
+    <researchViewY>3.5</researchViewY>
+    <prerequisites>
+      <li>SW_StarChemistry</li>
+    </prerequisites>
+  </ResearchProjectDef>
+  <ThingDef ParentName="BenchBase">
+    <defName>SW_MandalorianForgeBench</defName>
+    <label>Мандалорская кузня</label>
+    <description>Клановая оружейная мастерская для изготовления мандалорских бластеров и кланового снаряжения. Доступна после изучения мандалорской кузни.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData><texPath>SWGAW/Resources/ResearchDroid</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <size>(2,1)</size><rotatable>false</rotatable><designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability><fillPercent>0.5</fillPercent><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases><WorkToBuild>3200</WorkToBuild><MaxHitPoints>190</MaxHitPoints><Flammability>0.25</Flammability><WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor><Beauty>1</Beauty></statBases>
+    <costList><Steel>80</Steel><ComponentIndustrial>5</ComponentIndustrial></costList>
+    <researchPrerequisites><li>SW_MandalorianForge</li></researchPrerequisites>
+    <category>Building</category><altitudeLayer>Building</altitudeLayer><selectable>true</selectable><useHitPoints>true</useHitPoints><surfaceType>Item</surfaceType><pathCost>50</pathCost><constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <inspectorTabs Inherit="false"><li>ITab_Bills</li></inspectorTabs>
+  </ThingDef>
+  <ThingDef ParentName="BenchBase">
+    <defName>SW_CantinaBench</defName>
+    <label>Кантинная пивоварня</label>
+    <description>Здесь варят пиво и готовят крепкие напитки для кантины.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>SWGAW/Buildings/CantinaBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases>
+      <WorkToBuild>2400</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>SW_CantinaIndustry</li>
+    </researchPrerequisites>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <surfaceType>Item</surfaceType>
+    <pathCost>50</pathCost>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <inspectorTabs Inherit="false">
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+  </ThingDef>
+  <ThingDef ParentName="BenchBase">
+    <defName>SW_SmokeBench</defName>
+    <label>Мастерская табака</label>
+    <description>Мастерская для изготовления сигар из туманного листа.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>SWGAW/Buildings/SmokeBench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+    <designationCategory>Production</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases>
+      <WorkToBuild>2400</WorkToBuild>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>SW_CantinaIndustry</li>
+    </researchPrerequisites>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <surfaceType>Item</surfaceType>
+    <pathCost>50</pathCost>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <inspectorTabs Inherit="false">
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+  </ThingDef>
+  <ChemicalDef>
+    <defName>SW_ChemCantinaAlcohol</defName>
+    <label>кантинный алкоголь</label>
+    <addictionHediff>SW_AddCantinaAlcohol</addictionHediff>
+    <toleranceHediff>SW_TolCantinaAlcohol</toleranceHediff>
+    <canBinge>true</canBinge>
+    <canBeAddicted>true</canBeAddicted>
+    <generateAddictionGenes>false</generateAddictionGenes>
+  </ChemicalDef>
+  <HediffDef>
+    <defName>SW_HighCantinaAlcohol</defName>
+    <label>эффект: кантинный алкоголь</label>
+    <description>Условная игровая механика: эффект, толерантность и возможная зависимость.</description>
+    <hediffClass>Hediff_High</hediffClass>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.05</SocialImpact>
+        </statOffsets>
+        <statFactors>
+          <MoveSpeed>0.92</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.6</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <labelNoun>эффект: кантинный алкоголь</labelNoun>
+  </HediffDef>
+  <HediffDef ParentName="DrugToleranceBase">
+    <defName>SW_TolCantinaAlcohol</defName>
+    <label>толерантность: кантинный алкоголь</label>
+    <description>Привыкание ослабляет действие вещества при повторном употреблении.</description>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.04</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+      <li Class="HediffCompProperties_DrugEffectFactor">
+        <chemical>SW_ChemCantinaAlcohol</chemical>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef ParentName="AddictionBase">
+    <defName>SW_AddCantinaAlcohol</defName>
+    <label>зависимость: кантинный алкоголь</label>
+    <description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</description>
+    <hediffClass>Hediff_Addiction</hediffClass>
+    <chemicalNeed>SW_NeedCantinaAlcohol</chemicalNeed>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.045</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li />
+      <li>
+        <label>синдром отмены</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.13</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.12</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <NeedDef ParentName="DrugAddictionNeedBase">
+    <defName>SW_NeedCantinaAlcohol</defName>
+    <label>кантинный алкоголь</label>
+    <description>Условная игровая механика: эффект, толерантность и возможная зависимость.</description>
+    <needClass>Need_Chemical</needClass>
+    <fallPerDay>0.4</fallPerDay>
+    <listPriority>24</listPriority>
+  </NeedDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtPleasureCantinaAlcohol</defName>
+    <label>эффект: кантинный алкоголь</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_HighCantinaAlcohol</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>эффект: кантинный алкоголь</label>
+        <description>На душе стало легче, хотя это чувство скоро пройдёт.</description>
+        <baseMoodEffect>9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtWithdrawalCantinaAlcohol</defName>
+    <label>отмена: кантинный алкоголь</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_AddCantinaAlcohol</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <visible>false</visible>
+      </li>
+      <li>
+        <label>отмена: кантинный алкоголь</label>
+        <description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ChemicalDef>
+    <defName>SW_ChemCloudTobacco</defName>
+    <label>туманный табак</label>
+    <addictionHediff>SW_AddCloudTobacco</addictionHediff>
+    <toleranceHediff>SW_TolCloudTobacco</toleranceHediff>
+    <canBinge>true</canBinge>
+    <canBeAddicted>true</canBeAddicted>
+    <generateAddictionGenes>false</generateAddictionGenes>
+  </ChemicalDef>
+  <HediffDef>
+    <defName>SW_HighCloudTobacco</defName>
+    <label>эффект: туманный табак</label>
+    <description>Условная игровая механика: эффект, толерантность и возможная зависимость.</description>
+    <hediffClass>Hediff_High</hediffClass>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+        </statOffsets>
+        <statFactors>
+          <WorkSpeedGlobal>0.97</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.6</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <labelNoun>эффект: туманный табак</labelNoun>
+  </HediffDef>
+  <HediffDef ParentName="DrugToleranceBase">
+    <defName>SW_TolCloudTobacco</defName>
+    <label>толерантность: туманный табак</label>
+    <description>Привыкание ослабляет действие вещества при повторном употреблении.</description>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.04</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+      <li Class="HediffCompProperties_DrugEffectFactor">
+        <chemical>SW_ChemCloudTobacco</chemical>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef ParentName="AddictionBase">
+    <defName>SW_AddCloudTobacco</defName>
+    <label>зависимость: туманный табак</label>
+    <description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</description>
+    <hediffClass>Hediff_Addiction</hediffClass>
+    <chemicalNeed>SW_NeedCloudTobacco</chemicalNeed>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.045</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li />
+      <li>
+        <label>синдром отмены</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.13</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.12</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <NeedDef ParentName="DrugAddictionNeedBase">
+    <defName>SW_NeedCloudTobacco</defName>
+    <label>туманный табак</label>
+    <description>Условная игровая механика: эффект, толерантность и возможная зависимость.</description>
+    <needClass>Need_Chemical</needClass>
+    <fallPerDay>0.45</fallPerDay>
+    <listPriority>24</listPriority>
+  </NeedDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtPleasureCloudTobacco</defName>
+    <label>эффект: туманный табак</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_HighCloudTobacco</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>эффект: туманный табак</label>
+        <description>На душе стало легче, хотя это чувство скоро пройдёт.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtWithdrawalCloudTobacco</defName>
+    <label>отмена: туманный табак</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_AddCloudTobacco</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <visible>false</visible>
+      </li>
+      <li>
+        <label>отмена: туманный табак</label>
+        <description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThingDef ParentName="DrugBase">
+    <defName>SW_CantinaBeer</defName>
+    <label>Кантинное пиво</label>
+    <description>Игровой продукт из вымышленного сырья. Может вызывать временный эффект, толерантность и зависимость.</description>
+    <graphicData>
+      <texPath>SWGAW/Consumables/CantinaBeer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>50</stackLimit>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>SW_ChemCantinaAlcohol</chemical>
+        <addictiveness>0.025</addictiveness>
+        <minToleranceToAddict>0.1</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.1</existingAddictionSeverityOffset>
+        <needLevelOffset>1</needLevelOffset>
+        <listOrder>120</listOrder>
+      </li>
+    </comps>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>100</baseIngestTicks>
+      <drugCategory>Social</drugCategory>
+      <humanlikeOnly>true</humanlikeOnly>
+      <nurseable>true</nurseable>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <joy>0.14</joy>
+      <ingestCommandString>Выпить {0}</ingestCommandString>
+      <ingestReportString>Пьёт {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_HighCantinaAlcohol</hediffDef>
+          <severity>0.35</severity>
+          <toleranceChemical>SW_ChemCantinaAlcohol</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_TolCantinaAlcohol</hediffDef>
+          <severity>0.11</severity>
+        </li>
+      </outcomeDoers>
+      <joyKind>Social</joyKind>
+    </ingestible>
+  </ThingDef>
+  <RecipeDef>
+    <defName>SW_MakeCantinaBeer</defName>
+    <label>Изготовить: Кантинное пиво</label>
+    <description>Абстрактный рецепт в игре.</description>
+    <jobString>изготовление: Кантинное пиво</jobString>
+    <workAmount>1000</workAmount>
+    <workSpeedStat>DrugCookingSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <researchPrerequisite>SW_CantinaIndustry</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SW_NebulaLeaf</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>SW_NebulaLeaf</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <SW_CantinaBeer>2</SW_CantinaBeer>
+    </products>
+    <recipeUsers>
+      <li>SW_CantinaBench</li>
+    </recipeUsers>
+  </RecipeDef>
+  <ThingDef ParentName="DrugBase">
+    <defName>SW_CantinaVodka</defName>
+    <label>Кантинная водка</label>
+    <description>Игровой продукт из вымышленного сырья. Может вызывать временный эффект, толерантность и зависимость.</description>
+    <graphicData>
+      <texPath>SWGAW/Consumables/CantinaVodka</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>50</stackLimit>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MarketValue>26</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>SW_ChemCantinaAlcohol</chemical>
+        <addictiveness>0.05</addictiveness>
+        <minToleranceToAddict>0.1</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.1</existingAddictionSeverityOffset>
+        <needLevelOffset>1</needLevelOffset>
+        <listOrder>120</listOrder>
+      </li>
+    </comps>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>100</baseIngestTicks>
+      <drugCategory>Social</drugCategory>
+      <humanlikeOnly>true</humanlikeOnly>
+      <nurseable>true</nurseable>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <joy>0.2</joy>
+      <ingestCommandString>Выпить {0}</ingestCommandString>
+      <ingestReportString>Пьёт {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_HighCantinaAlcohol</hediffDef>
+          <severity>0.75</severity>
+          <toleranceChemical>SW_ChemCantinaAlcohol</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_TolCantinaAlcohol</hediffDef>
+          <severity>0.18</severity>
+        </li>
+      </outcomeDoers>
+      <joyKind>Social</joyKind>
+    </ingestible>
+  </ThingDef>
+  <RecipeDef>
+    <defName>SW_MakeCantinaVodka</defName>
+    <label>Изготовить: Кантинная водка</label>
+    <description>Абстрактный рецепт в игре.</description>
+    <jobString>изготовление: Кантинная водка</jobString>
+    <workAmount>1000</workAmount>
+    <workSpeedStat>DrugCookingSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <researchPrerequisite>SW_CantinaIndustry</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SW_NebulaLeaf</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>SW_NebulaLeaf</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <SW_CantinaVodka>1</SW_CantinaVodka>
+    </products>
+    <recipeUsers>
+      <li>SW_CantinaBench</li>
+    </recipeUsers>
+  </RecipeDef>
+  <ThingDef ParentName="DrugBase">
+    <defName>SW_CloudCigar</defName>
+    <label>Сигара из туманного табака</label>
+    <description>Игровой продукт из вымышленного сырья. Может вызывать временный эффект, толерантность и зависимость.</description>
+    <graphicData>
+      <texPath>SWGAW/Consumables/CloudCigar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>50</stackLimit>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MarketValue>10</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>SW_ChemCloudTobacco</chemical>
+        <addictiveness>0.055</addictiveness>
+        <minToleranceToAddict>0.1</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.1</existingAddictionSeverityOffset>
+        <needLevelOffset>1</needLevelOffset>
+        <listOrder>120</listOrder>
+      </li>
+    </comps>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>100</baseIngestTicks>
+      <drugCategory>Social</drugCategory>
+      <humanlikeOnly>true</humanlikeOnly>
+      <nurseable>true</nurseable>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <joy>0.12</joy>
+      <ingestCommandString>Выкурить {0}</ingestCommandString>
+      <ingestReportString>Курит {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_HighCloudTobacco</hediffDef>
+          <severity>0.55</severity>
+          <toleranceChemical>SW_ChemCloudTobacco</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_TolCloudTobacco</hediffDef>
+          <severity>0.11</severity>
+        </li>
+      </outcomeDoers>
+      <joyKind>Social</joyKind>
+    </ingestible>
+  </ThingDef>
+  <RecipeDef>
+    <defName>SW_MakeCloudCigar</defName>
+    <label>Изготовить: Сигара из туманного табака</label>
+    <description>Абстрактный рецепт в игре.</description>
+    <jobString>изготовление: Сигара из туманного табака</jobString>
+    <workAmount>1000</workAmount>
+    <workSpeedStat>DrugCookingSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <researchPrerequisite>SW_CantinaIndustry</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SW_NebulaLeaf</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>SW_NebulaLeaf</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <SW_CloudCigar>3</SW_CloudCigar>
+    </products>
+    <recipeUsers>
+      <li>SW_SmokeBench</li>
+    </recipeUsers>
+  </RecipeDef>
+  <HediffDef>
+    <defName>SW_SoulResonance</defName>
+    <label>Резонанс душ</label>
+    <description>Постоянный бонус за рост ранга собранных душ.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>4</maxSeverity>
+    <isBad>false</isBad>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+        <label>Шёпот</label>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>Эхо</label>
+        <statOffsets>
+          <MeleeDodgeChance>0.025</MeleeDodgeChance>
+          <ShootingAccuracyPawn>0.025</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>Призрак</label>
+        <statOffsets>
+          <MeleeDodgeChance>0.05</MeleeDodgeChance>
+          <ShootingAccuracyPawn>0.05</ShootingAccuracyPawn>
+          <MoveSpeed>0.15</MoveSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>Вознесённая Пустота</label>
+        <statOffsets>
+          <MeleeDodgeChance>0.08</MeleeDodgeChance>
+          <ShootingAccuracyPawn>0.08</ShootingAccuracyPawn>
+          <MoveSpeed>0.3</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>SW_SpectralDanceThought</defName>
+    <label>Призрачный танец</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>Призрачный танец</label>
+        <description>Я вдоволь насладился призрачным танцем.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <HediffDef>
+    <defName>SW_SoulSeal</defName>
+    <label>Печать эха</label>
+    <description>В течение 25 секунд отмеченная цель получает на 18% больше урона.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>1.18</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

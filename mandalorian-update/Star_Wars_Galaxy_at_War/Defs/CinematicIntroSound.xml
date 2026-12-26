@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <SoundDef>
+    <defName>SW_CinematicIntro</defName>
+    <label>кинематографическая заставка</label>
+    <context>Any</context>
+    <sustain>True</sustain>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <volumeRange>100~100</volumeRange>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>SWGAW/Intro</clipPath>
+          </li>
+        </grains>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

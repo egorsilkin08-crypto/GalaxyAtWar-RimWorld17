@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_MakeBacta.label>подготовить медикаменты с бактой</SW_MakeBacta.label>
+  <SW_MakeBacta.description>Изготовление галактического медицинского комплекта в лаборатории.</SW_MakeBacta.description>
+  <SW_MakeBacta.jobString>подготавливает медикаменты с бактой.</SW_MakeBacta.jobString>
+</LanguageData>

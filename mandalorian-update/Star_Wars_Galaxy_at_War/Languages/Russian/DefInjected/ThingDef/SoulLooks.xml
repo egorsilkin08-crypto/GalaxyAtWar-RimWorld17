@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_HollowFormMantle.label>Облик Пустоты: мантия</SW_HollowFormMantle.label>
+  <SW_HollowFormMantle.description>Лёгкое визуальное одеяние договора, доступно после его заключения.</SW_HollowFormMantle.description>
+  <SW_HollowFormCrown.label>Облик Пустоты: корона</SW_HollowFormCrown.label>
+  <SW_HollowFormCrown.description>Лёгкий визуальный головной убор договора, доступен после его заключения.</SW_HollowFormCrown.description>
+  <SW_HollowAscendantMantle.label>Мантия Вознесённой Пустоты</SW_HollowAscendantMantle.label>
+  <SW_HollowAscendantMantle.description>Особый облик за 100 душ.</SW_HollowAscendantMantle.description>
+  <SW_HollowAscendantCrown.label>Корона Вознесённой Пустоты</SW_HollowAscendantCrown.label>
+  <SW_HollowAscendantCrown.description>Особый облик за 100 душ.</SW_HollowAscendantCrown.description>
+</LanguageData>

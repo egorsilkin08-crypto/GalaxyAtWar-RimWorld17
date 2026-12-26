@@ -1,0 +1,24 @@
+GALAXY AT WAR 1.7.0 — MANDALORIAN COMBAT / CLANS SOURCE UPDATE
+
+Source: 10 matching clan PawnKinds, uniqueness gate, scheduled reprisal
+safeguards, two drafted combat commands, actual Beskar crafting input.
+No image or audio edits. All previous Def IDs and serialization keys retained.
+
+Offline: see exact validated output below. Source is intended for RimWorld 1.7
+reference packages and .NET 10. The old bundled DLL does not contain these
+changes. Build the source before installing. A successful C# build still
+does not replace actual RimWorld playtesting.
+
+Defs: 363 ChemicalDef=5; FactionDef=4; GeneCategoryDef=1; GeneDef=5; HediffDef=27; JobDef=1; MainButtonDef=1; NeedDef=5; PawnKindDef=36; RecipeDef=94; ResearchProjectDef=19; ResearchTabDef=1; SoundDef=2; ThingDef=144; ThinkTreeDef=1; ThoughtDef=11; TraderKindDef=1; XenotypeDef=5
+XML files: 69; textures: 1480; localizations: 863; legacy defs preserved: 33
+15707 offline structural assertions; 0 errors
+Offline checks do not execute the game engine, vanilla cross-reference resolution, or actual saved games.
+Mandalorian static checks: 184/184 passed
+Colorways: 10; body sprites expected: 280; helmet sprites expected: 40
+Checks: 340; errors: 0
+PASS: 4351 save schema and prior asset checks.
+All 353 prior Def IDs retained; 10 new Defs.
+The two new independent cooldown fields default to zero on old saves. No engine save/load exercised.
+Рецептов: 94. Диапазон расчётных коэффициентов: 1.10–2.84.
+Проверок: 686; ошибок: 0
+Imperial raid static checks: 27 checks, 0 errors

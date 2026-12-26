@@ -1,0 +1,666 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_NebulaLeaf</defName>
+    <label>лист туманности</label>
+    <description>Вымышленное сырьё галактической культуры.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/NebulaLeaf</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>3</MarketValue>
+      <Mass>0.02</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="ResourceBase">
+    <defName>SW_DreamBloom</defName>
+    <label>сонноцвет</label>
+    <description>Вымышленное светящееся растительное сырьё.</description>
+    <graphicData>
+      <texPath>SWGAW/Resources/DreamBloom</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>5</MarketValue>
+      <Mass>0.03</Mass>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="PlantBase">
+    <defName>SW_NebulaCrop</defName>
+    <label>росток туманности</label>
+    <description>Вымышленное растение, используется только в игровых рецептах.</description>
+    <graphicData>
+      <texPath>SWGAW/Plants/NebulaCrop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>75</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <plant>
+      <growDays>7</growDays>
+      <lifespanDaysPerGrowDays>4</lifespanDaysPerGrowDays>
+      <harvestWork>200</harvestWork>
+      <sowWork>170</sowWork>
+      <harvestYield>6</harvestYield>
+      <harvestedThingDef>SW_NebulaLeaf</harvestedThingDef>
+      <harvestTag>Standard</harvestTag>
+      <sowMinSkill>4</sowMinSkill>
+      <fertilityMin>0.5</fertilityMin>
+      <fertilitySensitivity>0.8</fertilitySensitivity>
+      <purpose>Food</purpose>
+      <maxMeshCount>4</maxMeshCount>
+      <sowTags>
+        <li>Ground</li>
+      </sowTags>
+      <sowResearchPrerequisites>
+        <li>SW_StarChemistry</li>
+      </sowResearchPrerequisites>
+    </plant>
+  </ThingDef>
+  <ThingDef ParentName="PlantBase">
+    <defName>SW_DreamCrop</defName>
+    <label>растение сонноцвета</label>
+    <description>Вымышленное растение, используется только в игровых рецептах.</description>
+    <graphicData>
+      <texPath>SWGAW/Plants/DreamCrop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.8,0.8)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>75</MaxHitPoints>
+      <Flammability>1</Flammability>
+      <Beauty>1</Beauty>
+    </statBases>
+    <plant>
+      <growDays>9</growDays>
+      <lifespanDaysPerGrowDays>4</lifespanDaysPerGrowDays>
+      <harvestWork>200</harvestWork>
+      <sowWork>170</sowWork>
+      <harvestYield>5</harvestYield>
+      <harvestedThingDef>SW_DreamBloom</harvestedThingDef>
+      <harvestTag>Standard</harvestTag>
+      <sowMinSkill>4</sowMinSkill>
+      <fertilityMin>0.5</fertilityMin>
+      <fertilitySensitivity>0.8</fertilitySensitivity>
+      <purpose>Food</purpose>
+      <maxMeshCount>4</maxMeshCount>
+      <sowTags>
+        <li>Ground</li>
+      </sowTags>
+      <sowResearchPrerequisites>
+        <li>SW_DeepChemistry</li>
+      </sowResearchPrerequisites>
+    </plant>
+  </ThingDef>
+  <ThingDef ParentName="DrugBase">
+    <defName>SW_NebulaTonic</defName>
+    <label>тоник туманности</label>
+    <description>Вымышленный игровой расходник: временные эффекты, толерантность и возможная зависимость.</description>
+    <graphicData>
+      <texPath>SWGAW/Consumables/NebulaTonic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>50</stackLimit>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>SW_ChemNebulaTonic</chemical>
+        <addictiveness>0.04</addictiveness>
+        <minToleranceToAddict>0.1</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.1</existingAddictionSeverityOffset>
+        <needLevelOffset>1</needLevelOffset>
+        <listOrder>120</listOrder>
+      </li>
+    </comps>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>100</baseIngestTicks>
+      <drugCategory>Social</drugCategory>
+      <humanlikeOnly>true</humanlikeOnly>
+      <nurseable>true</nurseable>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <joy>0.14</joy>
+      <ingestCommandString>Употребить {0}</ingestCommandString>
+      <ingestReportString>Употребляет {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_HighNebulaTonic</hediffDef>
+          <severity>0.6</severity>
+          <toleranceChemical>SW_ChemNebulaTonic</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_TolNebulaTonic</hediffDef>
+          <severity>0.11</severity>
+        </li>
+      </outcomeDoers>
+      <joyKind>Social</joyKind>
+    </ingestible>
+  </ThingDef>
+  <ChemicalDef>
+    <defName>SW_ChemNebulaTonic</defName>
+    <label>тоник туманности</label>
+    <addictionHediff>SW_AddNebulaTonic</addictionHediff>
+    <toleranceHediff>SW_TolNebulaTonic</toleranceHediff>
+    <canBinge>true</canBinge>
+    <canBeAddicted>true</canBeAddicted>
+    <generateAddictionGenes>false</generateAddictionGenes>
+  </ChemicalDef>
+  <HediffDef>
+    <defName>SW_HighNebulaTonic</defName>
+    <label>эффект: тоник туманности</label>
+    <description>Временный вымышленный эффект.</description>
+    <hediffClass>Hediff_High</hediffClass>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+        </statOffsets>
+        <statFactors>
+          <WorkSpeedGlobal>1.05</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.6</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <labelNoun>эффект: тоник туманности</labelNoun>
+  </HediffDef>
+  <HediffDef ParentName="DrugToleranceBase">
+    <defName>SW_TolNebulaTonic</defName>
+    <label>толерантность: тоник туманности</label>
+    <description>Привыкание ослабляет действие вещества при повторном употреблении.</description>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.04</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+      <li Class="HediffCompProperties_DrugEffectFactor">
+        <chemical>SW_ChemNebulaTonic</chemical>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef ParentName="AddictionBase">
+    <defName>SW_AddNebulaTonic</defName>
+    <label>зависимость: тоник туманности</label>
+    <description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</description>
+    <hediffClass>Hediff_Addiction</hediffClass>
+    <chemicalNeed>SW_NeedNebulaTonic</chemicalNeed>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.045</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li />
+      <li>
+        <label>отмена</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.13</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.12</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <NeedDef ParentName="DrugAddictionNeedBase">
+    <defName>SW_NeedNebulaTonic</defName>
+    <label>тоник туманности</label>
+    <description>Вымышленная зависимость порождает потребность в веществе.</description>
+    <needClass>Need_Chemical</needClass>
+    <fallPerDay>0.45</fallPerDay>
+    <listPriority>24</listPriority>
+  </NeedDef>
+  <ThingDef ParentName="DrugBase">
+    <defName>SW_Starbrew</defName>
+    <label>звёздный эль</label>
+    <description>Вымышленный игровой расходник: временные эффекты, толерантность и возможная зависимость.</description>
+    <graphicData>
+      <texPath>SWGAW/Consumables/Starbrew</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>50</stackLimit>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MarketValue>10</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>SW_ChemStarbrew</chemical>
+        <addictiveness>0.03</addictiveness>
+        <minToleranceToAddict>0.1</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.1</existingAddictionSeverityOffset>
+        <needLevelOffset>1</needLevelOffset>
+        <listOrder>120</listOrder>
+      </li>
+    </comps>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>100</baseIngestTicks>
+      <drugCategory>Social</drugCategory>
+      <humanlikeOnly>true</humanlikeOnly>
+      <nurseable>true</nurseable>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <joy>0.19</joy>
+      <ingestCommandString>Употребить {0}</ingestCommandString>
+      <ingestReportString>Употребляет {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_HighStarbrew</hediffDef>
+          <severity>0.6</severity>
+          <toleranceChemical>SW_ChemStarbrew</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_TolStarbrew</hediffDef>
+          <severity>0.11</severity>
+        </li>
+      </outcomeDoers>
+      <joyKind>Social</joyKind>
+    </ingestible>
+  </ThingDef>
+  <ChemicalDef>
+    <defName>SW_ChemStarbrew</defName>
+    <label>звёздный эль</label>
+    <addictionHediff>SW_AddStarbrew</addictionHediff>
+    <toleranceHediff>SW_TolStarbrew</toleranceHediff>
+    <canBinge>true</canBinge>
+    <canBeAddicted>true</canBeAddicted>
+    <generateAddictionGenes>false</generateAddictionGenes>
+  </ChemicalDef>
+  <HediffDef>
+    <defName>SW_HighStarbrew</defName>
+    <label>эффект: звёздный эль</label>
+    <description>Временный вымышленный эффект.</description>
+    <hediffClass>Hediff_High</hediffClass>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.05</SocialImpact>
+        </statOffsets>
+        <statFactors>
+          <MoveSpeed>0.92</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.6</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <labelNoun>эффект: звёздный эль</labelNoun>
+  </HediffDef>
+  <HediffDef ParentName="DrugToleranceBase">
+    <defName>SW_TolStarbrew</defName>
+    <label>толерантность: звёздный эль</label>
+    <description>Привыкание ослабляет действие вещества при повторном употреблении.</description>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.04</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+      <li Class="HediffCompProperties_DrugEffectFactor">
+        <chemical>SW_ChemStarbrew</chemical>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef ParentName="AddictionBase">
+    <defName>SW_AddStarbrew</defName>
+    <label>зависимость: звёздный эль</label>
+    <description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</description>
+    <hediffClass>Hediff_Addiction</hediffClass>
+    <chemicalNeed>SW_NeedStarbrew</chemicalNeed>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.045</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li />
+      <li>
+        <label>отмена</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.13</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.12</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <NeedDef ParentName="DrugAddictionNeedBase">
+    <defName>SW_NeedStarbrew</defName>
+    <label>звёздный эль</label>
+    <description>Вымышленная зависимость порождает потребность в веществе.</description>
+    <needClass>Need_Chemical</needClass>
+    <fallPerDay>0.4</fallPerDay>
+    <listPriority>24</listPriority>
+  </NeedDef>
+  <ThingDef ParentName="DrugBase">
+    <defName>SW_DreamVapor</defName>
+    <label>сонный пар</label>
+    <description>Вымышленный игровой расходник: временные эффекты, толерантность и возможная зависимость.</description>
+    <graphicData>
+      <texPath>SWGAW/Consumables/DreamVapor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>50</stackLimit>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MarketValue>27</MarketValue>
+      <Mass>0.05</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <chemical>SW_ChemDreamVapor</chemical>
+        <addictiveness>0.08</addictiveness>
+        <minToleranceToAddict>0.1</minToleranceToAddict>
+        <existingAddictionSeverityOffset>0.1</existingAddictionSeverityOffset>
+        <needLevelOffset>1</needLevelOffset>
+        <listOrder>120</listOrder>
+      </li>
+    </comps>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>100</baseIngestTicks>
+      <drugCategory>Hard</drugCategory>
+      <humanlikeOnly>true</humanlikeOnly>
+      <nurseable>true</nurseable>
+      <ingestHoldUsesTable>false</ingestHoldUsesTable>
+      <joy>0.24</joy>
+      <ingestCommandString>Употребить {0}</ingestCommandString>
+      <ingestReportString>Употребляет {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_HighDreamVapor</hediffDef>
+          <severity>0.6</severity>
+          <toleranceChemical>SW_ChemDreamVapor</toleranceChemical>
+        </li>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>SW_TolDreamVapor</hediffDef>
+          <severity>0.11</severity>
+        </li>
+      </outcomeDoers>
+      <joyKind>Social</joyKind>
+    </ingestible>
+  </ThingDef>
+  <ChemicalDef>
+    <defName>SW_ChemDreamVapor</defName>
+    <label>сонный пар</label>
+    <addictionHediff>SW_AddDreamVapor</addictionHediff>
+    <toleranceHediff>SW_TolDreamVapor</toleranceHediff>
+    <canBinge>true</canBinge>
+    <canBeAddicted>true</canBeAddicted>
+    <generateAddictionGenes>false</generateAddictionGenes>
+  </ChemicalDef>
+  <HediffDef>
+    <defName>SW_HighDreamVapor</defName>
+    <label>эффект: сонный пар</label>
+    <description>Временный вымышленный эффект.</description>
+    <hediffClass>Hediff_High</hediffClass>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+        </statOffsets>
+        <statFactors>
+          <WorkSpeedGlobal>1.15</WorkSpeedGlobal>
+          <MoveSpeed>0.9</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.6</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <labelNoun>эффект: сонный пар</labelNoun>
+  </HediffDef>
+  <HediffDef ParentName="DrugToleranceBase">
+    <defName>SW_TolDreamVapor</defName>
+    <label>толерантность: сонный пар</label>
+    <description>Привыкание ослабляет действие вещества при повторном употреблении.</description>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.04</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+      <li Class="HediffCompProperties_DrugEffectFactor">
+        <chemical>SW_ChemDreamVapor</chemical>
+      </li>
+    </comps>
+  </HediffDef>
+  <HediffDef ParentName="AddictionBase">
+    <defName>SW_AddDreamVapor</defName>
+    <label>зависимость: сонный пар</label>
+    <description>Без привычного вещества начинается синдром отмены. Тяжесть зависимости постепенно снижается при воздержании.</description>
+    <hediffClass>Hediff_Addiction</hediffClass>
+    <chemicalNeed>SW_NeedDreamVapor</chemicalNeed>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.045</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li />
+      <li>
+        <label>отмена</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.13</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.12</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <NeedDef ParentName="DrugAddictionNeedBase">
+    <defName>SW_NeedDreamVapor</defName>
+    <label>сонный пар</label>
+    <description>Вымышленная зависимость порождает потребность в веществе.</description>
+    <needClass>Need_Chemical</needClass>
+    <fallPerDay>0.65</fallPerDay>
+    <listPriority>24</listPriority>
+  </NeedDef>
+  <ThingDef ParentName="DrugBase">
+    <defName>SW_RecoveryAid</defName>
+    <label>восстановительный набор</label>
+    <description>Однократное применение снижает тяжесть зависимостей и привыкания к веществам из этого мода на 0,15.</description>
+    <graphicData>
+      <texPath>SWGAW/Consumables/RecoveryAid</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>20</stackLimit>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MarketValue>34</MarketValue>
+      <Mass>0.08</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+    </statBases>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <baseIngestTicks>90</baseIngestTicks>
+      <drugCategory>Medical</drugCategory>
+      <humanlikeOnly>true</humanlikeOnly>
+      <nurseable>true</nurseable>
+      <outcomeDoers>
+        <li Class="SWGalactic.RecoveryOutcome" />
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug" />
+    </comps>
+  </ThingDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtPleasureNebulaTonic</defName>
+    <label>тоник туманности</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_HighNebulaTonic</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>Эффект: тоник туманности</label>
+        <description>На душе стало легче, хотя это чувство скоро пройдёт.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtWithdrawalNebulaTonic</defName>
+    <label>тоник туманности</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_AddNebulaTonic</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <visible>false</visible>
+      </li>
+      <li>
+        <label>Отмена: тоник туманности</label>
+        <description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtPleasureStarbrew</defName>
+    <label>звёздный эль</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_HighStarbrew</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>Эффект: звёздный эль</label>
+        <description>На душе стало легче, хотя это чувство скоро пройдёт.</description>
+        <baseMoodEffect>9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtWithdrawalStarbrew</defName>
+    <label>звёздный эль</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_AddStarbrew</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <visible>false</visible>
+      </li>
+      <li>
+        <label>Отмена: звёздный эль</label>
+        <description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtPleasureDreamVapor</defName>
+    <label>сонный пар</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_HighDreamVapor</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>Эффект: сонный пар</label>
+        <description>На душе стало легче, хотя это чувство скоро пройдёт.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>SW_ThoughtWithdrawalDreamVapor</defName>
+    <label>сонный пар</label>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>SW_AddDreamVapor</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <visible>false</visible>
+      </li>
+      <li>
+        <label>Отмена: сонный пар</label>
+        <description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

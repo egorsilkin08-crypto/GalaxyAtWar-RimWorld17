@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_MakeTrooperLineRifle.label>изготовить: импульсная винтовка «Дозор»</SW_MakeTrooperLineRifle.label>
+  <SW_MakeTrooperLineRifle.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperLineRifle.description>
+  <SW_MakeTrooperLineRifle.jobString>изготавливает импульсная винтовка «Дозор».</SW_MakeTrooperLineRifle.jobString>
+  <SW_MakeTrooperScoutCarbine.label>изготовить: карабин разведчика «Горизонт»</SW_MakeTrooperScoutCarbine.label>
+  <SW_MakeTrooperScoutCarbine.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperScoutCarbine.description>
+  <SW_MakeTrooperScoutCarbine.jobString>изготавливает карабин разведчика «Горизонт».</SW_MakeTrooperScoutCarbine.jobString>
+  <SW_MakeTrooperHeavyRepeater.label>изготовить: тяжёлый повторитель «Бастион»</SW_MakeTrooperHeavyRepeater.label>
+  <SW_MakeTrooperHeavyRepeater.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperHeavyRepeater.description>
+  <SW_MakeTrooperHeavyRepeater.jobString>изготавливает тяжёлый повторитель «Бастион».</SW_MakeTrooperHeavyRepeater.jobString>
+  <SW_MakeTrooperOfficerPistol.label>изготовить: командный бластер «Сигнал»</SW_MakeTrooperOfficerPistol.label>
+  <SW_MakeTrooperOfficerPistol.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperOfficerPistol.description>
+  <SW_MakeTrooperOfficerPistol.jobString>изготавливает командный бластер «Сигнал».</SW_MakeTrooperOfficerPistol.jobString>
+  <SW_MakeTrooperLineArmor.label>изготовить: броня штурмовика «Дозор»</SW_MakeTrooperLineArmor.label>
+  <SW_MakeTrooperLineArmor.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperLineArmor.description>
+  <SW_MakeTrooperLineArmor.jobString>изготавливает броня штурмовика «Дозор».</SW_MakeTrooperLineArmor.jobString>
+  <SW_MakeTrooperScoutArmor.label>изготовить: броня разведчика «Горизонт»</SW_MakeTrooperScoutArmor.label>
+  <SW_MakeTrooperScoutArmor.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperScoutArmor.description>
+  <SW_MakeTrooperScoutArmor.jobString>изготавливает броня разведчика «Горизонт».</SW_MakeTrooperScoutArmor.jobString>
+  <SW_MakeTrooperHeavyArmor.label>изготовить: броня тяжёлого штурмовика «Бастион»</SW_MakeTrooperHeavyArmor.label>
+  <SW_MakeTrooperHeavyArmor.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperHeavyArmor.description>
+  <SW_MakeTrooperHeavyArmor.jobString>изготавливает броня тяжёлого штурмовика «Бастион».</SW_MakeTrooperHeavyArmor.jobString>
+  <SW_MakeTrooperLineHelmet.label>изготовить: шлем штурмовика «Дозор»</SW_MakeTrooperLineHelmet.label>
+  <SW_MakeTrooperLineHelmet.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperLineHelmet.description>
+  <SW_MakeTrooperLineHelmet.jobString>изготавливает шлем штурмовика «Дозор».</SW_MakeTrooperLineHelmet.jobString>
+  <SW_MakeTrooperScoutHelmet.label>изготовить: шлем разведчика «Горизонт»</SW_MakeTrooperScoutHelmet.label>
+  <SW_MakeTrooperScoutHelmet.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperScoutHelmet.description>
+  <SW_MakeTrooperScoutHelmet.jobString>изготавливает шлем разведчика «Горизонт».</SW_MakeTrooperScoutHelmet.jobString>
+  <SW_MakeTrooperHeavyHelmet.label>изготовить: шлем тяжёлого штурмовика «Бастион»</SW_MakeTrooperHeavyHelmet.label>
+  <SW_MakeTrooperHeavyHelmet.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperHeavyHelmet.description>
+  <SW_MakeTrooperHeavyHelmet.jobString>изготавливает шлем тяжёлого штурмовика «Бастион».</SW_MakeTrooperHeavyHelmet.jobString>
+  <SW_MakeTrooperOfficerHelmet.label>изготовить: офицерский шлем «Сигнал»</SW_MakeTrooperOfficerHelmet.label>
+  <SW_MakeTrooperOfficerHelmet.description>Изготовление предмета на станке после соответствующего исследования.</SW_MakeTrooperOfficerHelmet.description>
+  <SW_MakeTrooperOfficerHelmet.jobString>изготавливает офицерский шлем «Сигнал».</SW_MakeTrooperOfficerHelmet.jobString>
+</LanguageData>

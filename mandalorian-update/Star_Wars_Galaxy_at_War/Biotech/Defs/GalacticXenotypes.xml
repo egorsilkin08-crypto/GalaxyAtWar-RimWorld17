@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <GeneCategoryDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_GalacticHeritage</defName>
+    <label>галактическое наследие</label>
+    <displayPriorityInXenotype>10</displayPriorityInXenotype>
+    <displayPriorityInGenepack>10</displayPriorityInGenepack>
+  </GeneCategoryDef>
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_GeneDune</defName>
+    <label>дюнорождённые</label>
+    <description>Жаркий климат переносится легче, скорость передвижения немного выше.</description>
+    <iconPath>SWGAW/Genes/Dune</iconPath>
+    <displayCategory>SW_GalacticHeritage</displayCategory>
+    <skinColorOverride>(0.64,0.44,0.29)</skinColorOverride>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <selectionWeight>0</selectionWeight>
+    <statOffsets>
+      <ComfyTemperatureMax>9</ComfyTemperatureMax>
+      <MoveSpeed>0.1</MoveSpeed>
+    </statOffsets>
+  </GeneDef>
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_XenoDune</defName>
+    <label>дюнорождённые</label>
+    <description>Жаркий климат переносится легче, скорость передвижения немного выше.</description>
+    <iconPath>SWGAW/Genes/Dune</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.05</combatPowerFactor>
+    <factionlessGenerationWeight>0.05</factionlessGenerationWeight>
+    <genes>
+      <li>SW_GeneDune</li>
+    </genes>
+  </XenotypeDef>
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_GeneFrost</defName>
+    <label>морозорождённые</label>
+    <description>Устойчивость к холоду сочетается с повышенной скоростью исследований.</description>
+    <iconPath>SWGAW/Genes/Frost</iconPath>
+    <displayCategory>SW_GalacticHeritage</displayCategory>
+    <skinColorOverride>(0.56,0.73,0.84)</skinColorOverride>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <selectionWeight>0</selectionWeight>
+    <statOffsets>
+      <ComfyTemperatureMin>-12</ComfyTemperatureMin>
+      <ResearchSpeed>0.08</ResearchSpeed>
+    </statOffsets>
+  </GeneDef>
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_XenoFrost</defName>
+    <label>морозорождённые</label>
+    <description>Устойчивость к холоду сочетается с повышенной скоростью исследований.</description>
+    <iconPath>SWGAW/Genes/Frost</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.05</combatPowerFactor>
+    <factionlessGenerationWeight>0.05</factionlessGenerationWeight>
+    <genes>
+      <li>SW_GeneFrost</li>
+    </genes>
+  </XenotypeDef>
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_GeneIron</defName>
+    <label>железнорождённые</label>
+    <description>Высокий болевой порог позволяет дольше оставаться на ногах, но скорость передвижения снижена.</description>
+    <iconPath>SWGAW/Genes/Iron</iconPath>
+    <displayCategory>SW_GalacticHeritage</displayCategory>
+    <skinColorOverride>(0.49,0.54,0.52)</skinColorOverride>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <selectionWeight>0</selectionWeight>
+    <statOffsets>
+      <PainShockThreshold>0.08</PainShockThreshold>
+      <MoveSpeed>-0.1</MoveSpeed>
+    </statOffsets>
+  </GeneDef>
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_XenoIron</defName>
+    <label>железнорождённые</label>
+    <description>Высокий болевой порог позволяет дольше оставаться на ногах, но скорость передвижения снижена.</description>
+    <iconPath>SWGAW/Genes/Iron</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.05</combatPowerFactor>
+    <factionlessGenerationWeight>0.05</factionlessGenerationWeight>
+    <genes>
+      <li>SW_GeneIron</li>
+    </genes>
+  </XenotypeDef>
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_GeneStar</defName>
+    <label>звёздорождённые</label>
+    <description>Повышены точность стрельбы и социальное влияние.</description>
+    <iconPath>SWGAW/Genes/Star</iconPath>
+    <displayCategory>SW_GalacticHeritage</displayCategory>
+    <skinColorOverride>(0.68,0.51,0.74)</skinColorOverride>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>-1</biostatMet>
+    <selectionWeight>0</selectionWeight>
+    <statOffsets>
+      <ShootingAccuracyPawn>0.05</ShootingAccuracyPawn>
+      <SocialImpact>0.06</SocialImpact>
+    </statOffsets>
+  </GeneDef>
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_XenoStar</defName>
+    <label>звёздорождённые</label>
+    <description>Повышены точность стрельбы и социальное влияние.</description>
+    <iconPath>SWGAW/Genes/Star</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.05</combatPowerFactor>
+    <factionlessGenerationWeight>0.05</factionlessGenerationWeight>
+    <genes>
+      <li>SW_GeneStar</li>
+    </genes>
+  </XenotypeDef>
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_GeneHollow</defName>
+    <label>пустотники</label>
+    <description>Повышенная психическая чувствительность и уклонение в ближнем бою, но немного выше порог нервного срыва. Без дополнительной метаболической нагрузки.</description>
+    <iconPath>SWGAW/Genes/Hollow</iconPath>
+    <displayCategory>SW_GalacticHeritage</displayCategory>
+    <skinColorOverride>(0.29,0.37,0.45)</skinColorOverride>
+    <biostatCpx>1</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <selectionWeight>0</selectionWeight>
+    <statOffsets>
+      <PsychicSensitivity>0.15</PsychicSensitivity>
+      <MentalBreakThreshold>0.025</MentalBreakThreshold>
+      <MeleeDodgeChance>0.05</MeleeDodgeChance>
+    </statOffsets>
+  </GeneDef>
+  <XenotypeDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>SW_XenoHollow</defName>
+    <label>пустотники</label>
+    <description>Повышенная психическая чувствительность и уклонение в ближнем бою, но немного выше порог нервного срыва. Без дополнительной метаболической нагрузки.</description>
+    <iconPath>SWGAW/Genes/Hollow</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.05</combatPowerFactor>
+    <factionlessGenerationWeight>0.05</factionlessGenerationWeight>
+    <genes>
+      <li>SW_GeneHollow</li>
+    </genes>
+  </XenotypeDef>
+</Defs>

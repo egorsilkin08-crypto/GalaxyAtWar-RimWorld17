@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_NeedCantinaAlcohol.label>кантинный алкоголь</SW_NeedCantinaAlcohol.label>
+  <SW_NeedCantinaAlcohol.description>Условная игровая механика: эффект, толерантность и возможная зависимость.</SW_NeedCantinaAlcohol.description>
+  <SW_NeedCloudTobacco.label>туманный табак</SW_NeedCloudTobacco.label>
+  <SW_NeedCloudTobacco.description>Условная игровая механика: эффект, толерантность и возможная зависимость.</SW_NeedCloudTobacco.description>
+</LanguageData>

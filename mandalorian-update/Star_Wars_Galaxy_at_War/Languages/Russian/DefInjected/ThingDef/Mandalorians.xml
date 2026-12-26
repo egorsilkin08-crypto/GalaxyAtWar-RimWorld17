@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SW_MandalorianBeskarArmor.label>Мандалорский доспех из бескара</SW_MandalorianBeskarArmor.label>
+  <SW_MandalorianBeskarArmor.description>Доспех мандалорского воина с пластинами из бескара.</SW_MandalorianBeskarArmor.description>
+  <SW_MandalorianForgeBench.label>Мандалорская кузня</SW_MandalorianForgeBench.label>
+  <SW_MandalorianForgeBench.description>Клановая оружейная мастерская для изготовления мандалорских бластеров и кланового снаряжения. Доступна после изучения мандалорской кузни.</SW_MandalorianForgeBench.description>
+  <SW_MandalorianArmor_ClanRed.label>Мандалорский доспех — красный клан</SW_MandalorianArmor_ClanRed.label>
+  <SW_MandalorianArmor_ClanRed.description>Комплект мандалорской брони с красный клановой окраской.</SW_MandalorianArmor_ClanRed.description>
+  <SW_MandalorianHelmet_ClanRed.label>Мандалорский шлем — красный клан</SW_MandalorianHelmet_ClanRed.label>
+  <SW_MandalorianHelmet_ClanRed.description>Шлем с Т-образным визором в красный клановой окраске.</SW_MandalorianHelmet_ClanRed.description>
+  <SW_MandalorianArmor_ClanBlue.label>Мандалорский доспех — синий клан</SW_MandalorianArmor_ClanBlue.label>
+  <SW_MandalorianArmor_ClanBlue.description>Комплект мандалорской брони с синий клановой окраской.</SW_MandalorianArmor_ClanBlue.description>
+  <SW_MandalorianHelmet_ClanBlue.label>Мандалорский шлем — синий клан</SW_MandalorianHelmet_ClanBlue.label>
+  <SW_MandalorianHelmet_ClanBlue.description>Шлем с Т-образным визором в синий клановой окраске.</SW_MandalorianHelmet_ClanBlue.description>
+  <SW_MandalorianArmor_ClanGreen.label>Мандалорский доспех — зелёный клан</SW_MandalorianArmor_ClanGreen.label>
+  <SW_MandalorianArmor_ClanGreen.description>Комплект мандалорской брони с зелёный клановой окраской.</SW_MandalorianArmor_ClanGreen.description>
+  <SW_MandalorianHelmet_ClanGreen.label>Мандалорский шлем — зелёный клан</SW_MandalorianHelmet_ClanGreen.label>
+  <SW_MandalorianHelmet_ClanGreen.description>Шлем с Т-образным визором в зелёный клановой окраске.</SW_MandalorianHelmet_ClanGreen.description>
+  <SW_MandalorianArmor_ClanYellow.label>Мандалорский доспех — жёлтый клан</SW_MandalorianArmor_ClanYellow.label>
+  <SW_MandalorianArmor_ClanYellow.description>Комплект мандалорской брони с жёлтый клановой окраской.</SW_MandalorianArmor_ClanYellow.description>
+  <SW_MandalorianHelmet_ClanYellow.label>Мандалорский шлем — жёлтый клан</SW_MandalorianHelmet_ClanYellow.label>
+  <SW_MandalorianHelmet_ClanYellow.description>Шлем с Т-образным визором в жёлтый клановой окраске.</SW_MandalorianHelmet_ClanYellow.description>
+  <SW_MandalorianArmor_ClanWhite.label>Мандалорский доспех — костяной клан</SW_MandalorianArmor_ClanWhite.label>
+  <SW_MandalorianArmor_ClanWhite.description>Комплект мандалорской брони с костяной клановой окраской.</SW_MandalorianArmor_ClanWhite.description>
+  <SW_MandalorianHelmet_ClanWhite.label>Мандалорский шлем — костяной клан</SW_MandalorianHelmet_ClanWhite.label>
+  <SW_MandalorianHelmet_ClanWhite.description>Шлем с Т-образным визором в костяной клановой окраске.</SW_MandalorianHelmet_ClanWhite.description>
+  <SW_MandalorianArmor_ClanPurple.label>Мандалорский доспех — фиолетовый клан</SW_MandalorianArmor_ClanPurple.label>
+  <SW_MandalorianArmor_ClanPurple.description>Комплект мандалорской брони с фиолетовый клановой окраской.</SW_MandalorianArmor_ClanPurple.description>
+  <SW_MandalorianHelmet_ClanPurple.label>Мандалорский шлем — фиолетовый клан</SW_MandalorianHelmet_ClanPurple.label>
+  <SW_MandalorianHelmet_ClanPurple.description>Шлем с Т-образным визором в фиолетовый клановой окраске.</SW_MandalorianHelmet_ClanPurple.description>
+  <SW_MandalorianArmor_ClanCopper.label>Мандалорский доспех — медный клан</SW_MandalorianArmor_ClanCopper.label>
+  <SW_MandalorianArmor_ClanCopper.description>Комплект мандалорской брони с медный клановой окраской.</SW_MandalorianArmor_ClanCopper.description>
+  <SW_MandalorianHelmet_ClanCopper.label>Мандалорский шлем — медный клан</SW_MandalorianHelmet_ClanCopper.label>
+  <SW_MandalorianHelmet_ClanCopper.description>Шлем с Т-образным визором в медный клановой окраске.</SW_MandalorianHelmet_ClanCopper.description>
+  <SW_MandalorianArmor_ClanSand.label>Мандалорский доспех — песочный клан</SW_MandalorianArmor_ClanSand.label>
+  <SW_MandalorianArmor_ClanSand.description>Комплект мандалорской брони с песочный клановой окраской.</SW_MandalorianArmor_ClanSand.description>
+  <SW_MandalorianHelmet_ClanSand.label>Мандалорский шлем — песочный клан</SW_MandalorianHelmet_ClanSand.label>
+  <SW_MandalorianHelmet_ClanSand.description>Шлем с Т-образным визором в песочный клановой окраске.</SW_MandalorianHelmet_ClanSand.description>
+  <SW_MandalorianArmor_ClanBurgundy.label>Мандалорский доспех — бордовый клан</SW_MandalorianArmor_ClanBurgundy.label>
+  <SW_MandalorianArmor_ClanBurgundy.description>Комплект мандалорской брони с бордовый клановой окраской.</SW_MandalorianArmor_ClanBurgundy.description>
+  <SW_MandalorianHelmet_ClanBurgundy.label>Мандалорский шлем — бордовый клан</SW_MandalorianHelmet_ClanBurgundy.label>
+  <SW_MandalorianHelmet_ClanBurgundy.description>Шлем с Т-образным визором в бордовый клановой окраске.</SW_MandalorianHelmet_ClanBurgundy.description>
+  <SW_MandalorianArmor_ClanGraphite.label>Мандалорский доспех — графитовый клан</SW_MandalorianArmor_ClanGraphite.label>
+  <SW_MandalorianArmor_ClanGraphite.description>Комплект мандалорской брони с графитовый клановой окраской.</SW_MandalorianArmor_ClanGraphite.description>
+  <SW_MandalorianHelmet_ClanGraphite.label>Мандалорский шлем — графитовый клан</SW_MandalorianHelmet_ClanGraphite.label>
+  <SW_MandalorianHelmet_ClanGraphite.description>Шлем с Т-образным визором в графитовый клановой окраске.</SW_MandalorianHelmet_ClanGraphite.description>
+  <SW_MandalorianHelmet_DinDjarin.label>Шлем Дина Джарина</SW_MandalorianHelmet_DinDjarin.label>
+  <SW_MandalorianHelmet_DinDjarin.description>Серебристый бескаровый шлем Дина Джарина с Т-образным визором.</SW_MandalorianHelmet_DinDjarin.description>
+  <SW_WESTAR35.label>Бластерный пистолет ВЕСТАР-35</SW_WESTAR35.label>
+  <SW_WESTAR35.description>Лёгкий мандалорский бластерный пистолет с быстрым одиночным выстрелом.</SW_WESTAR35.description>
+  <SW_WESTAR35.tools.0.label>корпус</SW_WESTAR35.tools.0.label>
+  <SW_WESTAR34.label>Тяжёлый бластерный пистолет ВЕСТАР-34</SW_WESTAR34.label>
+  <SW_WESTAR34.description>Тяжёлый мандалорский бластерный пистолет с более мощным импульсом и медленной подготовкой выстрела.</SW_WESTAR34.description>
+  <SW_WESTAR34.tools.0.label>корпус</SW_WESTAR34.tools.0.label>
+</LanguageData>

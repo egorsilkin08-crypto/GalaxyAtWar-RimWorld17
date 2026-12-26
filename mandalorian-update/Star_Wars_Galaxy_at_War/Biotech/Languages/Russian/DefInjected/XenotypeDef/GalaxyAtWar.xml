@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_XenoDune.label>дюнорождённые</SW_XenoDune.label>
+  <SW_XenoDune.description>Жаркий климат переносится легче, скорость передвижения немного выше.</SW_XenoDune.description>
+  <SW_XenoFrost.label>морозорождённые</SW_XenoFrost.label>
+  <SW_XenoFrost.description>Устойчивость к холоду сочетается с повышенной скоростью исследований.</SW_XenoFrost.description>
+  <SW_XenoIron.label>железнорождённые</SW_XenoIron.label>
+  <SW_XenoIron.description>Высокий болевой порог позволяет дольше оставаться на ногах, но скорость передвижения снижена.</SW_XenoIron.description>
+  <SW_XenoStar.label>звёздорождённые</SW_XenoStar.label>
+  <SW_XenoStar.description>Повышены точность стрельбы и социальное влияние.</SW_XenoStar.description>
+  <SW_XenoHollow.label>пустотники</SW_XenoHollow.label>
+  <SW_XenoHollow.description>Повышенная психическая чувствительность и уклонение в ближнем бою, но немного выше порог нервного срыва. Без дополнительной метаболической нагрузки.</SW_XenoHollow.description>
+</LanguageData>

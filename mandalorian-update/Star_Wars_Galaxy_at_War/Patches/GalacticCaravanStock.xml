@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators[not(li/thingDef="SW_ForceCrystal")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators[not(li/thingDef="SW_ForceCrystal")]</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>SW_ForceCrystal</thingDef>
+          <countRange>0~2</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators[not(li/thingDef="SW_Holocron")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators[not(li/thingDef="SW_Holocron")]</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>SW_Holocron</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators[not(li/thingDef="SW_ElectronicParts")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators[not(li/thingDef="SW_ElectronicParts")]</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>SW_ElectronicParts</thingDef>
+          <countRange>0~6</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators[not(li/thingDef="SW_ResearchDroid")]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators[not(li/thingDef="SW_ResearchDroid")]</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>SW_ResearchDroid</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

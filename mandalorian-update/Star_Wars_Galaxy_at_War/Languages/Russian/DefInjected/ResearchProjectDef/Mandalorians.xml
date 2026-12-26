@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SW_MandalorianTraditions.label>традиции Мандалора</SW_MandalorianTraditions.label>
+  <SW_MandalorianTraditions.description>Изучение клановых ремёсел и доступа к мандалорским технологиям.</SW_MandalorianTraditions.description>
+  <SW_MandalorianForge.label>мандалорская кузня</SW_MandalorianForge.label>
+  <SW_MandalorianForge.description>Открывает строительство специализированной кузни для обработки бескара и кланового снаряжения.</SW_MandalorianForge.description>
+  <SW_MandalorianBeskar.label>обработка бескара</SW_MandalorianBeskar.label>
+  <SW_MandalorianBeskar.description>Технология изготовления и ремонта защитных пластин из бескара.</SW_MandalorianBeskar.description>
+  <SW_MandalorianArms.label>оружейное искусство Мандалора</SW_MandalorianArms.label>
+  <SW_MandalorianArms.description>Разработка и производство мандалорских бластерных пистолетов.</SW_MandalorianArms.description>
+  <SW_MandalorianOrdnance.label>клановые взрывные устройства</SW_MandalorianOrdnance.label>
+  <SW_MandalorianOrdnance.description>Изучение компактных импульсных и оглушающих гранат мандалорских отрядов.</SW_MandalorianOrdnance.description>
+  <SW_MandalorianArmory.label>арсенал кланов</SW_MandalorianArmory.label>
+  <SW_MandalorianArmory.description>Комплексная подготовка мастеров для создания полного комплекта мандалорского снаряжения.</SW_MandalorianArmory.description>
+</LanguageData>

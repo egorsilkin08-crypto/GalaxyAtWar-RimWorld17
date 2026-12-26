@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_MaterialEngineering.label>галактические материалы</SW_MaterialEngineering.label>
+  <SW_MaterialEngineering.description>Переработка обычных минералов в материалы для энергетического оборудования.</SW_MaterialEngineering.description>
+  <SW_BlasterEngineering.label>бластерная инженерия</SW_BlasterEngineering.label>
+  <SW_BlasterEngineering.description>Научитесь создавать компактные импульсные излучатели.</SW_BlasterEngineering.description>
+  <SW_LightsaberEngineering.label>инженерия световых мечей</SW_LightsaberEngineering.label>
+  <SW_LightsaberEngineering.description>Изучите фокусировку кайбер-кристаллов для изготовления энергетических клинков.</SW_LightsaberEngineering.description>
+  <SW_ResonanceEngineering.label>резонансная инженерия</SW_ResonanceEngineering.label>
+  <SW_ResonanceEngineering.description>Создание улучшенных регуляторов для специализированного оружия.</SW_ResonanceEngineering.description>
+  <SW_ForceStudies.label>изучение Силы</SW_ForceStudies.label>
+  <SW_ForceStudies.description>Открывает изготовление голокронов, выбор пути Света или Тьмы и экспедиции в храм.</SW_ForceStudies.description>
+  <SW_SoulStudies.label>изучение договора Пустоты</SW_SoulStudies.label>
+  <SW_SoulStudies.description>Открывает создание призмы душ. С её помощью поселенец может заключить договор Пустоты и развивать способности душ.</SW_SoulStudies.description>
+  <SW_DroidEngineering.label>дроидотехника</SW_DroidEngineering.label>
+  <SW_DroidEngineering.description>Создавайте научных, ремонтных и боевых дроидов.</SW_DroidEngineering.description>
+  <SW_WarEngineering.label>военная инженерия</SW_WarEngineering.label>
+  <SW_WarEngineering.description>Усовершенствованные клинки, броня и тяжёлое оружие.</SW_WarEngineering.description>
+  <SW_SpaceLogistics.label>космическая логистика</SW_SpaceLogistics.label>
+  <SW_SpaceLogistics.description>Изготовление посадочных маяков и снабжение экспедиций.</SW_SpaceLogistics.description>
+  <SW_Xenobiology.label>ксенобиология</SW_Xenobiology.label>
+  <SW_Xenobiology.description>Уход за экзотическими вьючными животными и изучение иной физиологии.</SW_Xenobiology.description>
+  <SW_StarChemistry.label>галактическая химия</SW_StarChemistry.label>
+  <SW_StarChemistry.description>Выращивайте вымышленные культуры и производите игровые расходники.</SW_StarChemistry.description>
+  <SW_DeepChemistry.label>углублённая галактическая химия</SW_DeepChemistry.label>
+  <SW_DeepChemistry.description>Изучите более сильные вымышленные составы и средства восстановления.</SW_DeepChemistry.description>
+</LanguageData>

@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipInterceptorIncoming</defName>
+    <label>перехватчик «Разлом»</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/Interceptor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3.2,3.2)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>140~180</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipFreighterIncoming</defName>
+    <label>пограничный транспорт</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/Freighter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3.2,3.2)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>140~180</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipDiplomatIncoming</defName>
+    <label>курьер сената</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/Diplomat</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3.2,3.2)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>140~180</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipSmugglerIncoming</defName>
+    <label>грузовик «Звёздный Стриж»</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/Smuggler</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(5.8,5.8)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>240~300</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipDarkWingIncoming</defName>
+    <label>перехватчик «Чёрное Крыло»</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/DarkWing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4.4,4.4)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>240~300</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipCrimsonIncoming</defName>
+    <label>штабной челнок «Багровая Стрела»</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/Crimson</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>240~300</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipExplorerIncoming</defName>
+    <label>истребитель «Световой Путь»</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/Explorer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4.5,4.5)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>240~300</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipEnvoyIncoming</defName>
+    <label>дипломатический шаттл «Вестник»</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/Envoy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(5.2,5.2)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>240~300</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>SW_ShipCourierIncoming</defName>
+    <label>курьер «Свободный Ветер»</label>
+    <thingClass>Skyfaller</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>SWGAW/Ships/Courier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(4.5,4.5)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>240~300</ticksToImpactRange>
+      <damageSpawnedThings>false</damageSpawnedThings>
+      <hitRoof>false</hitRoof>
+      <motesPerCell>1</motesPerCell>
+      <speed>1.2</speed>
+    </skyfaller>
+  </ThingDef>
+</Defs>

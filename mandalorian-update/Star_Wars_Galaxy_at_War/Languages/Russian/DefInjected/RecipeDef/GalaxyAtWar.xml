@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_RefineDurasteel.label>выплавить дюрасталь</SW_RefineDurasteel.label>
+  <SW_RefineDurasteel.description>Переработать сталь и пласталь в десять единиц сплава.</SW_RefineDurasteel.description>
+  <SW_RefineDurasteel.jobString>выплавить дюрасталь.</SW_RefineDurasteel.jobString>
+  <SW_MakeElectronicParts.label>изготовить электронные детали</SW_MakeElectronicParts.label>
+  <SW_MakeElectronicParts.description>Собрать четыре энергетические микросхемы.</SW_MakeElectronicParts.description>
+  <SW_MakeElectronicParts.jobString>изготовить электронные детали.</SW_MakeElectronicParts.jobString>
+  <SW_GrowKyberCrystal.label>вырастить кайбер-кристалл</SW_GrowKyberCrystal.label>
+  <SW_GrowKyberCrystal.description>Синтезировать фокусирующий кристалл из нефрита и золота с помощью улучшенных деталей.</SW_GrowKyberCrystal.description>
+  <SW_GrowKyberCrystal.jobString>вырастить кайбер-кристалл.</SW_GrowKyberCrystal.jobString>
+  <SW_MakeResonanceCore.label>изготовить резонансное ядро</SW_MakeResonanceCore.label>
+  <SW_MakeResonanceCore.description>Создать ядро из кристалла и электронных деталей.</SW_MakeResonanceCore.description>
+  <SW_MakeResonanceCore.jobString>изготовить резонансное ядро.</SW_MakeResonanceCore.jobString>
+  <SW_MakeBlueLightsaber.label>изготовить синий световой меч</SW_MakeBlueLightsaber.label>
+  <SW_MakeBlueLightsaber.description>Собрать фокусирующий кристалл и излучатель.</SW_MakeBlueLightsaber.description>
+  <SW_MakeBlueLightsaber.jobString>изготовить синий световой меч.</SW_MakeBlueLightsaber.jobString>
+  <SW_MakeRedLightsaber.label>изготовить красный световой меч</SW_MakeRedLightsaber.label>
+  <SW_MakeRedLightsaber.description>Собрать фокусирующий кристалл и излучатель.</SW_MakeRedLightsaber.description>
+  <SW_MakeRedLightsaber.jobString>изготовить красный световой меч.</SW_MakeRedLightsaber.jobString>
+  <SW_MakeGreenLightsaber.label>изготовить зелёный световой меч</SW_MakeGreenLightsaber.label>
+  <SW_MakeGreenLightsaber.description>Собрать фокусирующий кристалл и излучатель.</SW_MakeGreenLightsaber.description>
+  <SW_MakeGreenLightsaber.jobString>изготовить зелёный световой меч.</SW_MakeGreenLightsaber.jobString>
+  <SW_MakePurpleLightsaber.label>изготовить фиолетовый световой меч</SW_MakePurpleLightsaber.label>
+  <SW_MakePurpleLightsaber.description>Собрать фокусирующий кристалл и излучатель.</SW_MakePurpleLightsaber.description>
+  <SW_MakePurpleLightsaber.jobString>изготовить фиолетовый световой меч.</SW_MakePurpleLightsaber.jobString>
+  <SW_MakeTrainingStaff.label>изготовить тренировочный посох</SW_MakeTrainingStaff.label>
+  <SW_MakeTrainingStaff.description>Собрать недорогое учебное оружие.</SW_MakeTrainingStaff.description>
+  <SW_MakeTrainingStaff.jobString>изготовить тренировочный посох.</SW_MakeTrainingStaff.jobString>
+  <SW_MakeResonanceGlaive.label>изготовить резонансную глефу</SW_MakeResonanceGlaive.label>
+  <SW_MakeResonanceGlaive.description>Установить специальное ядро в усиленный каркас.</SW_MakeResonanceGlaive.description>
+  <SW_MakeResonanceGlaive.jobString>изготовить резонансную глефу.</SW_MakeResonanceGlaive.jobString>
+  <SW_MakeBlasterPistol.label>изготовить бластерный пистолет</SW_MakeBlasterPistol.label>
+  <SW_MakeBlasterPistol.description>Собрать и откалибровать оружие.</SW_MakeBlasterPistol.description>
+  <SW_MakeBlasterPistol.jobString>изготовить бластерный пистолет.</SW_MakeBlasterPistol.jobString>
+  <SW_MakeBlasterRifle.label>изготовить бластерную винтовку</SW_MakeBlasterRifle.label>
+  <SW_MakeBlasterRifle.description>Собрать и откалибровать оружие.</SW_MakeBlasterRifle.description>
+  <SW_MakeBlasterRifle.jobString>изготовить бластерную винтовку.</SW_MakeBlasterRifle.jobString>
+  <SW_MakePulseCarbine.label>изготовить резонансный карабин</SW_MakePulseCarbine.label>
+  <SW_MakePulseCarbine.description>Собрать и откалибровать оружие.</SW_MakePulseCarbine.description>
+  <SW_MakePulseCarbine.jobString>изготовить резонансный карабин.</SW_MakePulseCarbine.jobString>
+  <SW_ForgeBeskar.label>Выплавить бескар</SW_ForgeBeskar.label>
+  <SW_ForgeBeskar.description>Переплавить дуросталь, пластит и золото в слитки бескара.</SW_ForgeBeskar.description>
+  <SW_ForgeBeskar.jobString>Выплавление бескара.</SW_ForgeBeskar.jobString>
+  <SW_MakeHolocron.label>собрать голокрон</SW_MakeHolocron.label>
+  <SW_MakeHolocron.description>Собрать необходимый модуль.</SW_MakeHolocron.description>
+  <SW_MakeHolocron.jobString>собрать голокрон.</SW_MakeHolocron.jobString>
+  <SW_MakeSoulPrism.label>собрать призму душ</SW_MakeSoulPrism.label>
+  <SW_MakeSoulPrism.description>Собрать необходимый модуль.</SW_MakeSoulPrism.description>
+  <SW_MakeSoulPrism.jobString>собрать призму душ.</SW_MakeSoulPrism.jobString>
+  <SW_MakeResearchDroid.label>собрать научного дроида</SW_MakeResearchDroid.label>
+  <SW_MakeResearchDroid.description>Собрать необходимый модуль.</SW_MakeResearchDroid.description>
+  <SW_MakeResearchDroid.jobString>собрать научного дроида.</SW_MakeResearchDroid.jobString>
+  <SW_MakeRepairDroid.label>собрать ремонтного дроида</SW_MakeRepairDroid.label>
+  <SW_MakeRepairDroid.description>Собрать необходимый модуль.</SW_MakeRepairDroid.description>
+  <SW_MakeRepairDroid.jobString>собрать ремонтного дроида.</SW_MakeRepairDroid.jobString>
+  <SW_MakeCombatDroid.label>собрать боевого дроида</SW_MakeCombatDroid.label>
+  <SW_MakeCombatDroid.description>Собрать необходимый модуль.</SW_MakeCombatDroid.description>
+  <SW_MakeCombatDroid.jobString>собрать боевого дроида.</SW_MakeCombatDroid.jobString>
+  <SW_MakeWalkerDroid.label>собрать шагоход</SW_MakeWalkerDroid.label>
+  <SW_MakeWalkerDroid.description>Собрать необходимый модуль.</SW_MakeWalkerDroid.description>
+  <SW_MakeWalkerDroid.jobString>собрать шагоход.</SW_MakeWalkerDroid.jobString>
+  <SW_MakeLandingBeacon.label>собрать посадочный маяк</SW_MakeLandingBeacon.label>
+  <SW_MakeLandingBeacon.description>Собрать необходимый модуль.</SW_MakeLandingBeacon.description>
+  <SW_MakeLandingBeacon.jobString>собрать посадочный маяк.</SW_MakeLandingBeacon.jobString>
+  <SW_MakeShuttleModel.label>собрать маркер челнока</SW_MakeShuttleModel.label>
+  <SW_MakeShuttleModel.description>Собрать необходимый модуль.</SW_MakeShuttleModel.description>
+  <SW_MakeShuttleModel.jobString>собрать маркер челнока.</SW_MakeShuttleModel.jobString>
+  <SW_MakeDoubleBlade.label>изготовить двусторонний энергетический клинок</SW_MakeDoubleBlade.label>
+  <SW_MakeDoubleBlade.description>Собрать элитное энергетическое оружие.</SW_MakeDoubleBlade.description>
+  <SW_MakeDoubleBlade.jobString>изготовить двусторонний энергетический клинок.</SW_MakeDoubleBlade.jobString>
+  <SW_MakeCrossguardBlade.label>изготовить энергетический клинок с гардой</SW_MakeCrossguardBlade.label>
+  <SW_MakeCrossguardBlade.description>Собрать элитное энергетическое оружие.</SW_MakeCrossguardBlade.description>
+  <SW_MakeCrossguardBlade.jobString>изготовить энергетический клинок с гардой.</SW_MakeCrossguardBlade.jobString>
+  <SW_MakeCurvedBlade.label>изготовить изогнутый энергетический меч</SW_MakeCurvedBlade.label>
+  <SW_MakeCurvedBlade.description>Собрать элитное энергетическое оружие.</SW_MakeCurvedBlade.description>
+  <SW_MakeCurvedBlade.jobString>изготовить изогнутый энергетический меч.</SW_MakeCurvedBlade.jobString>
+  <SW_MakeHeavyBlade.label>изготовить тяжёлый энергетический меч</SW_MakeHeavyBlade.label>
+  <SW_MakeHeavyBlade.description>Собрать элитное энергетическое оружие.</SW_MakeHeavyBlade.description>
+  <SW_MakeHeavyBlade.jobString>изготовить тяжёлый энергетический меч.</SW_MakeHeavyBlade.jobString>
+  <SW_MakePairedBlade.label>изготовить парные энергетические клинки</SW_MakePairedBlade.label>
+  <SW_MakePairedBlade.description>Собрать элитное энергетическое оружие.</SW_MakePairedBlade.description>
+  <SW_MakePairedBlade.jobString>изготовить парные энергетические клинки.</SW_MakePairedBlade.jobString>
+  <SW_MakeHollowScepter.label>изготовить скипетр Пустоты</SW_MakeHollowScepter.label>
+  <SW_MakeHollowScepter.description>Сформировать призрачный артефакт.</SW_MakeHollowScepter.description>
+  <SW_MakeHollowScepter.jobString>изготовить скипетр Пустоты.</SW_MakeHollowScepter.jobString>
+  <SW_MakeGreatCigar.label>изготовить Великую сигару</SW_MakeGreatCigar.label>
+  <SW_MakeGreatCigar.description>Изготовить декоративный сувенир.</SW_MakeGreatCigar.description>
+  <SW_MakeGreatCigar.jobString>изготовить Великую сигару.</SW_MakeGreatCigar.jobString>
+  <SW_MakeFieldArmor.label>изготовить бескаровая полевая броня</SW_MakeFieldArmor.label>
+  <SW_MakeFieldArmor.description>Создать уникальную экипировку.</SW_MakeFieldArmor.description>
+  <SW_MakeFieldArmor.jobString>изготовить бескаровая полевая броня.</SW_MakeFieldArmor.jobString>
+  <SW_MakePilotHelmet.label>изготовить шлем звёздного пилота</SW_MakePilotHelmet.label>
+  <SW_MakePilotHelmet.description>Создать уникальную экипировку.</SW_MakePilotHelmet.description>
+  <SW_MakePilotHelmet.jobString>изготовить шлем звёздного пилота.</SW_MakePilotHelmet.jobString>
+  <SW_MakeHollowMantle.label>изготовить мантия Пустоты</SW_MakeHollowMantle.label>
+  <SW_MakeHollowMantle.description>Создать уникальную экипировку.</SW_MakeHollowMantle.description>
+  <SW_MakeHollowMantle.jobString>изготовить мантия Пустоты.</SW_MakeHollowMantle.jobString>
+  <SW_MakeHollowCrown.label>изготовить корона Пустоты</SW_MakeHollowCrown.label>
+  <SW_MakeHollowCrown.description>Создать уникальную экипировку.</SW_MakeHollowCrown.description>
+  <SW_MakeHollowCrown.jobString>изготовить корона Пустоты.</SW_MakeHollowCrown.jobString>
+  <SW_MakeNebulaTonic.label>изготовить тоник туманности</SW_MakeNebulaTonic.label>
+  <SW_MakeNebulaTonic.description>Условный игровой рецепт.</SW_MakeNebulaTonic.description>
+  <SW_MakeNebulaTonic.jobString>изготовить тоник туманности.</SW_MakeNebulaTonic.jobString>
+  <SW_MakeStarbrew.label>изготовить звёздный эль</SW_MakeStarbrew.label>
+  <SW_MakeStarbrew.description>Условный игровой рецепт.</SW_MakeStarbrew.description>
+  <SW_MakeStarbrew.jobString>изготовить звёздный эль.</SW_MakeStarbrew.jobString>
+  <SW_MakeDreamVapor.label>изготовить сонный пар</SW_MakeDreamVapor.label>
+  <SW_MakeDreamVapor.description>Условный игровой рецепт.</SW_MakeDreamVapor.description>
+  <SW_MakeDreamVapor.jobString>изготовить сонный пар.</SW_MakeDreamVapor.jobString>
+  <SW_MakeRecoveryAid.label>изготовить восстановительный набор</SW_MakeRecoveryAid.label>
+  <SW_MakeRecoveryAid.description>Условный игровой медицинский рецепт.</SW_MakeRecoveryAid.description>
+  <SW_MakeRecoveryAid.jobString>изготовить восстановительный набор.</SW_MakeRecoveryAid.jobString>
+</LanguageData>

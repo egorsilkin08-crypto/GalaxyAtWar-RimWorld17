@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <SW_ThoughtPleasureNebulaTonic.label>тоник туманности</SW_ThoughtPleasureNebulaTonic.label>
+  <SW_ThoughtPleasureNebulaTonic.stages.0.label>Эффект: тоник туманности</SW_ThoughtPleasureNebulaTonic.stages.0.label>
+  <SW_ThoughtPleasureNebulaTonic.stages.0.description>На душе стало легче, хотя это чувство скоро пройдёт.</SW_ThoughtPleasureNebulaTonic.stages.0.description>
+  <SW_ThoughtWithdrawalNebulaTonic.label>тоник туманности</SW_ThoughtWithdrawalNebulaTonic.label>
+  <SW_ThoughtWithdrawalNebulaTonic.stages.1.label>Отмена: тоник туманности</SW_ThoughtWithdrawalNebulaTonic.stages.1.label>
+  <SW_ThoughtWithdrawalNebulaTonic.stages.1.description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</SW_ThoughtWithdrawalNebulaTonic.stages.1.description>
+  <SW_ThoughtPleasureStarbrew.label>звёздный эль</SW_ThoughtPleasureStarbrew.label>
+  <SW_ThoughtPleasureStarbrew.stages.0.label>Эффект: звёздный эль</SW_ThoughtPleasureStarbrew.stages.0.label>
+  <SW_ThoughtPleasureStarbrew.stages.0.description>На душе стало легче, хотя это чувство скоро пройдёт.</SW_ThoughtPleasureStarbrew.stages.0.description>
+  <SW_ThoughtWithdrawalStarbrew.label>звёздный эль</SW_ThoughtWithdrawalStarbrew.label>
+  <SW_ThoughtWithdrawalStarbrew.stages.1.label>Отмена: звёздный эль</SW_ThoughtWithdrawalStarbrew.stages.1.label>
+  <SW_ThoughtWithdrawalStarbrew.stages.1.description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</SW_ThoughtWithdrawalStarbrew.stages.1.description>
+  <SW_ThoughtPleasureDreamVapor.label>сонный пар</SW_ThoughtPleasureDreamVapor.label>
+  <SW_ThoughtPleasureDreamVapor.stages.0.label>Эффект: сонный пар</SW_ThoughtPleasureDreamVapor.stages.0.label>
+  <SW_ThoughtPleasureDreamVapor.stages.0.description>На душе стало легче, хотя это чувство скоро пройдёт.</SW_ThoughtPleasureDreamVapor.stages.0.description>
+  <SW_ThoughtWithdrawalDreamVapor.label>сонный пар</SW_ThoughtWithdrawalDreamVapor.label>
+  <SW_ThoughtWithdrawalDreamVapor.stages.1.label>Отмена: сонный пар</SW_ThoughtWithdrawalDreamVapor.stages.1.label>
+  <SW_ThoughtWithdrawalDreamVapor.stages.1.description>Из-за синдрома отмены мне трудно сохранять хорошее настроение.</SW_ThoughtWithdrawalDreamVapor.stages.1.description>
+</LanguageData>
