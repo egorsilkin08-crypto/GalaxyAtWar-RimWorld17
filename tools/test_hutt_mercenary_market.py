@@ -14,6 +14,12 @@ required = [
     'GenSpawn.Spawn(pawn, cell, map)',
     'Find.Selector.SingleSelectedThing',
     'TexCommand.Attack',
+    'HasFourDirectionArt(profile.Id)',
+    'ContentFinder<Texture2D>.Get(texturePath, false)',
+    'North',
+    'East',
+    'South',
+    'West',
 ]
 for token in required:
     assert token in source, f"missing market safety behavior: {token}"
