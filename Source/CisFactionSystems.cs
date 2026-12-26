@@ -14,6 +14,15 @@ namespace SWGalactic
         internal int nextCisRaid, nextCisSupply;
         internal bool cisSupplyRewardPending;
 
+        internal bool TryFoldCis(CisDroid droid)
+        {
+            if (droid == null || !droid.CanFold) return false;
+            var profile = CisFactionSystems.Profiles.FirstOrDefault(p => p.Kind == droid.kindDef?.defName);
+            if (profile == null || !TryGiveStack(droid.Map, droid.Position, profile.Module, 1)) return false;
+            droid.Destroy(DestroyMode.Vanish);
+            return true;
+        }
+
         internal bool DeliverCisSupply(Map map)
         {
             if (!cisSupplyRewardPending || map == null || !map.IsPlayerHome) return false;
@@ -67,7 +76,6 @@ namespace SWGalactic
             Patch(h, typeof(GalacticGame), nameof(GalacticGame.ExposeData), nameof(Expose), true);
             Patch(h, typeof(GalacticGame), nameof(GalacticGame.GameComponentTick), nameof(Tick), false);
             Patch(h, typeof(ResearchManager), "AddProgress", nameof(ResearchGate), true);
-            Patch(h, typeof(Pawn), nameof(Pawn.GetGizmos), nameof(AddConsole), false);
         }
 
         private static void Patch(Harmony h, Type type, string targetName, string hook, bool before)
@@ -185,6 +193,7 @@ namespace SWGalactic
                     developmentalStages: DevelopmentalStage.Adult));
                 if (generated is not CisDroid droid)
                     throw new InvalidOperationException("Unexpected pawn class");
+                droid.InitializeOwner(colonist);
                 GenSpawn.Spawn(droid, cell, map, Rot4.South);
                 if (!droid.Spawned || droid.Destroyed || !GalacticGame.Pay(map, profile.Module, 1))
                 {
@@ -228,95 +237,5 @@ namespace SWGalactic
             return true;
         }
 
-        private static void AddConsole(Pawn __instance, ref IEnumerable<Gizmo> __result)
-        {
-            if (__instance == null || !__instance.IsFreeColonist || __instance.Faction != Faction.OfPlayer ||
-                !__instance.Spawned || !__instance.Map.IsPlayerHome || Find.Selector.SingleSelectedThing != __instance ||
-                (CisFaction == null && !GalacticGame.HasResearch("SW_CIS_ResearchFoundation"))) return;
-            __result = Append(__result, __instance);
-        }
-        private static IEnumerable<Gizmo> Append(IEnumerable<Gizmo> original, Pawn colonist)
-        {
-            if (original != null) foreach (var item in original) yield return item;
-            yield return new Command_Action { defaultLabel = "Промышленность КНС", defaultDesc = "Производство, развёртывание и промышленные контракты.",
-                icon = ContentFinder<Texture2D>.Get("SWGAW/CIS/Insignia", false) ?? TexCommand.Attack,
-                groupable = false, action = () => Find.WindowStack.Add(new CisConsoleWindow(colonist)) };
-        }
-    }
-
-    internal sealed class CisConsoleWindow : Window
-    {
-        private readonly Pawn colonist;
-        private Vector2 scroll;
-        internal CisConsoleWindow(Pawn colonist)
-        {
-            this.colonist = colonist;
-            doCloseX = true; closeOnClickedOutside = true; absorbInputAroundWindow = true; forcePause = true;
-        }
-        public override Vector2 InitialSize => new Vector2(Math.Min(730, UI.screenWidth - 24),
-            Math.Min(650, UI.screenHeight - 32));
-
-        public override void DoWindowContents(Rect rect)
-        {
-            Widgets.Label(new Rect(rect.x, rect.y, rect.width, 32), "ПРОМЫШЛЕННОСТЬ КНС");
-            Map map = colonist?.Map;
-            if (map == null || !map.IsPlayerHome)
-            {
-                Widgets.Label(new Rect(rect.x, rect.y + 40, rect.width, 60), "Нужна домашняя карта колонии.");
-                return;
-            }
-            Faction cis = CisFactionSystems.CisFaction;
-            bool access = cis != null && CisFactionSystems.ResearchAccess(cis.PlayerGoodwill);
-            Widgets.Label(new Rect(rect.x, rect.y + 36, rect.width, 62),
-                "Отношения: " + (cis == null ? "фракции нет в мире" : cis.PlayerGoodwill.ToString()) +
-                " · Исследования: " + (access ? "доступны" : "пауза до +20") +
-                "\nМеханические юниты на карте: " + CisFactionSystems.UnitCount(map) + "/" + CisFactionSystems.UnitLimit);
-            Rect viewport = new Rect(rect.x, rect.y + 100, rect.width, Math.Max(1, rect.height - 104));
-            Rect content = new Rect(0, 0, Math.Max(1, viewport.width - 22), Math.Max(viewport.height, 435));
-            Widgets.BeginScrollView(viewport, ref scroll, content);
-            try
-            {
-                float y = 0;
-                foreach (var profile in CisFactionSystems.Profiles)
-                {
-                    Rect row = new Rect(0, y, content.width, 65);
-                    Widgets.DrawLightHighlight(row);
-                    Widgets.Label(new Rect(8, y + 4, row.width * .71f, 55),
-                        profile.Name + " · модулей: " + GalacticGame.Count(map, profile.Module) + "\n" + profile.Role);
-                    string reason = CisFactionSystems.DeployReason(colonist, profile);
-                    Rect button = new Rect(row.width * .73f, y + 12, row.width * .26f, 38);
-                    if (reason == null)
-                    {
-                        if (Widgets.ButtonText(button, "Развернуть") && !CisFactionSystems.Deploy(colonist, profile))
-                            GalacticGame.Notice("Развёртывание не удалось. Проверьте свободную клетку и модуль.");
-                    }
-                    else
-                    {
-                        Widgets.Label(button, "Недоступно");
-                        TooltipHandler.TipRegion(button, reason);
-                    }
-                    y += 69;
-                }
-                var game = GalacticGame.Get;
-                Widgets.Label(new Rect(0, y + 5, content.width, 45),
-                    "Промышленный заказ: 10 дюрастали + 2 микросхемы → 420 серебра и до +8 отношений. Интервал 12 дней.");
-                if (game?.cisSupplyRewardPending == true)
-                {
-                    if (Widgets.ButtonText(new Rect(0, y + 60, content.width, 38), "Забрать ожидающую выплату") &&
-                        !game.DeliverCisSupply(map)) GalacticGame.Notice("Нет подходящего места для награды.");
-                }
-                else
-                {
-                    string reason = CisFactionSystems.SupplyReason(game, map);
-                    if (reason == null)
-                    {
-                        if (Widgets.ButtonText(new Rect(0, y + 60, content.width, 38), "Выполнить заказ"))
-                            CisFactionSystems.Supply(game, map);
-                    }
-                    else Widgets.Label(new Rect(0, y + 60, content.width, 64), reason);
-                }
-            }
-            finally { Widgets.EndScrollView(); }
-        }
     }
 }

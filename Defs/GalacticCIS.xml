@@ -180,7 +180,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>SW_CIS_ModuleLine</defName>
     <label>модуль Л-4 «Искра»</label>
-    <description>Разворачивает соответствующее шасси через окно «Промышленность КНС».</description>
+    <description>Разворачивает соответствующее шасси через существующую кнопку «Дроиды» у поселенца.</description>
     <stackLimit>10</stackLimit>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>
@@ -325,7 +325,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>SW_CIS_ModuleHeavy</defName>
     <label>модуль Т-8 «Бастион»</label>
-    <description>Разворачивает соответствующее шасси через окно «Промышленность КНС».</description>
+    <description>Разворачивает соответствующее шасси через существующую кнопку «Дроиды» у поселенца.</description>
     <stackLimit>10</stackLimit>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>
@@ -479,7 +479,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>SW_CIS_ModuleBulwark</defName>
     <label>модуль Щ-6 «Купол»</label>
-    <description>Разворачивает соответствующее шасси через окно «Промышленность КНС».</description>
+    <description>Разворачивает соответствующее шасси через существующую кнопку «Дроиды» у поселенца.</description>
     <stackLimit>10</stackLimit>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>
@@ -642,7 +642,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>SW_CIS_ModuleCommand</defName>
     <label>модуль К-2 «Орион»</label>
-    <description>Разворачивает соответствующее шасси через окно «Промышленность КНС».</description>
+    <description>Разворачивает соответствующее шасси через существующую кнопку «Дроиды» у поселенца.</description>
     <stackLimit>10</stackLimit>
     <soundInteract>Metal_Drop</soundInteract>
     <soundDrop>Metal_Drop</soundDrop>

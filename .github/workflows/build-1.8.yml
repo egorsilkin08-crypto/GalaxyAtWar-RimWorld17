@@ -91,6 +91,9 @@ jobs:
       - name: Verify CIS faction, units, and directional assets
         run: python3 tools/test_cis.py work/Star_Wars_Galaxy_at_War/Defs
 
+      - name: Check unified UI, mercenary classes and contract persistence
+        run: python3 tools/test_ui_integration.py work/Star_Wars_Galaxy_at_War/Defs
+
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
 

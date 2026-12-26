@@ -10,7 +10,7 @@ using Verse.AI;
 namespace SWGalactic
 {
     public enum CisChassis { Line, Heavy, Bulwark, Command }
-    public enum CisOrder { Hold, Move, Attack }
+    public enum CisOrder { Hold, Move, Attack, Follow, Patrol }
 
     // Independent mechanical pawn implementation: no human bodies, apparel or human needs.
     public sealed class CisDroid : Pawn
@@ -18,6 +18,8 @@ namespace SWGalactic
         private CisOrder order = CisOrder.Hold;
         private IntVec3 destination = IntVec3.Invalid;
         private Pawn attackTarget;
+        internal Pawn owner;
+        private IntVec3 patrolAnchor = IntVec3.Invalid;
         private int nextShot, nextRepair, arrivedAt, nextShieldRecharge;
         private bool deployed;
         private float shieldCharge = 60f;
@@ -57,6 +59,8 @@ namespace SWGalactic
             Scribe_Values.Look(ref order, "swCisOrder", CisOrder.Hold);
             Scribe_Values.Look(ref destination, "swCisDestination", IntVec3.Invalid);
             Scribe_References.Look(ref attackTarget, "swCisAttackTarget");
+            Scribe_References.Look(ref owner, "swCisOwner");
+            Scribe_Values.Look(ref patrolAnchor, "swCisPatrolAnchor", IntVec3.Invalid);
             Scribe_Values.Look(ref nextShot, "swCisNextShot", 0);
             Scribe_Values.Look(ref nextRepair, "swCisNextRepair", 0);
             Scribe_Values.Look(ref arrivedAt, "swCisArrival", 0);
@@ -214,6 +218,17 @@ namespace SWGalactic
             return IntVec3.Invalid;
         }
 
+        private bool OwnerHere => owner != null && !owner.Dead && !owner.Destroyed && owner.Spawned &&
+            owner.Faction == Faction.OfPlayer && owner.Map == Map;
+        internal bool CanFold => PlayerControlled && health != null && health.summaryHealth.SummaryHealthPercent >= .999f &&
+            !health.hediffSet.hediffs.Any(h => h is Hediff_Injury || h is Hediff_MissingPart);
+
+        internal void InitializeOwner(Pawn colonist)
+        {
+            owner = colonist;
+            order = CisOrder.Follow;
+        }
+
         internal Job NextJob()
         {
             if (!Operational) return WaitJob();
@@ -226,6 +241,23 @@ namespace SWGalactic
             Pawn target = null;
             if (Faction == Faction.OfPlayer)
             {
+                if (order == CisOrder.Follow)
+                {
+                    if (!OwnerHere) return WaitJob();
+                    if (Position.DistanceTo(owner.Position) <= 4f) return WaitJob();
+                    if (CellFinder.TryFindRandomCellNear(owner.Position, Map, 3, c => Walkable(c) &&
+                        c.GetFirstPawn(Map) == null, out IntVec3 followCell)) return Go(followCell);
+                    return WaitJob();
+                }
+                if (order == CisOrder.Patrol)
+                {
+                    if (!patrolAnchor.IsValid || !patrolAnchor.InBounds(Map)) { order = CisOrder.Hold; return WaitJob(); }
+                    if (Walkable(destination) && destination != Position) return Go(destination);
+                    if (CellFinder.TryFindRandomCellNear(patrolAnchor, Map, 6, c => c != Position && Walkable(c) &&
+                        c.GetFirstPawn(Map) == null, out IntVec3 patrolCell))
+                    { destination = patrolCell; return Go(patrolCell); }
+                    return WaitJob();
+                }
                 if (order == CisOrder.Move)
                 {
                     if (destination == Position || !Walkable(destination)) { order = CisOrder.Hold; return WaitJob(); }
@@ -288,12 +320,37 @@ namespace SWGalactic
             return true;
         }
 
+        private void ChooseOwner()
+        {
+            if (!PlayerControlled) return;
+            var options = Map.mapPawns.FreeColonistsSpawned.Where(p => p.Faction == Faction.OfPlayer && !p.Dead && !p.Downed)
+                .Select(p => new FloatMenuOption(p.LabelShort, () =>
+                {
+                    if (!PlayerControlled || p.Map != Map || p.Faction != Faction.OfPlayer) return;
+                    owner = p;
+                    SetOrder(CisOrder.Follow, IntVec3.Invalid, null);
+                })).ToList();
+            if (options.Count > 0) Find.WindowStack.Add(new FloatMenu(options));
+            else GalacticGame.Notice("Нет доступного владельца на карте.");
+        }
         private void Control()
         {
             var options = new List<FloatMenuOption>
             {
                 new FloatMenuOption("Удерживать позицию", () => SetOrder(CisOrder.Hold, IntVec3.Invalid, null)),
                 new FloatMenuOption("Переместить", MoveCommand),
+                new FloatMenuOption("Следовать за владельцем", () =>
+                {
+                    if (OwnerHere) SetOrder(CisOrder.Follow, IntVec3.Invalid, null);
+                    else ChooseOwner();
+                }),
+                new FloatMenuOption("Назначить владельца", ChooseOwner),
+                new FloatMenuOption("Патрулировать вокруг позиции", () =>
+                {
+                    if (!PlayerControlled) return;
+                    patrolAnchor = Position;
+                    SetOrder(CisOrder.Patrol, IntVec3.Invalid, null);
+                }),
                 new FloatMenuOption("Атаковать вражескую цель", AttackCommand)
             };
             if (Chassis == CisChassis.Bulwark)
@@ -308,6 +365,12 @@ namespace SWGalactic
                 {
                     if (!Repair()) GalacticGame.Notice("Ремонт недоступен: нет повреждений, материалов или не прошла перезарядка.");
                 }));
+            if (CanFold)
+                options.Add(new FloatMenuOption("Свернуть в модуль", () =>
+                {
+                    if (GalacticGame.Get?.TryFoldCis(this) != true)
+                        GalacticGame.Notice("Свернуть не удалось: проверьте здоровье дроида и место рядом.");
+                }));
             Find.WindowStack.Add(new FloatMenu(options));
         }
 
@@ -319,7 +382,7 @@ namespace SWGalactic
                 yield break;
             }
             if (!PlayerControlled) yield break;
-            yield return new Command_Action { defaultLabel = "Управление КНС", defaultDesc = "Перемещение, удержание, атака, обслуживание.",
+            yield return new Command_Action { defaultLabel = "Управление дроидом", defaultDesc = "Следование, перемещение, патруль, удержание, атака и обслуживание.",
                 icon = ContentFinder<Texture2D>.Get("SWGAW/CIS/Insignia", false) ?? TexCommand.Attack, groupable = false, action = Control };
         }
 
@@ -329,6 +392,12 @@ namespace SWGalactic
                 Faction.HostileTo(Faction.OfPlayer) ? "вражеский" :
                 Faction.PlayerRelationKind == FactionRelationKind.Ally ? "союзный" : "нейтральный";
             string result = base.GetInspectString() + "\nКНС · " + allegiance + "\nДальность: " + Range;
+            if (Faction == Faction.OfPlayer)
+            {
+                string mode = order == CisOrder.Follow ? "следование" : order == CisOrder.Patrol ? "патруль" :
+                    order == CisOrder.Move ? "движение" : order == CisOrder.Attack ? "атака" : "удержание";
+                result += "\nВладелец: " + (owner?.LabelShort.ToString() ?? "не назначен") + " · " + mode;
+            }
             if (Chassis == CisChassis.Bulwark)
                 result += "\nБарьер: " + Math.Round(shieldCharge) + "/60 · " + (deployed ? "развёрнут" : "свёрнут");
             if (Chassis == CisChassis.Command) result += "\nКоординация: радиус 8 клеток";

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+  <PawnKindDef>
+    <defName>SW_CartelOrdinaryGuard</defName>
+    <label>охранник картеля</label>
+    <race>Human</race>
+    <defaultFactionDef>SW_FactionSyndicate</defaultFactionDef>
+    <combatPower>90</combatPower>
+    <isFighter>true</isFighter>
+    <weaponMoney>350~550</weaponMoney>
+    <apparelMoney>250~450</apparelMoney>
+    <minGenerationAge>20</minGenerationAge>
+    <maxGenerationAge>55</maxGenerationAge>
+    <weaponTags>
+      <li>Gun</li>
+    </weaponTags>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+  </PawnKindDef>
+  <PawnKindDef>
+    <defName>SW_CartelOrdinaryScout</defName>
+    <label>разведчик картеля</label>
+    <race>Human</race>
+    <defaultFactionDef>SW_FactionSyndicate</defaultFactionDef>
+    <combatPower>65</combatPower>
+    <isFighter>true</isFighter>
+    <weaponMoney>350~550</weaponMoney>
+    <apparelMoney>250~450</apparelMoney>
+    <minGenerationAge>20</minGenerationAge>
+    <maxGenerationAge>55</maxGenerationAge>
+    <weaponTags>
+      <li>Gun</li>
+    </weaponTags>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+  </PawnKindDef>
+  <PawnKindDef>
+    <defName>SW_CartelOrdinaryMedic</defName>
+    <label>полевой медик картеля</label>
+    <race>Human</race>
+    <defaultFactionDef>SW_FactionSyndicate</defaultFactionDef>
+    <combatPower>60</combatPower>
+    <isFighter>true</isFighter>
+    <weaponMoney>350~550</weaponMoney>
+    <apparelMoney>250~450</apparelMoney>
+    <minGenerationAge>20</minGenerationAge>
+    <maxGenerationAge>55</maxGenerationAge>
+    <weaponTags>
+      <li>Gun</li>
+    </weaponTags>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+  </PawnKindDef>
+  <PawnKindDef>
+    <defName>SW_CartelOrdinaryEngineer</defName>
+    <label>техник картеля</label>
+    <race>Human</race>
+    <defaultFactionDef>SW_FactionSyndicate</defaultFactionDef>
+    <combatPower>75</combatPower>
+    <isFighter>true</isFighter>
+    <weaponMoney>350~550</weaponMoney>
+    <apparelMoney>250~450</apparelMoney>
+    <minGenerationAge>20</minGenerationAge>
+    <maxGenerationAge>55</maxGenerationAge>
+    <weaponTags>
+      <li>Gun</li>
+    </weaponTags>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+  </PawnKindDef>
+</Defs>

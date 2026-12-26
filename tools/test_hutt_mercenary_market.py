@@ -12,8 +12,6 @@ required = [
     'Scribe_Collections.Look',
     'forceGenerateNewPawn: true',
     'GenSpawn.Spawn(pawn, cell, map)',
-    'Find.Selector.SingleSelectedThing',
-    'TexCommand.Attack',
     'HasFourDirectionArt(profile.Id)',
     'ContentFinder<Texture2D>.Get(texturePath, false)',
     'North',
@@ -24,4 +22,7 @@ required = [
 for token in required:
     assert token in source, f"missing market safety behavior: {token}"
 assert 'profile.Id' in source and 'Contains(id)' in source, "unique recruit persistence/duplicate guard missing"
+ui = Path("Source/IntegratedFactionPages.cs").read_text(encoding="utf-8")
+assert "HuttMercenaryMarket.Hire(map, profile)" in ui and "HuttMercenaryRoster.All" in ui
+assert "HuttMercenaryMarketWindow" not in source and "Pawn.GetGizmos" not in source
 print("Hutt market integration checks passed")

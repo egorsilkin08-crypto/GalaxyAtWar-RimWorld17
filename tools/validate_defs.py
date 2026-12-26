@@ -136,7 +136,6 @@ if not market_source.is_file():
 else:
     market_text = market_source.read_text(encoding="utf-8")
     for required in (
-        "HuttMercenaryRoster.All",
         "HuttCartelRules.CanHire",
         "GalacticGame.Pay(map, \"Silver\", profile.Price)",
         "GalacticGame.Give(map, map.Center, \"Silver\", profile.Price)",
@@ -147,6 +146,10 @@ else:
         if required not in market_text:
             errors.append(f"Hutt mercenary market is missing: {required}")
 
+
+ui_source = Path(__file__).resolve().parent.parent / "Source" / "IntegratedFactionPages.cs"
+if not ui_source.is_file() or "HuttMercenaryRoster.All" not in ui_source.read_text(encoding="utf-8"):
+    errors.append("Unified recruitment page must expose the complete hunter roster.")
 
 # Visual authenticity gate: a named mercenary is not hireable until all four
 # directional textures exist. This intentionally blocks generic pawn placeholders.

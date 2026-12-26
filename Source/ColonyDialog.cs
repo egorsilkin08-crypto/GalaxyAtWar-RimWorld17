@@ -13,7 +13,7 @@ namespace SWGalactic
         private readonly GalacticGame G;
         private Pawn selected;
         private string query = "";
-        private static readonly string[] Names = { "Вербовка героев", "Лояльность героев", "Экспедиции в храм", "Ездовые спутники", "Донесения разведки", "Личные дроиды", "Дипломатия галактики", "Галактические контракты" };
+        private static readonly string[] Names = { "Вербовка", "Лояльность героев", "Экспедиции в храм", "Ездовые спутники", "Донесения разведки", "Дроиды", "Дипломатия галактики", "Галактические контракты" };
         public ColonyDialog(ColonyPage page, Pawn owner = null)
         {
             this.page = page;
@@ -100,9 +100,9 @@ namespace SWGalactic
                 view.Note("Сейчас нет активного запроса. Фракции присылают новые контракты примерно раз в месяц.");
                 if (G.nextContract > GalacticGame.Now)
                     view.Note("Следующий запрос может поступить через " + Left(G.nextContract) + ".");
-                return;
             }
-
+            else
+            {
             var faction = G.ContractFaction;
             string factionName = faction?.Name ?? G.activeContract.factionDef;
             view.Head(factionName + "   ·   " + G.ContractTitle);
@@ -114,6 +114,9 @@ namespace SWGalactic
                 "Выполнить контракт с фракцией «" + factionName + "»?");
             view.ActionRow("Отклонить контракт", "Фракция не изменит отношения, но следующий запрос поступит позже.",
                 () => G.DeclineContract(), null, "Отклонить текущий контракт?");
+            }
+            IntegratedFactionPages.RenderBounty(G, view, map);
+            IntegratedFactionPages.RenderCisSupply(G, view, map);
         }
 
         private void Reports()
@@ -152,6 +155,7 @@ namespace SWGalactic
                 view.ActionRow("Развернуть",details[i],()=>G.Deploy(s,role),reason);
                 if(count>0)view.ActionRow("Свернуть","Возвращает только исправного дроида на его текущей клетке. Повреждённые или отсутствующие на карте не сворачиваются.",()=>G.RecoverDroid(s,role),Busy(s));
             }
+            IntegratedFactionPages.RenderCisDeployment(view, s.pawn);
             view.Info("Старые стационарные станции","Ранее построенные установки продолжают работать от сети. Новые личные дроиды — отдельные подвижные юниты.");
 
         }
@@ -218,6 +222,7 @@ namespace SWGalactic
                     Research(Rules.TrooperResearch(role))??Panel.Wait(G.nextTrooperRecruit)??Panel.Stock(map,"Silver",price),
                     "Нанять "+Rules.TrooperName(role)+" за "+price+" серебра?","Не удалось нанять: проверьте свободное место посадки, исследование и серебро.");
             }
+            IntegratedFactionPages.RenderMercenaries(G, view, map);
         }
         private void Loyalty()
         {

@@ -23,8 +23,7 @@ namespace SWGalactic
         {
             var harmony = new Harmony(HarmonyId);
             var expose = AccessTools.Method(typeof(GalacticGame), nameof(GalacticGame.ExposeData));
-            var gizmos = AccessTools.Method(typeof(Pawn), nameof(Pawn.GetGizmos));
-            if (expose == null || gizmos == null)
+            if (expose == null)
             {
                 Log.Error("[Galaxy at War] Hutt mercenary market could not find required methods.");
                 return;
@@ -32,9 +31,7 @@ namespace SWGalactic
 
             harmony.Patch(expose, prefix: new HarmonyMethod(
                 AccessTools.Method(typeof(HuttMercenaryMarket), nameof(BeforeExposeData))));
-            harmony.Patch(gizmos, postfix: new HarmonyMethod(
-                AccessTools.Method(typeof(HuttMercenaryMarket), nameof(AddMarketGizmo))));
-            Log.Message("[Galaxy at War] Hutt mercenary market interface connected.");
+            Log.Message("[Galaxy at War] Hutt mercenary market persistence connected.");
         }
 
         private static void BeforeExposeData(GalacticGame __instance)
@@ -45,28 +42,6 @@ namespace SWGalactic
                 "swHuttMercenariesRecruited", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
                 __instance.huttMercenariesRecruited ??= new List<string>();
-        }
-
-        private static void AddMarketGizmo(Pawn __instance, ref IEnumerable<Gizmo> __result)
-        {
-            if (__instance == null || !__instance.IsFreeColonist || __instance.Faction != Faction.OfPlayer ||
-                !__instance.Spawned || __instance.Map == null || !__instance.Map.IsPlayerHome ||
-                Find.Selector.SingleSelectedThing != __instance)
-                return;
-
-            __result = AppendMarketGizmo(__result, __instance.Map);
-        }
-
-        private static IEnumerable<Gizmo> AppendMarketGizmo(IEnumerable<Gizmo> original, Map map)
-        {
-            foreach (var gizmo in original) yield return gizmo;
-            yield return new Command_Action
-            {
-                defaultLabel = "Картель Хаттов",
-                defaultDesc = "Чёрный рынок и наёмники. Найм доступен при отношениях от -49 до +100.",
-                icon = TexCommand.Attack,
-                action = () => Find.WindowStack.Add(new HuttMercenaryMarketWindow(map))
-            };
         }
 
         internal static int CartelGoodwill
@@ -165,79 +140,4 @@ namespace SWGalactic
         }
     }
 
-    internal sealed class HuttMercenaryMarketWindow : Window
-    {
-        private readonly Map map;
-        private Vector2 scroll;
-
-        internal HuttMercenaryMarketWindow(Map map)
-        {
-            this.map = map;
-            doCloseX = true;
-            closeOnClickedOutside = true;
-            absorbInputAroundWindow = true;
-            forcePause = true;
-        }
-
-        public override Vector2 InitialSize => new Vector2(Math.Min(760, UI.screenWidth - 24), Math.Min(650, UI.screenHeight - 32));
-
-        public override void DoWindowContents(Rect rect)
-        {
-            Widgets.Label(new Rect(rect.x, rect.y, Math.Max(1, rect.width - 272), 34), "КАРТЕЛЬ ХАТТОВ · ЧЁРНЫЙ РЫНОК");
-            if (Widgets.ButtonText(new Rect(rect.xMax - 264, rect.y, 130, 32), "Доска заказов"))
-                Find.WindowStack.Add(new HuttBountyBoardWindow(map));
-            if (Widgets.ButtonText(new Rect(rect.xMax - 126, rect.y, 126, 32), "Долги"))
-                Find.WindowStack.Add(new HuttDebtOfficeWindow(map));
-            int goodwill = HuttMercenaryMarket.CartelGoodwill;
-            Widgets.Label(new Rect(rect.x, rect.y + 36, rect.width, 28),
-                "Отношения: " + goodwill + "   ·   Серебро: " + GalacticGame.Count(map, "Silver"));
-            Rect viewport = new Rect(rect.x, rect.y + 72, rect.width, Math.Max(1, rect.height - 106));
-            Rect content = new Rect(0, 0, Math.Max(1, viewport.width - 22),
-                Math.Max(viewport.height, HuttMercenaryRoster.All.Count * 65f));
-            Widgets.BeginScrollView(viewport, ref scroll, content);
-            try
-            {
-                float y = 0;
-                foreach (var profile in HuttMercenaryRoster.All)
-                {
-                    Rect row = new Rect(0, y, content.width, 62);
-                    Widgets.DrawLightHighlight(row);
-                    Widgets.Label(new Rect(row.x + 8, row.y + 3, row.width * 0.24f, 56),
-                        profile.Name + (profile.Elite ? " · ЭЛИТА" : ""));
-                    Widgets.Label(new Rect(row.x + row.width * 0.25f, row.y + 3, row.width * 0.37f, 56),
-                        profile.Role + "\n" + profile.SignatureEquipment);
-                    Widgets.Label(new Rect(row.x + row.width * 0.63f, row.y + 3, row.width * 0.15f, 56), profile.Price + " серебра");
-                    string reason = HuttMercenaryMarket.BlockReason(map, profile);
-                    Rect button = new Rect(row.x + row.width * 0.79f, row.y + 12, row.width * 0.20f, 32);
-                    if (reason == null)
-                    {
-                        if (Widgets.ButtonText(button, "Нанять"))
-                        {
-                            if (HuttMercenaryMarket.Hire(map, profile))
-                            {
-                                Close();
-                                return;
-                            }
-                            else Messages.Message("Найм не удался. Серебро не должно быть списано.", MessageTypeDefOf.RejectInput, false);
-                        }
-                    }
-                    else
-                    {
-                        GUI.color = Color.gray;
-                        Widgets.ButtonText(button, HuttMercenaryMarket.HasBeenRecruited(profile.Id) ? "Нанят" : "Недоступен");
-                        GUI.color = Color.white;
-                        TooltipHandler.TipRegion(button, reason);
-                    }
-                    y += 65;
-                }
-            }
-            finally
-            {
-                Widgets.EndScrollView();
-            }
-            Widgets.Label(new Rect(rect.x, rect.yMax - 32, rect.width, 32),
-                "Найм доступен от -49. При -50 и ниже обычные контракты прекращаются.");
-        }
-    }
 }
-

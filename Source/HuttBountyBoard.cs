@@ -3,6 +3,7 @@ using System.Linq;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -12,21 +13,26 @@ namespace SWGalactic
     {
         internal Pawn huttBountyTarget;
         internal string huttBountyLabel = "";
-        internal int huttBountyState; // 0 idle, 1 accepted, 2 verified and unpaid
+        internal int huttBountyState; // 0 idle, 1 accepted, 2 verified, 3 captive transferred and unpaid
         internal int huttBountyDeadline;
         internal int huttBountyNextOffer;
-        internal int huttBountyKind; // 0 elimination; 1 capture alive
+        internal int huttBountyKind; // 0 elimination; 1 capture and transfer; 2 garrison
         internal int huttBountyTargetId = -1;
         internal int huttBountyCompletedCount, huttBountyReputation;
         internal List<int> huttBountyCompletedIds = new List<int>();
+        internal Settlement huttBountyOutpost;
+        internal bool huttBountyOutpostEngaged;
+        internal List<int> huttBountyCompletedOutposts = new List<int>();
 
         // A single stack makes delivery atomic: an unsuccessful placement does not
         // consume the claim, and a successful placement cannot be paid twice.
         internal bool TryDeliverHuttBounty(Map map)
         {
             HuttBountyBoard.Refresh(this);
-            if (huttBountyState != 2 || map == null || !map.IsPlayerHome ||
+            if ((huttBountyState != 2 && huttBountyState != 3) || map == null || !map.IsPlayerHome ||
                 !HuttCartelRules.CanHire(HuttMercenaryMarket.CartelGoodwill))
+                return false;
+            if (huttBountyKind == 1 && huttBountyState == 2 && !HuttBountyBoard.TransferCaptive(this, map))
                 return false;
             int reward = HuttBountyBoard.RewardFor(huttBountyKind);
             var silver = DefDatabase<ThingDef>.GetNamedSilentFail("Silver");
@@ -45,10 +51,11 @@ namespace SWGalactic
                     if (!payment.Destroyed) payment.Destroy(DestroyMode.Vanish);
                     continue;
                 }
-                if (huttBountyTargetId >= 0 && !huttBountyCompletedIds.Contains(huttBountyTargetId))
-                    huttBountyCompletedIds.Add(huttBountyTargetId);
+                var completed = huttBountyKind == 2 ? huttBountyCompletedOutposts : huttBountyCompletedIds;
+                if (huttBountyTargetId >= 0 && !completed.Contains(huttBountyTargetId))
+                    completed.Add(huttBountyTargetId);
                 huttBountyCompletedCount++;
-                huttBountyReputation = Math.Min(100, huttBountyReputation + (huttBountyKind == 1 ? 2 : 1));
+                huttBountyReputation = Math.Min(100, huttBountyReputation + (huttBountyKind == 2 ? 4 : huttBountyKind == 1 ? 2 : 1));
                 HuttBountyBoard.Clear(this);
                 return true;
             }
@@ -62,6 +69,8 @@ namespace SWGalactic
         internal const int Reward = 350;
         internal const int CaptureReward = 450;
         internal const int CaptureDuration = 180000;
+        internal const int OutpostReward = 500;
+        internal const int OutpostDuration = 720000;
         internal const int Duration = 120000; // two RimWorld days
         internal const int Cooldown = 300000; // five RimWorld days between offers
 
@@ -79,10 +88,16 @@ namespace SWGalactic
             harmony.Patch(expose, prefix: Hook(nameof(Expose)));
             harmony.Patch(tick, postfix: Hook(nameof(Tick)));
             harmony.Patch(kill, prefix: Hook(nameof(BeforeKill)), postfix: Hook(nameof(AfterKill)));
+            var destroy = AccessTools.Method(typeof(WorldObject), nameof(WorldObject.Destroy));
+            if (destroy != null)
+            {
+                try { harmony.Patch(destroy, prefix: Hook(nameof(BeforeWorldDestroy))); }
+                catch (Exception e) { Log.Warning("[Galaxy at War] Outpost destruction hook failed: " + e.Message); }
+            }
             Ready = true;
         }
 
-        internal static int RewardFor(int kind) => kind == 1 ? CaptureReward : Reward;
+        internal static int RewardFor(int kind) => kind == 2 ? OutpostReward : kind == 1 ? CaptureReward : Reward;
         internal static bool Ready { get; private set; }
         private static HarmonyMethod Hook(string name) =>
             new HarmonyMethod(AccessTools.Method(typeof(HuttBountyBoard), name));
@@ -99,12 +114,16 @@ namespace SWGalactic
             Scribe_Values.Look(ref __instance.huttBountyCompletedCount, "swHuttBountyCompletedCount", 0);
             Scribe_Values.Look(ref __instance.huttBountyReputation, "swHuttBountyReputation", 0);
             Scribe_Collections.Look(ref __instance.huttBountyCompletedIds, "swHuttBountyCompletedIds", LookMode.Value);
+            Scribe_References.Look(ref __instance.huttBountyOutpost, "swHuttBountyOutpost");
+            Scribe_Values.Look(ref __instance.huttBountyOutpostEngaged, "swHuttBountyOutpostEngaged", false);
+            Scribe_Collections.Look(ref __instance.huttBountyCompletedOutposts, "swHuttBountyCompletedOutposts", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 __instance.huttBountyCompletedIds ??= new List<int>();
+                __instance.huttBountyCompletedOutposts ??= new List<int>();
                 if (__instance.huttBountyTarget != null)
                     __instance.huttBountyTargetId = __instance.huttBountyTarget.thingIDNumber;
-                if (__instance.huttBountyKind != 0 && __instance.huttBountyKind != 1)
+                if (__instance.huttBountyKind < 0 || __instance.huttBountyKind > 2)
                     Clear(__instance);
             }
         }
@@ -142,12 +161,21 @@ namespace SWGalactic
             game.huttBountyDeadline = 0;
             game.huttBountyKind = 0;
             game.huttBountyTargetId = -1;
+            game.huttBountyOutpost = null;
+            game.huttBountyOutpostEngaged = false;
             // Do not reset the persisted offer cooldown on failure or claim.
+        }
+
+        internal static bool Abandon(GalacticGame game)
+        {
+            if (game == null || game.huttBountyState != 1) return false;
+            Clear(game);
+            return true;
         }
 
         internal static void Refresh(GalacticGame game)
         {
-            if (game == null || game.huttBountyState == 0) return;
+            if (game == null || game.huttBountyState == 0 || game.huttBountyState == 3) return;
             if (game.huttBountyState == 2)
             {
                 // A verified capture is payable only while the exact captive remains alive in custody.
@@ -158,12 +186,24 @@ namespace SWGalactic
                 }
                 return;
             }
+            if (game.huttBountyKind == 2)
+            {
+                if (GalacticGame.Now >= game.huttBountyDeadline ||
+                    !HuttCartelRules.CanHire(HuttMercenaryMarket.CartelGoodwill) || !ValidOutpost(game.huttBountyOutpost))
+                {
+                    Clear(game);
+                    GalacticGame.Notice("Заказ на гарнизон провален.");
+                    return;
+                }
+                CheckGarrison(game);
+                return;
+            }
             if (GalacticGame.Now < game.huttBountyDeadline &&
                 HuttCartelRules.CanHire(HuttMercenaryMarket.CartelGoodwill) &&
                 game.huttBountyKind == 1 && Captured(game.huttBountyTarget))
             {
                 game.huttBountyState = 2;
-                GalacticGame.Notice("Живой пленник подтверждён. Получите награду на доске заказов.");
+                GalacticGame.Notice("Живой пленник подтверждён. Передайте его картелю в разделе «Фракции → Контракты».");
                 return;
             }
             if (GalacticGame.Now >= game.huttBountyDeadline ||
@@ -173,6 +213,118 @@ namespace SWGalactic
                 Clear(game);
                 GalacticGame.Notice(GalacticGame.T("Cartel bounty failed.", "Заказ картеля провален."));
             }
+        }
+
+        internal static bool TransferCaptive(GalacticGame game, Map map)
+        {
+            if (game == null || game.huttBountyKind != 1 || game.huttBountyState != 2 ||
+                !Captured(game.huttBountyTarget) || game.huttBountyTarget.Map != map)
+                return false;
+            Faction cartel = HuttDebtOffice.Cartel;
+            Pawn prisoner = game.huttBountyTarget;
+            if (cartel == null || prisoner.guest == null || !HuttCartelRules.CanHire(cartel.PlayerGoodwill))
+                return false;
+
+            IntVec3 cell = prisoner.Position;
+            Rot4 rotation = prisoner.Rotation;
+            try
+            {
+                // Native guest status and world-pawn ownership preserve the living person
+                // and original faction; this is a transfer, not destruction or execution.
+                prisoner.guest.SetGuestStatus(cartel, GuestStatus.Prisoner);
+                prisoner.DeSpawn(DestroyMode.Vanish);
+                Find.WorldPawns.PassToWorld(prisoner, PawnDiscardDecideMode.KeepForever);
+                game.huttBountyState = 3;
+                game.huttBountyTarget = null;
+                return true;
+            }
+            catch (Exception e)
+            {
+                Log.Warning("[Galaxy at War] Captive transfer failed: " + e.Message);
+                // Recover an interrupted transfer when possible. Never pay twice.
+                try
+                {
+                    if (Find.WorldPawns.Contains(prisoner) && !prisoner.Spawned)
+                    {
+                        game.huttBountyState = 3;
+                        game.huttBountyTarget = null;
+                        return true;
+                    }
+                    if (!prisoner.Destroyed && !prisoner.Dead)
+                    {
+                        if (!prisoner.Spawned) GenSpawn.Spawn(prisoner, cell, map, rotation);
+                        prisoner.guest.SetGuestStatus(Faction.OfPlayer, GuestStatus.Prisoner);
+                    }
+                }
+                catch (Exception rollback) { Log.Error("[Galaxy at War] Captive transfer rollback: " + rollback); }
+                return false;
+            }
+        }
+
+        internal static bool ValidOutpost(Settlement target)
+        {
+            return target != null && !target.Destroyed && target.Faction != null &&
+                target.Faction != Faction.OfPlayer && !target.Faction.defeated &&
+                target.Faction.def?.defName != "SW_FactionSyndicate" &&
+                target.Faction.HostileTo(Faction.OfPlayer);
+        }
+
+        internal static List<Settlement> FindOutposts()
+        {
+            var game = GalacticGame.Get;
+            if (game == null || Find.WorldObjects == null) return new List<Settlement>();
+            return Find.WorldObjects.Settlements.Where(s => ValidOutpost(s) &&
+                !game.huttBountyCompletedOutposts.Contains(s.ID))
+                .OrderBy(s => s.ID).Take(12).ToList();
+        }
+
+        internal static bool AcceptOutpost(Map home, Settlement target)
+        {
+            var game = GalacticGame.Get;
+            Refresh(game);
+            if (!Ready || game == null || home == null || !home.IsPlayerHome || game.huttBountyState != 0 ||
+                GalacticGame.Now < game.huttBountyNextOffer ||
+                !HuttCartelRules.CanHire(HuttMercenaryMarket.CartelGoodwill) ||
+                !ValidOutpost(target) || game.huttBountyCompletedOutposts.Contains(target.ID))
+                return false;
+            game.huttBountyOutpost = target;
+            game.huttBountyOutpostEngaged = false;
+            game.huttBountyTargetId = target.ID;
+            game.huttBountyLabel = target.Label;
+            game.huttBountyKind = 2;
+            game.huttBountyDeadline = GalacticGame.Now + OutpostDuration;
+            game.huttBountyNextOffer = GalacticGame.Now + Cooldown;
+            game.huttBountyState = 1;
+            return true;
+        }
+
+        private static void CheckGarrison(GalacticGame game)
+        {
+            var target = game.huttBountyOutpost;
+            Map battle = target?.Map;
+            if (battle == null || target.Faction == null) return;
+            // Observe real player forces and real active defenders on the settlement map.
+            bool players = battle.mapPawns.AllPawnsSpawned.Any(p => p.Faction == Faction.OfPlayer &&
+                p.RaceProps.Humanlike && !p.Dead && !p.Downed);
+            if (!players) return;
+            bool defenders = battle.mapPawns.AllPawnsSpawned.Any(p => p.Faction == target.Faction &&
+                !p.Dead && !p.Downed && !p.IsPrisonerOfColony);
+            if (defenders) game.huttBountyOutpostEngaged = true;
+            if (!defenders && game.huttBountyOutpostEngaged)
+            {
+                game.huttBountyState = 2;
+                game.huttBountyOutpost = null;
+                GalacticGame.Notice("Гарнизон подавлен. Заберите награду во вкладке «Фракции → Контракты».");
+            }
+        }
+
+        private static void BeforeWorldDestroy(WorldObject __instance)
+        {
+            var game = GalacticGame.Get;
+            if (game == null || game.huttBountyState != 1 || game.huttBountyKind != 2 ||
+                game.huttBountyOutpost != __instance || GalacticGame.Now >= game.huttBountyDeadline ||
+                !HuttCartelRules.CanHire(HuttMercenaryMarket.CartelGoodwill)) return;
+            CheckGarrison(game);
         }
 
         private static void Tick(GalacticGame __instance)
@@ -217,93 +369,11 @@ namespace SWGalactic
             game.huttBountyState = 2;
             game.huttBountyTarget = null;
             GalacticGame.Notice(GalacticGame.T("Bounty verified. Claim the reward at the board.",
-                "Цель устранена. Заберите награду на доске заказов."));
+                "Цель устранена. Заберите награду в разделе «Фракции → Контракты»."));
         }
 
         internal static string DaysLeft(int tick) =>
             (Math.Max(0, tick - GalacticGame.Now) / 60000f).ToString("0.0");
     }
 
-    internal sealed class HuttBountyBoardWindow : Window
-    {
-        private readonly Map map;
-        private Pawn chosenTarget;
-        internal HuttBountyBoardWindow(Map map)
-        {
-            this.map = map;
-            doCloseX = true;
-            closeOnClickedOutside = true;
-            absorbInputAroundWindow = true;
-            forcePause = true;
-        }
-
-        public override Vector2 InitialSize => new Vector2(Math.Min(590, UI.screenWidth - 24),
-            Math.Min(480, UI.screenHeight - 32));
-
-        public override void DoWindowContents(Rect rect)
-        {
-            var game = GalacticGame.Get;
-            string T(string en, string ru) => GalacticGame.T(en, ru);
-            Widgets.Label(new Rect(rect.x, rect.y, rect.width, 32), T("CARTEL BOUNTY BOARD", "ДОСКА ЗАКАЗОВ КАРТЕЛЯ"));
-            if (!HuttBountyBoard.Ready || game == null || map == null || !map.IsPlayerHome)
-            {
-                Widgets.Label(new Rect(rect.x, rect.y + 42, rect.width, 70),
-                    T("Bounty service unavailable.", "Служба заказов недоступна."));
-                return;
-            }
-            HuttBountyBoard.Refresh(game);
-            int goodwill = HuttMercenaryMarket.CartelGoodwill;
-            bool access = HuttCartelRules.CanHire(goodwill);
-            string body;
-            if (game.huttBountyState == 2)
-            {
-                body = (game.huttBountyKind == 1 ? "Пленник под стражей: " : "Цель устранена: ") + game.huttBountyLabel +
-                    "\nНевыплаченная награда: " + HuttBountyBoard.RewardFor(game.huttBountyKind) + " серебра.";
-                if (access && Widgets.ButtonText(new Rect(rect.x, rect.y + 220, rect.width, 38), "Забрать награду"))
-                {
-                    if (game.TryDeliverHuttBounty(map)) Close();
-                    else GalacticGame.Notice("Выплата невозможна: проверьте свободное место и условия заказа.");
-                }
-                if (!access) body += "\nВыплата приостановлена до улучшения отношений.";
-            }
-            else if (game.huttBountyState == 1)
-            {
-                body = (game.huttBountyKind == 1 ? "Захватить живым: " : "Устранить: ") + game.huttBountyLabel +
-                    "\nДней до истечения: " + HuttBountyBoard.DaysLeft(game.huttBountyDeadline) +
-                    "\nНаграда: " + HuttBountyBoard.RewardFor(game.huttBountyKind) + " серебра." +
-                    "\nДля захвата нужно взять цель в плен и сохранить её жизнь до выплаты. Для устранения плен означает провал. Побег, мир или просрочка отменяют заказ.";
-            }
-            else if (!access) body = "Недоступно при отношениях -50 и ниже.";
-            else if (GalacticGame.Now < game.huttBountyNextOffer)
-                body = "До нового заказа (дней): " + HuttBountyBoard.DaysLeft(game.huttBountyNextOffer);
-            else
-            {
-                var targets = HuttBountyBoard.FindTargets(map);
-                if (targets.Count == 0)
-                    body = "На карте колонии нет подходящих видимых вражеских гуманоидов.";
-                else
-                {
-                    if (!targets.Contains(chosenTarget)) chosenTarget = targets[0];
-                    var target = chosenTarget;
-                    body = "Цель: " + target.LabelShort.ToString() +
-                        "\nУстранение: 350 серебра, 2 дня. Захват: 450 серебра, 3 дня." +
-                        "\nОдин заказ каждые 5 дней. Уже оплаченная цель не выбирается повторно.";
-                    if (targets.Count > 1 && Widgets.ButtonText(new Rect(rect.x, rect.y + 148, rect.width, 34), "Выбрать другую цель"))
-                        Find.WindowStack.Add(new FloatMenu(targets.Select(p =>
-                            new FloatMenuOption(p.LabelShort.ToString(), () => chosenTarget = p)).ToList()));
-                    float half = (rect.width - 8) / 2;
-                    if (Widgets.ButtonText(new Rect(rect.x, rect.y + 194, half, 42), "Устранить · 350"))
-                        HuttBountyBoard.Accept(map, target, 0);
-                    if (Widgets.ButtonText(new Rect(rect.x + half + 8, rect.y + 194, half, 42), "Захватить · 450"))
-                        HuttBountyBoard.Accept(map, target, 1);
-                }
-            }
-            Widgets.Label(new Rect(rect.x, rect.y + 40, rect.width, 105), body);
-            Widgets.Label(new Rect(rect.x, rect.y + 276, rect.width, 80),
-                "Отношения с картелем: " + goodwill +
-                "\nВыполнено заказов: " + game.huttBountyCompletedCount +
-                " · Репутация охотника: " + game.huttBountyReputation + "/100");
-        }
-    }
 }
-

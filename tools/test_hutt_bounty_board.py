@@ -26,5 +26,8 @@ claim = s.split("internal bool TryDeliverHuttBounty", 1)[1].split("[StaticConstr
 assert claim.index("GenPlace.TryPlaceThing") < claim.index("HuttBountyBoard.Clear(this)")
 clear = s.split("internal static void Clear", 1)[1].split("internal static void Refresh", 1)[0]
 assert "huttBountyNextOffer =" not in clear, "Cooldown must survive claim/failure"
-assert "HuttBountyBoardWindow(map)" in m and "Widgets.BeginScrollView" in m and "Widgets.EndScrollView" in m
+ui = Path("Source/IntegratedFactionPages.cs").read_text(encoding="utf-8")
+assert "HuttBountyBoardWindow" not in m and "HuttBountyBoardWindow" not in s
+assert "HuttBountyBoard.Accept(map, t, choice)" in ui and "g.TryDeliverHuttBounty(map)" in ui
+assert claim.index("TransferCaptive") < claim.index("GenPlace.TryPlaceThing")
 print("Bounty board static integration checks passed")
