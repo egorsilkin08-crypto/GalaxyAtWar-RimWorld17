@@ -94,9 +94,24 @@ namespace SWGalactic
             string kindName = "SW_HuttMercenary_" + profile.Id;
             if (DefDatabase<PawnKindDef>.GetNamedSilentFail(kindName) == null)
                 return "Уникальные PawnKindDef, экипировка и проверенные спрайты этого персонажа ещё не готовы.";
+            if (!HasFourDirectionArt(profile.Id))
+                return "Четыре оригинальных направления спрайтов ещё не готовы. Подмена обычной пешкой запрещена.";
             if (GalacticGame.Count(map, "Silver") < profile.Price)
                 return "Недостаточно серебра: нужно " + profile.Price + ".";
             return null;
+        }
+
+        private static bool HasFourDirectionArt(string hunterId)
+        {
+            if (string.IsNullOrEmpty(hunterId)) return false;
+            string[] directions = { "North", "East", "South", "West" };
+            foreach (string direction in directions)
+            {
+                string texturePath = "SWGAW/HuttCartel/" + hunterId + "/" + direction;
+                if (ContentFinder<Texture2D>.Get(texturePath, false) == null)
+                    return false;
+            }
+            return true;
         }
 
         internal static bool Hire(Map map, HuttMercenaryProfile profile)
