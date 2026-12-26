@@ -9,6 +9,7 @@ on:
       - 'docs/**'
       - 'Source/**'
       - 'Defs/**'
+      - 'About/**'
       - 'Textures/**'
       - 'assets/**'
       - 'tools/**'
@@ -58,6 +59,11 @@ jobs:
         run: |
           if compgen -G "Defs/*.xml" > /dev/null; then cp Defs/*.xml work/Star_Wars_Galaxy_at_War/Defs/; fi
 
+      - name: Overlay release metadata
+        run: |
+          cp About/About.xml work/Star_Wars_Galaxy_at_War/About/About.xml
+          cp docs/1.8-RELEASE-RC1-RU.md work/Star_Wars_Galaxy_at_War/README_1.8_RU.md
+
       - name: Overlay 1.8 C# source
         run: |
           if compgen -G "Source/*.cs" > /dev/null; then cp Source/*.cs work/Star_Wars_Galaxy_at_War/Source/; fi
@@ -101,6 +107,12 @@ jobs:
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
 
+      - name: Validate XML members against RimWorld 1.7 reference metadata
+        run: |
+          game_ref="$(find "$HOME/.nuget/packages/krafs.rimworld.ref" -name Assembly-CSharp.dll -print -quit)"
+          test -s "$game_ref"
+          dotnet run --project tools/DefMetadataAudit/DefMetadataAudit.csproj -- "$game_ref" Defs
+
       - name: Build
         run: dotnet build work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj -c Release --no-restore
 
@@ -109,17 +121,25 @@ jobs:
           test -s work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
           file work/Star_Wars_Galaxy_at_War/1.7/Assemblies/GalaxyAtWar.dll
 
-      - name: Package 1.8 development build
+      - name: Package 1.8.0 release candidate
         run: |
-          cd work
-          zip -qr ../GalaxyAtWar_1.8_DEV_BUILD.zip Star_Wars_Galaxy_at_War
+          mod=work/Star_Wars_Galaxy_at_War
+          test -s "$mod/About/About.xml"
+          grep -q '<modVersion>1.8.0-rc.1</modVersion>' "$mod/About/About.xml"
+          rm -rf "$mod/Source/obj" "$mod/Source/bin"
+          printf 'Galaxy at War 1.8.0-rc.1\nCommit: %s\nRimWorld: 1.7\nRuntime acceptance: pending\n' "$GITHUB_SHA" > "$mod/BUILD-INFO.txt"
+          (cd work && zip -qr ../GalaxyAtWar_RimWorld17_1.8.0_RC1.zip Star_Wars_Galaxy_at_War)
+          unzip -tq GalaxyAtWar_RimWorld17_1.8.0_RC1.zip
+          sha256sum GalaxyAtWar_RimWorld17_1.8.0_RC1.zip > GalaxyAtWar_RimWorld17_1.8.0_RC1.sha256
 
-      - name: Upload development artifact
+      - name: Upload release candidate artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GalaxyAtWar-1.8-development
-          path: GalaxyAtWar_1.8_DEV_BUILD.zip
+          name: GalaxyAtWar-1.8.0-RC1
+          path: |
+            GalaxyAtWar_RimWorld17_1.8.0_RC1.zip
+            GalaxyAtWar_RimWorld17_1.8.0_RC1.sha256
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
 
 

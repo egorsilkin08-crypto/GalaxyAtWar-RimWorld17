@@ -48,6 +48,12 @@ namespace SWGalactic
             !p.IsPrisonerOfColony && p.RaceProps.Humanlike;
         private static void End(GalacticGame g, bool warn = false)
         {
+            Pawn target = g.cartelHuntTarget;
+            // Stop only the special pursuit jobs that still target this pawn; normal hostile raids remain native.
+            if (warn && target != null && target.Spawned)
+                foreach (Pawn hunter in g.cartelHuntRaiders.Where(h => h != null && h.Spawned && !h.Dead && h.CurJob?.targetA.Thing == target))
+                    if (hunter.CurJobDef == JobDefOf.AttackMelee || hunter.CurJobDef?.defName == "Kidnap")
+                        hunter.jobs.EndCurrentJob(JobCondition.InterruptForced);
             g.cartelHuntTarget = null; g.cartelHuntRaiders.Clear();
             g.cartelHuntDue = 0; g.cartelHuntEnds = 0; g.cartelHuntDebt = false; g.cartelHuntLaunched = false;
             g.nextCartelHunt = GalacticGame.Now + 65 * Day;
@@ -93,6 +99,17 @@ namespace SWGalactic
             if (!IsPending(g) && !Active(g)) return;
             Pawn target = g.cartelHuntTarget;
             Faction cartel = HuttDebtOffice.Cartel;
+            // A carried target is temporarily despawned by the native kidnapping job.
+            // Do not declare cancellation or issue a duplicate order while the exact target is carried.
+            if (g.cartelHuntLaunched && target != null && !target.Dead && !target.Spawned &&
+                g.cartelHuntRaiders.Any(h => h != null && h.Spawned && !h.Dead && h.carryTracker?.CarriedThing == target))
+                return;
+            if (g.cartelHuntLaunched && target != null && !target.Dead && !target.Spawned)
+            {
+                GalacticGame.Notice("Цель розыска покинула карту; проверьте штатные письма и статус персонажа.");
+                End(g);
+                return;
+            }
             if (!ValidTarget(target) || cartel == null || !cartel.HostileTo(Faction.OfPlayer) ||
                 !HuttCartelRules.CanLaunchCartelRaid(cartel.PlayerGoodwill) || now >= g.cartelHuntEnds ||
                 (g.cartelHuntDebt && g.hanDebtBalance <= 0))

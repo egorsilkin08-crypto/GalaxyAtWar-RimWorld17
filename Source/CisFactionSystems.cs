@@ -163,7 +163,7 @@ namespace SWGalactic
 
         internal static int UnitLimit => GalacticGame.HasResearch("SW_CIS_ResearchLogistics") ? 12 : 6;
         internal static int UnitCount(Map map) => map == null ? 0 : map.mapPawns.AllPawnsSpawned.OfType<CisDroid>()
-            .Count(p => !p.Dead && !p.Destroyed && p.Faction == Faction.OfPlayer);
+            .Count(p => !p.CartelHunter && !p.Dead && !p.Destroyed && p.Faction == Faction.OfPlayer);
 
         internal static string DeployReason(Pawn colonist, CisModuleProfile profile)
         {

@@ -18,22 +18,29 @@ namespace SWGalactic
                 p.ActionRow(profile.Label + " · " + profile.Price, profile.Description,
                     () => CartelOrdinaryMercenaries.Hire(map, profile), CartelOrdinaryMercenaries.BlockReason(map, profile),
                     "Нанять за " + profile.Price + " серебра?");
-            p.Head("Индивидуальные охотники картеля");
+            p.Head("Индивидуальные охотники картеля · " + CartelEliteMercenaries.All.Count(e => !CartelEliteMercenaries.Used(g,e)) + " из " + CartelEliteMercenaries.All.Length + " ещё не встречались");
             p.Note("Оригинальные охотники. Каждый может появиться в кампании один раз — при найме или в редком опасном рейде.");
             foreach (var elite in CartelEliteMercenaries.All)
                 p.ActionRow(elite.Name + " · " + elite.Price, elite.Detail, () => CartelEliteMercenaries.Hire(g, map, elite),
                     CartelEliteMercenaries.BlockReason(g, map, elite), "Нанять за " + elite.Price + " серебра?");
-            p.Head("Именные досье");
-            p.Note("Каждый уникальный охотник доступен только один раз. Для найма нужны отдельная экипировка и проверенная графика.");
-            foreach (var profile in HuttMercenaryRoster.All)
+            var namedReady = HuttMercenaryRoster.All.Where(profile =>
+                HuttMercenaryMarket.HasBeenRecruited(profile.Id) ||
+                DefDatabase<PawnKindDef>.GetNamedSilentFail("SW_HuttMercenary_" + profile.Id) != null).ToList();
+            if (namedReady.Count > 0)
             {
-                if (HuttMercenaryMarket.HasBeenRecruited(profile.Id))
-                    p.Note(profile.Name + " · уже нанят");
-                else
-                    p.ActionRow(profile.Name + " · " + profile.Price, profile.Role + " · " + profile.SignatureEquipment + ".",
-                        () => HuttMercenaryMarket.Hire(map, profile), HuttMercenaryMarket.BlockReason(map, profile),
-                        "Нанять «" + profile.Name + "» за " + profile.Price + " серебра?");
+                p.Head("Именные досье");
+                foreach (var profile in namedReady)
+                {
+                    if (HuttMercenaryMarket.HasBeenRecruited(profile.Id))
+                        p.Note(profile.Name + " · уже нанят");
+                    else
+                        p.ActionRow(profile.Name + " · " + profile.Price, profile.Role + " · " + profile.SignatureEquipment + ".",
+                            () => HuttMercenaryMarket.Hire(map, profile), HuttMercenaryMarket.BlockReason(map, profile),
+                            "Нанять «" + profile.Name + "» за " + profile.Price + " серебра?");
+                }
             }
+            if (namedReady.Count < HuttMercenaryRoster.All.Count)
+                p.Note("Справочные досье без собственных ресурсов не являются доступными наёмниками.");
         }
 
         internal static void RenderBounty(GalacticGame g, Panel p, Map map)

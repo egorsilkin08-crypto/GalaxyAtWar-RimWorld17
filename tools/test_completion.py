@@ -55,9 +55,21 @@ for n,e in defs.items():
         if worn:
             suffixes=[f"_{b}_{d}" for b in ("Male","Female","Thin","Hulk","Fat","Child") for d in ("north","south","east")] if n=="SW_CartelGearVest" else ["_"+d for d in ("north","south","east")]
             assert len({check_asset(worn+s) for s in suffixes})>=3,n
-for role in ("Ram","Signal","Scope"):
+for role in ("Ram","Signal","Scope","Runner","Hook","Medic","Tech","Shade"):
     assert defs["SW_CartelEliteKind"+role].findtext("defaultFactionDef")=="SW_FactionSyndicate"
     assert defs["SW_CartelEliteMask"+role].tag=="ThingDef"
+for role in ("Prowler","Oracle"):
+    kind=defs["SW_CartelEliteKind"+role]; race=defs["SW_CartelEliteRace"+role]
+    assert kind.findtext("race")=="SW_CartelEliteRace"+role
+    assert kind.findtext("defaultFactionDef")=="SW_FactionSyndicate"
+    assert race.findtext("thingClass")=="SWGalactic.CisDroid"
+    assert race.findtext("./race/fleshType")=="Mechanoid"
+    assert race.findtext("./race/foodType")=="None" and race.findtext("./race/needsRest")=="false"
+    tex=kind.findtext("./lifeStages/li/bodyGraphicData/texPath")
+    assert len({check_asset(tex+"_"+d) for d in ("north","south","east","west")})==4
+assert defs["SW_CartelHunterFocus"].findtext("./stages/li/statOffsets/ShootingAccuracyPawn")=="0.08"
+assert defs["SW_CartelEliteImpactRod"].findtext("./tools/li/capacities/li")=="Blunt"
+check_asset(defs["SW_CartelEliteImpactRod"].findtext("./graphicData/texPath"))
 src=Path("Source")
 def inspect(name,tokens):
     s=(src/(name+".cs")).read_text(encoding="utf-8")
@@ -80,11 +92,14 @@ inspect("CartelBountyHunts",("swCartelHuntTarget","swCartelHuntRaiders","g.hanDe
     'GetNamedSilentFail("Kidnap")',"JobMaker.MakeJob(kidnap, target, exit)"))
 inspect("HuttCartelRaids",("Math.Min(parms.points","Count(GalacticGame.HasResearch)","CartelBountyHunts.ReserveRaid",
     "points - (elite?.Power ?? 0)","CartelEliteMercenaries.AttachToRaid"))
-inspect("CartelEliteMercenaries",("swCartelEliteUsed","g.cartelEliteUsed.Add(p.Id)","GenSpawn.Spawn(pawn,cell,map)",
-    'GalacticGame.Pay(map,"Silver",p.Price)',"band!=2","Rand.Chance(.22f)","baseRaider.GetLord().AddPawn(elite)"))
+elite=inspect("CartelEliteMercenaries",("swCartelEliteUsed","g.cartelEliteUsed.Add(p.Id)","GenSpawn.Spawn(pawn,cell,map)",
+    'GalacticGame.Pay(map,"Silver",p.Price)',"band!=2","Rand.Chance(.22f)","baseRaider.GetLord().AddPawn(elite)","profile.Mechanical","profile.ExtraSkills.All","droid.InitializeOwner(owner)"))
+assert elite.count("new CartelEliteProfile(")==10
+inspect("CisDroid",("CartelProwler","CartelOracle","CoordinateHumans","pawn.health.AddHediff(focus)","!CartelHunter && PlayerControlled"))
+inspect("CisFactionSystems",("!p.CartelHunter",))
 inspect("ForceAlignmentDiplomacy",("swDisclosedRecruitAffiliations","RoutineCheckReady(offer)",'GalacticGame.Pay(map, "SW_CartelGearDocuments", 1)',
     "AffiliationDisclosed(game, offer)","faction == game.politicalAlignment"))
 inspect("HuttBountyBoard",("DangerousReward = 500","DangerousDuration = 180000","kind == 3 && !Dangerous(pawn)",
     "game.huttBountyKind == 3","dangerousOnly"))
 inspect("IntegratedFactionPages",("CisSiegeVehicle.Deploy(owner)","CartelBountyHunts.Status(g)","CartelEliteMercenaries.Hire(g, map, elite)","choice == 3"))
-print("Completion checks: native 2x2 vehicle, crew/persistence/fire guards, 9 recipes, native trap/storage/trade, 3 original elite roles, dossiers and hostile hunts")
+print("Completion checks: native 2x2 vehicle, crew/persistence/fire guards, 9 recipes, native trap/storage/trade, 10 original elite roles, dossiers and hostile hunts")

@@ -9,7 +9,7 @@ using Verse.AI;
 
 namespace SWGalactic
 {
-    public enum CisChassis { Line, Heavy, Bulwark, Command }
+    public enum CisChassis { Line, Heavy, Bulwark, Command, CartelProwler, CartelOracle }
     public enum CisOrder { Hold, Move, Attack, Follow, Patrol }
 
     // Independent mechanical pawn implementation: no human bodies, apparel or human needs.
@@ -30,8 +30,11 @@ namespace SWGalactic
             "SW_CIS_RaceHeavy" => CisChassis.Heavy,
             "SW_CIS_RaceBulwark" => CisChassis.Bulwark,
             "SW_CIS_RaceCommand" => CisChassis.Command,
+            "SW_CartelEliteRaceProwler" => CisChassis.CartelProwler,
+            "SW_CartelEliteRaceOracle" => CisChassis.CartelOracle,
             _ => CisChassis.Line
         };
+        internal bool CartelHunter => Chassis == CisChassis.CartelProwler || Chassis == CisChassis.CartelOracle;
         internal bool PlayerControlled => Faction == Faction.OfPlayer && Spawned && !Destroyed && !Dead && !Downed;
         private bool Operational => Spawned && !Destroyed && !Dead && !Downed && Faction != null;
         private bool Retiring
@@ -79,17 +82,17 @@ namespace SWGalactic
         internal float Range => Chassis switch
         {
             CisChassis.Line => 13f, CisChassis.Heavy => 15f,
-            CisChassis.Bulwark => 11f, _ => 12f
+            CisChassis.Bulwark => 11f, CisChassis.CartelProwler => 16f, CisChassis.CartelOracle => 14f, _ => 12f
         };
         private float Damage => Chassis switch
         {
             CisChassis.Line => 8f, CisChassis.Heavy => 19f,
-            CisChassis.Bulwark => 11f, _ => 6f
+            CisChassis.Bulwark => 11f, CisChassis.CartelProwler => 17f, CisChassis.CartelOracle => 9f, _ => 6f
         };
         private int FireInterval => Chassis switch
         {
             CisChassis.Line => 240, CisChassis.Heavy => 420,
-            CisChassis.Bulwark => 300, _ => 360
+            CisChassis.Bulwark => 300, CisChassis.CartelProwler => 390, CisChassis.CartelOracle => 330, _ => 360
         };
         internal bool Enemy(Pawn p) => p != null && p != this && p.Spawned && p.Map == Map &&
             !p.Dead && !p.Downed && !p.Destroyed && p.Faction != Faction && p.HostileTo(this);
@@ -116,9 +119,21 @@ namespace SWGalactic
 
         private bool HasCoordinator()
         {
-            return Chassis != CisChassis.Command && Map.mapPawns.AllPawnsSpawned.OfType<CisDroid>().Any(p =>
-                p != this && p.Operational && p.Faction == Faction && p.Chassis == CisChassis.Command
+            return Chassis != CisChassis.Command && Chassis != CisChassis.CartelOracle && Map.mapPawns.AllPawnsSpawned.OfType<CisDroid>().Any(p =>
+                p != this && p.Operational && p.Faction == Faction && (p.Chassis == CisChassis.Command || p.Chassis == CisChassis.CartelOracle)
                 && p.Position.DistanceTo(Position) <= 8f);
+        }
+
+        private void CoordinateHumans()
+        {
+            if (Chassis != CisChassis.CartelOracle || !Operational) return;
+            var focus = DefDatabase<HediffDef>.GetNamedSilentFail("SW_CartelHunterFocus");
+            if (focus == null) return;
+            foreach (var pawn in Map.mapPawns.AllPawnsSpawned.Where(p => p != this && !p.Dead && !p.Downed &&
+                p.Faction == Faction && p.RaceProps.Humanlike && p.Position.DistanceTo(Position) <= 7f &&
+                GenSight.LineOfSight(Position,p.Position,Map)))
+                if (pawn.health?.hediffSet?.GetFirstHediffOfDef(focus) == null && pawn.health != null)
+                    pawn.health.AddHediff(focus);
         }
 
         internal void Absorb(ref DamageInfo damage)
@@ -154,6 +169,7 @@ namespace SWGalactic
                 }
                 return;
             }
+            CoordinateHumans();
             Pawn enemy = order == CisOrder.Attack && Faction == Faction.OfPlayer
                 ? (VisibleEnemy(attackTarget) ? attackTarget : null) : NearestVisible();
             Building barrier = enemy == null ? VisibleBarrier() : null;
@@ -180,7 +196,7 @@ namespace SWGalactic
             }
             Rotation = Rot4.FromAngleFlat((enemy.Position - Position).AngleFlat);
             // Actual faction relationship is rechecked immediately before damage.
-            float baseChance = Chassis == CisChassis.Line ? .62f : Chassis == CisChassis.Heavy ? .75f : .70f;
+            float baseChance = Chassis == CisChassis.Line ? .62f : Chassis == CisChassis.Heavy ? .75f : Chassis == CisChassis.CartelOracle ? .79f : .70f;
             float chance = Math.Clamp(baseChance - .17f * enemy.Position.DistanceTo(Position) / Range + (supported ? .10f : 0f), .10f, .95f);
             if (VisibleEnemy(enemy) && Rand.Chance(chance))
                 enemy.TakeDamage(new DamageInfo(DamageDefOf.Burn, Damage, .20f, -1, this));
@@ -220,7 +236,7 @@ namespace SWGalactic
 
         private bool OwnerHere => owner != null && !owner.Dead && !owner.Destroyed && owner.Spawned &&
             owner.Faction == Faction.OfPlayer && owner.Map == Map;
-        internal bool CanFold => PlayerControlled && health != null && health.summaryHealth.SummaryHealthPercent >= .999f &&
+        internal bool CanFold => !CartelHunter && PlayerControlled && health != null && health.summaryHealth.SummaryHealthPercent >= .999f &&
             !health.hediffSet.hediffs.Any(h => h is Hediff_Injury || h is Hediff_MissingPart);
 
         internal void InitializeOwner(Pawn colonist)
@@ -307,9 +323,11 @@ namespace SWGalactic
             });
         }
 
+        private bool RepairUnlocked => GalacticGame.HasResearch("SW_CIS_ResearchRepair") ||
+            (CartelHunter && GalacticGame.HasResearch("SW_HuttCartelInfrastructure"));
         private bool Repair()
         {
-            if (!PlayerControlled || !GalacticGame.HasResearch("SW_CIS_ResearchRepair") || GalacticGame.Now < nextRepair)
+            if (!PlayerControlled || !RepairUnlocked || GalacticGame.Now < nextRepair)
                 return false;
             var injury = health?.hediffSet?.hediffs?.OfType<Hediff_Injury>().Where(h => h.Severity > 0)
                 .OrderByDescending(h => h.Severity).FirstOrDefault();
@@ -360,7 +378,7 @@ namespace SWGalactic
                     deployed = !deployed; order = CisOrder.Hold; attackTarget = null;
                     if (jobs?.curJob != null) jobs.EndCurrentJob(JobCondition.InterruptForced);
                 }));
-            if (GalacticGame.HasResearch("SW_CIS_ResearchRepair"))
+            if (RepairUnlocked)
                 options.Add(new FloatMenuOption("Ремонт: 2 стали + 1 микросхема", () =>
                 {
                     if (!Repair()) GalacticGame.Notice("Ремонт недоступен: нет повреждений, материалов или не прошла перезарядка.");
@@ -391,7 +409,7 @@ namespace SWGalactic
             string allegiance = Faction == Faction.OfPlayer ? "свой" : Faction == null ? "без фракции" :
                 Faction.HostileTo(Faction.OfPlayer) ? "вражеский" :
                 Faction.PlayerRelationKind == FactionRelationKind.Ally ? "союзный" : "нейтральный";
-            string result = base.GetInspectString() + "\nКНС · " + allegiance + "\nДальность: " + Range;
+            string result = base.GetInspectString() + (CartelHunter ? "\nМеханический охотник · " : "\nКНС · ") + allegiance + "\nДальность: " + Range;
             if (Faction == Faction.OfPlayer)
             {
                 string mode = order == CisOrder.Follow ? "следование" : order == CisOrder.Patrol ? "патруль" :
@@ -400,7 +418,8 @@ namespace SWGalactic
             }
             if (Chassis == CisChassis.Bulwark)
                 result += "\nБарьер: " + Math.Round(shieldCharge) + "/60 · " + (deployed ? "развёрнут" : "свёрнут");
-            if (Chassis == CisChassis.Command) result += "\nКоординация: радиус 8 клеток";
+            if (Chassis == CisChassis.Command || Chassis == CisChassis.CartelOracle) result += "\nКоординация дроидов: радиус 8 клеток";
+            if (Chassis == CisChassis.CartelOracle) result += "\nПоддержка людей: радиус 7 клеток, +0,08 к точности";
             return result;
         }
     }
