@@ -129,6 +129,24 @@ visual_spec = Path(__file__).resolve().parent.parent / "docs" / "1.8-HUTT-CARTEL
 if not visual_spec.is_file():
     errors.append("Missing Hutt Cartel visual asset acceptance specification.")
 
+
+market_source = Path(__file__).resolve().parent.parent / "Source" / "HuttMercenaryMarket.cs"
+if not market_source.is_file():
+    errors.append("Missing Source/HuttMercenaryMarket.cs for the Cartel hiring UI.")
+else:
+    market_text = market_source.read_text(encoding="utf-8")
+    for required in (
+        "HuttMercenaryRoster.All",
+        "HuttCartelRules.CanHire",
+        "GalacticGame.Pay(map, \"Silver\", profile.Price)",
+        "GalacticGame.Give(map, map.Center, \"Silver\", profile.Price)",
+        "huttMercenariesRecruited",
+        "SW_HuttMercenary_",
+        "GenSpawn.Spawn",
+    ):
+        if required not in market_text:
+            errors.append(f"Hutt mercenary market is missing: {required}")
+
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
