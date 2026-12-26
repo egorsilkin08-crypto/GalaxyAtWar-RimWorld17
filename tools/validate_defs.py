@@ -147,6 +147,17 @@ else:
         if required not in market_text:
             errors.append(f"Hutt mercenary market is missing: {required}")
 
+
+# Visual authenticity gate: a named mercenary is not hireable until all four
+# directional textures exist. This intentionally blocks generic pawn placeholders.
+market_source = Path(__file__).resolve().parent.parent / "Source" / "HuttMercenaryMarket.cs"
+if market_source.is_file():
+    market_text = market_source.read_text(encoding="utf-8")
+    if "HasFourDirectionArt(profile.Id)" not in market_text:
+        errors.append("Hutt mercenary market must require four-direction original art before hiring.")
+    if 'ContentFinder<Texture2D>.Get(texturePath, false)' not in market_text:
+        errors.append("Hutt mercenary market is missing texture existence validation.")
+
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
