@@ -69,6 +69,9 @@ jobs:
       - name: Test Hutt mercenary roster
         run: python3 tools/test_hutt_mercenary_roster.py
 
+      - name: Test Hutt mercenary market integration
+        run: python3 tools/test_hutt_mercenary_market.py
+
       - name: Restore
         run: dotnet restore work/Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj
 
