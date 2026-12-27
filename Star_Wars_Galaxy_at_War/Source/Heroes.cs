@@ -90,7 +90,7 @@ namespace SWGalactic
             new Hero("Оби-Ван", "Магистр-джедай", "Кеноби", "SW_LightsaberBlue", 2400, PathSide.Light, 350, SkillDefOf.Social, 15, "SW_Frostkin", armor: "SW_HeroArenArmor", headgear: "SW_HeroArenHeadgear"),
             new Hero("Йода", "Магистр", "Йода", "SW_LightsaberGreen", 2200, PathSide.Light, 600, SkillDefOf.Intellectual, 17, "SW_Frostkin", armor: "SW_HeroIyrenArmor", headgear: "SW_HeroIyrenHeadgear"),
             new Hero("Дарт", "Лорд ситхов", "Мол", "SW_DoubleBlade", 3000, PathSide.Dark, 350, SkillDefOf.Melee, 16, "SW_Sandkin", armor: "SW_HeroMarekArmor", headgear: "SW_HeroMarekHeadgear"),
-            new Hero("Асока", "Джедай", "Тано", "SW_PairedBlade", 2500, PathSide.Light, 180, SkillDefOf.Melee, 14, "SW_Starborn", armor: "SW_HeroAsiraArmor", headgear: "SW_HeroAsiraHeadgear"),
+            new Hero("Асока", "Джедай", "Тано", "SW_PairedBlade", 2800, PathSide.Light, 180, SkillDefOf.Melee, 14, "SW_Starborn", armor: "SW_HeroAsiraArmor", headgear: "SW_HeroAsiraHeadgear"),
             new Hero("Хан", "Контрабандист", "Соло", "SW_BlasterPistol", 2150, PathSide.None, 0, SkillDefOf.Shooting, 16, "SW_Starborn", armor: "SW_HeroKellanArmor", headgear: "SW_HeroKellanHeadgear"),
             new Hero("Черчиль", "Великая сигара", "Советник", "SW_GreatCigar", 950, PathSide.None, 0, SkillDefOf.Social, 18, armor: "SW_HeroChurchillArmor", headgear: "SW_HeroChurchillHeadgear")
         };
