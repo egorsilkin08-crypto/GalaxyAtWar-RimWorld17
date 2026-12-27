@@ -627,11 +627,11 @@ namespace SWGalactic
                 Notice("Уровень мастерства Силы повышен до " + Rules.Level(s.xp) + ".", s.pawn);
         }
 
-        private static MobileDroid SpawnDroid(Progress s,DroidRole role)
+        private static MobileDroid SpawnDroid(Progress s,DroidRole role, string kindOverride = null)
         {
             if(s==null || !Active(s.pawn) || Rules.DroidKind(role)==null)return null;
             Pawn owner=s.pawn;Map map=owner.Map;
-            var kind=DefDatabase<PawnKindDef>.GetNamedSilentFail(Rules.DroidKind(role));
+            var kind=DefDatabase<PawnKindDef>.GetNamedSilentFail(kindOverride ?? Rules.DroidKind(role));
             if(!ModContent.Own(kind) || kind.race?.thingClass!=typeof(MobileDroid))return null;
             if(!CellFinder.TryFindRandomCellNear(owner.Position,map,5,
                 c=>c.Standable(map) && !c.Fogged(map) && c.GetFirstPawn(map)==null
@@ -662,14 +662,19 @@ namespace SWGalactic
             }
         }
 
+        public static string DeploymentModule(Map map, DroidRole role) =>
+            role == DroidRole.Combat && Count(map, "SW_HunterRobotModule") > 0 ? "SW_HunterRobotModule" : Rules.DroidModule(role);
+        internal static string RecoveryModule(MobileDroid droid) =>
+            droid?.kindDef?.defName == "SW_MobileKindHunterRobot" ? "SW_HunterRobotModule" : Rules.DroidModule(droid.Role);
+
         public bool Deploy(Progress s, DroidRole role)
         {
             if(s==null || !Active(s.pawn) || !Rules.DroidDeployAllowed(s.Droids,role,
                 HasResearch("SW_DroidEngineering"),HasResearch("SW_WarEngineering")))return false;
-            string id=Rules.DroidModule(role);Map map=s.pawn.Map;
+            Map map=s.pawn.Map; string id=DeploymentModule(map,role);
             if(Count(map,id)<1)return false;
             // Prepare the actual pawn before debiting a module; rollback on a payment failure.
-            var droid=SpawnDroid(s,role);
+            var droid=SpawnDroid(s,role,id == "SW_HunterRobotModule" ? "SW_MobileKindHunterRobot" : null);
             if(droid==null)return false;
             if(!Pay(map,id,1)){droid.Destroy(DestroyMode.Vanish);return false;}
             (s.mobileDroids??=new List<Pawn>()).Add(droid);
@@ -693,7 +698,7 @@ namespace SWGalactic
 
         internal static bool TryFoldMobile(MobileDroid droid)
         {
-            if(droid==null || !droid.CanFold || !TryGiveStack(droid.Map,droid.Position,Rules.DroidModule(droid.Role),1))return false;
+            if(droid==null || !droid.CanFold || !TryGiveStack(droid.Map,droid.Position,RecoveryModule(droid),1))return false;
             var g=Get;
             if(g!=null)foreach(var s in g.states)
                 s?.mobileDroids?.RemoveAll(p=>p==droid);

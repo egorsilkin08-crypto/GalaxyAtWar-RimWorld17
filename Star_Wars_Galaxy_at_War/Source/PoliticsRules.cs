@@ -8,7 +8,7 @@ namespace SWGalactic
     internal static class PoliticsRules
     {
         internal const int Empire = 0, Alliance = 1, Syndicate = 2, Clans = 3;
-        internal const int FirstNewContract = 3, LastContract = 13;
+        internal const int FirstNewContract = 3, TrackerContract = 14, RobotContract = 15, FennecContract = 16, LastContract = 16;
         internal const int MaxDebt = 500;
         internal static readonly string[] FactionIds =
             { "SW_FactionDominion", "SW_FactionAlliance", "SW_FactionSyndicate", "SW_FactionMandalorians" };
@@ -48,8 +48,8 @@ namespace SWGalactic
             if (winner < 0 || winner >= 4 || !present[winner]) return result;
             for (int step = 0; step < Clamp(amount, 0, 100); step++)
             {
-                int from = donor >= 0 && donor < 4 && donor != winner && result[donor] > 0
-                    ? donor : Enumerable.Range(0, 4).Where(i => i != winner && present[i] && result[i] > 0)
+                int from = donor >= 0 && donor < 4
+                    ? (donor != winner && present[donor] && result[donor] > 0 ? donor : -1) : Enumerable.Range(0, 4).Where(i => i != winner && present[i] && result[i] > 0)
                         .OrderByDescending(i => result[i]).ThenBy(i => i).DefaultIfEmpty(-1).First();
                 if (from < 0) break;
                 result[from]--; result[winner]++;
@@ -63,6 +63,13 @@ namespace SWGalactic
             return value[winner] >= 50 && value.Count(x => x == value[winner]) == 1 ? winner : -1;
         }
 
+        internal static bool CaptureAllowed(int loserSettlements, bool winnerPresent, bool playerTravel) =>
+            loserSettlements >= 3 && winnerPresent && !playerTravel;
+        internal static int RaidCooldownDays(int baseDays, int wanted) =>
+            Math.Max(25, baseDays - (wanted >= 75 ? 5 : wanted >= 50 ? 3 : 0));
+        internal static bool HunterRecruitContract(int kind) => kind == TrackerContract || kind == FennecContract;
+        internal static string RecruitmentReward(int kind) => kind == FennecContract ? "Феннек Шанд вступает в колонию"
+            : kind == TrackerContract ? "Следопыт вступает в колонию" : null;
         internal static float RaidMultiplier(int goodwill) => goodwill <= -100 ? 1.25f : goodwill <= -75 ? 1.15f : 1f;
         internal static int ActualDelta(int goodwill, int requested) => Clamp(goodwill + requested, -100, 100) - goodwill;
         internal static bool IsValidContract(int kind) => kind >= 0 && kind <= LastContract;
@@ -83,7 +90,7 @@ namespace SWGalactic
             if (slot == Syndicate)
             {
                 if (debt > 0) return new[] { 2, 8, 8 };
-                return goodwill <= -50 ? new[] { 2 } : new[] { 2, 7, 9, 10 };
+                return goodwill <= -50 ? new[] { 2 } : goodwill >= 20 ? new[] { 2, 7, 9, 10, TrackerContract, RobotContract, FennecContract } : new[] { 2, 7, 9, 10 };
             }
             return Array.Empty<int>();
         }
@@ -115,6 +122,9 @@ namespace SWGalactic
                 case 11: return new Spec(Alliance, "Снабжение повстанцев", "Передайте медикаменты и детали для восстановления сети сопротивления. Империя может ухудшить отношения на 5.", 12, 0, 12, Items(("MedicineIndustrial", 4), ("ComponentIndustrial", 4)), Items(("SW_ForceCrystal", 1), ("Silver", 230)));
                 case 12: return new Spec(Empire, "Торговая привилегия", "Лояльной колонии предоставлен обмен промышленными материалами с надбавкой.", 8, 0, 6, Items(("SW_Durasteel", 14)), Items(("Silver", 360), ("ComponentIndustrial", 2)));
                 case 13: return issuer == Empire || issuer == Alliance ? new Spec(issuer, "Резолюция о торговом коридоре", "Поддержите открытие торгового коридора; решение снимает региональную блокаду поставок мода.", 5, 0, 6, Items(("Silver", 150)), Items()) : null;
+                case TrackerContract: return new Spec(Syndicate, "Наём независимого следопыта", "При отношениях +20 и отсутствии долга охотник прибудет на штатном транспортном шаттле как поселенец.", 4, 0, 3, Items(("Silver", 2200)), Items());
+                case RobotContract: return new Spec(Syndicate, "Контракт: дроид-ищейка", "Получите модуль особой модели. Разворачивается и сворачивается через существующие приказы боевых дроидов; требуется исследование дроидов и свободное место.", 4, 0, 3, Items(("Silver", 1100)), Items(("SW_HunterRobotModule", 1)));
+                case FennecContract: return new Spec(Syndicate, "Наём Феннек Шанд", "При отношениях +20 и отсутствии долга нанимается один раз. Прибудет на шаттле со своей экипировкой.", 6, 0, 5, Items(("Silver", 3200)), Items());
                 default: return null;
             }
         }

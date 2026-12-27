@@ -41,6 +41,15 @@ static class Program
             }
             if(i==2 && debt>0) Check(!options.Contains(9),"no repeat loan");
         }
+        var directed = PoliticsRules.Shift(new[]{60,2,20,18},new[]{true,true,true,true},0,8,1);
+        Check(directed.SequenceEqual(new[]{62,0,20,18}),"directed transfers cannot drain third parties");
+        Check(PoliticsRules.CaptureAllowed(3,true,false),"capture eligible");
+        Check(!PoliticsRules.CaptureAllowed(2,true,false) && !PoliticsRules.CaptureAllowed(3,false,false) && !PoliticsRules.CaptureAllowed(3,true,true),"capture guards");
+        Check(PoliticsRules.RaidCooldownDays(30,100)==25 && PoliticsRules.RaidCooldownDays(45,60)==42 && PoliticsRules.RaidCooldownDays(30,0)==30,"wanted affects cooldown, bounded");
+        Check(!PoliticsRules.ContractOptions(2,19,0,false).Contains(16) && PoliticsRules.ContractOptions(2,20,0,false).Contains(16),"hire threshold");
+        Check(!PoliticsRules.ContractOptions(2,100,500,false).Contains(16),"debt blocks hiring");
+        Check(PoliticsRules.NewContract(15,0,2).Rewards["SW_HunterRobotModule"]==1,"robot module");
+        Check(PoliticsRules.RecruitmentReward(16)!=null && PoliticsRules.RecruitmentReward(3)==null,"recruitment reward");
         Check(PoliticsRules.NewContract(8,0,2)==null && PoliticsRules.NewContract(9,500,2)==null,"debt guards");
         Console.WriteLine(checks+" political rule assertions passed");
     }

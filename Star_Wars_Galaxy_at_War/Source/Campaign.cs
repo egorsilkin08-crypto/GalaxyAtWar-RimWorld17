@@ -274,7 +274,7 @@ namespace SWGalactic
                 empire.TryAffectGoodwillWith(Faction.OfPlayer, -hostilityDelta, true, true);
 
             nextImperialRaid = now + (launched
-                ? Rand.RangeInclusive(30, 45)
+                ? PoliticsRules.RaidCooldownDays(Rand.RangeInclusive(30, 45), Sector(home, false)?.wanted ?? 0)
                 : Rand.RangeInclusive(7, 12)) * Rules.TicksPerDay;
         }
 
@@ -370,7 +370,7 @@ namespace SWGalactic
         };
 
         public string ContractRewardText => activeContract == null ? ""
-            : activeContract.kind >= PoliticsRules.FirstNewContract ? (ActivePoliticalSpec() is PoliticsRules.Spec rewardSpec ? ItemText(rewardSpec.Rewards) + "; отношения до +" + rewardSpec.Goodwill + "; влияние региона." : "Условия недоступны.") : activeContract.kind switch
+            : activeContract.kind >= PoliticsRules.FirstNewContract ? (ActivePoliticalSpec() is PoliticsRules.Spec rewardSpec ? PoliticalRewardText(activeContract.kind, rewardSpec) + "; отношения до +" + rewardSpec.Goodwill + "; влияние региона." : "Условия недоступны.") : activeContract.kind switch
         {
             0 => "1 редкий кристалл Силы, 200 серебра и до +15 к отношениям.",
             1 => "1 кайбер-кристалл, 250 серебра и до +15 к отношениям.",
@@ -414,7 +414,8 @@ namespace SWGalactic
                 return;
             }
 
-            var faction = factions[Rand.Range(0, factions.Count)];
+            var faction = (politicalDebt > 0 ? factions.FirstOrDefault(f => f.def.defName == "SW_FactionSyndicate") : null)
+                ?? factions[Rand.Range(0, factions.Count)];
             int kind = PoliticalContractChoice(faction, home);
             if (kind < 0) { nextContract = now + 7 * Rules.TicksPerDay; return; }
             activeContract = new GalacticContract

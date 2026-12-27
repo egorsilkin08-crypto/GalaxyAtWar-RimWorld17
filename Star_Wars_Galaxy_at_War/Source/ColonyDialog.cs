@@ -145,11 +145,11 @@ namespace SWGalactic
             foreach (DroidRole role in Enum.GetValues(typeof(DroidRole)))
             {
                 int i=(int)role,count=s.DroidCount(role);
-                string id=Rules.DroidModule(role);
+                string id=GalacticGame.DeploymentModule(s.pawn.Map,role);
                 view.Head(names[i] + "   ·   " + count);
                 string reason=Busy(s) ?? Research("SW_DroidEngineering") ?? (role==DroidRole.Walker?Research("SW_WarEngineering"):null)
                     ?? (s.Droids>=Rules.MobileDroidLimit?"Все места заняты.":Panel.Stock(s.pawn.Map,id,1));
-                view.ActionRow("Развернуть",details[i],()=>G.Deploy(s,role),reason);
+                view.ActionRow("Развернуть",details[i] + (id == "SW_HunterRobotModule" ? " Будет использован модуль дроида-ищейки." : ""),()=>G.Deploy(s,role),reason);
                 if(count>0)view.ActionRow("Свернуть","Возвращает только исправного дроида на его текущей клетке. Повреждённые или отсутствующие на карте не сворачиваются.",()=>G.RecoverDroid(s,role),Busy(s));
             }
             view.Info("Старые стационарные станции","Ранее построенные установки продолжают работать от сети. Новые личные дроиды — отдельные подвижные юниты.");

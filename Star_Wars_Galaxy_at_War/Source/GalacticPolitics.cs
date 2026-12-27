@@ -43,6 +43,7 @@ namespace SWGalactic
         {
             Scribe_Collections.Look(ref politicalSectors, "swPoliticalSectors", LookMode.Deep);
             Scribe_Values.Look(ref politicalDebt, "swPoliticalDebt");
+            ExposeWorldCampaigns();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 politicalSectors = (politicalSectors ?? new List<PoliticalSector>())
@@ -78,13 +79,14 @@ namespace SWGalactic
             if (map == null || !map.IsPlayerHome) return "Политика региона доступна на домашней карте.";
             var sector = Sector(map, false);
             if (sector == null) return "Регион ожидает первого политического обзора.";
-            var values = PoliticsRules.Normalize(sector.Values, Present(PoliticalFactions()));
+            var factions = PoliticalFactions();
+            var values = PoliticsRules.Normalize(sector.Values, Present(factions));
             int controller = PoliticsRules.Controller(values);
             return "Контроль региона: " + (controller < 0 ? "спорный" : PoliticsRules.Names[controller])
                 + "\n" + string.Join(" · ", Enumerable.Range(0, 4).Select(i => PoliticsRules.Names[i] + " " + values[i] + "%"))
                 + "\nВлияние колонии: " + sector.standing + "/100 · Имперский розыск: " + sector.wanted + "/100"
                 + "\nДолг синдикату: " + politicalDebt + " серебра"
-                + (sector.blockadeUntil > Now ? "\nБлокада поставок мода: " + Powers.Time(sector.blockadeUntil - Now) : "\nТорговый коридор открыт.");
+                + (sector.blockadeUntil > Now ? "\nБлокада поставок мода: " + Powers.Time(sector.blockadeUntil - Now) : "\nТорговый коридор открыт.") + WorldControlSummary(factions);
         }
 
         private void ShiftPolitics(Map map, Faction faction, int influence, int wanted, int standing)
@@ -122,6 +124,9 @@ namespace SWGalactic
         {
             // A single regional event on the main colony map per 15–22 days.
             // No additional raids, new windows, world-object destruction or faction duplication.
+            // Every home map gets its state; global capture is separately rate-limited.
+            foreach (var map in Find.Maps.Where(m => m.IsPlayerHome)) Sector(map, true);
+            if (nextWorldCapture <= 0) nextWorldCapture = now + 30 * Rules.TicksPerDay;
             var sector = Sector(home, true);
             if (sector == null) return;
             var factions = PoliticalFactions();
@@ -139,12 +144,13 @@ namespace SWGalactic
             string report;
             if (roll == 0 && factions[0] != null && factions[1] != null)
             {
-                // A bounded abstract battle: no physical settlement capture until engine-tested.
+                // Transfer a regular inactive NPC settlement if all safety gates pass.
                 int winner = Rand.Range(0, 100) < sector.empire * 100 / Math.Max(1, sector.empire + sector.alliance)
                     ? PoliticsRules.Empire : PoliticsRules.Alliance;
                 int loser = winner == PoliticsRules.Empire ? PoliticsRules.Alliance : PoliticsRules.Empire;
                 sector.Set(PoliticsRules.Shift(sector.Values, present, winner, 6, loser));
-                report = "Военная кампания: " + PoliticsRules.Names[winner] + " усиливает контроль в регионе.";
+                report = "Военная кампания: " + PoliticsRules.Names[winner] + " усиливает контроль в регионе."
+                    + CampaignCapture(factions[winner], factions[loser], now);
             }
             else if (roll == 1 && factions[0] != null && factions[0].PlayerGoodwill <= -25 && sector.empire >= 35)
             {
@@ -156,6 +162,7 @@ namespace SWGalactic
             {
                 sector.Set(PoliticsRules.Shift(sector.Values, present, PoliticsRules.Alliance, 7, PoliticsRules.Empire));
                 report = "В регионе действует восстание: влияние Альянса выросло, Империи — снизилось.";
+                if (sector.alliance >= 45) report += CampaignCapture(factions[1], factions[0], now);
             }
             else
             {
@@ -181,6 +188,8 @@ namespace SWGalactic
         {
             var options = PoliticsRules.ContractOptions(PoliticsRules.Slot(faction.def.defName), faction.PlayerGoodwill,
                 politicalDebt, PoliticsSupplyBlocked(map, Now));
+            if (politicalDebt > 0 && PoliticsRules.Slot(faction.def.defName) == PoliticsRules.Syndicate) return 8;
+            if (!FennecAvailable()) options = options.Where(k => k != PoliticsRules.FennecContract).ToArray();
             return options.Length == 0 ? -1 : options[Rand.Range(0, options.Length)];
         }
         private PoliticsRules.Spec ActivePoliticalSpec() => activeContract == null ? null
@@ -191,6 +200,9 @@ namespace SWGalactic
             return string.Join(", ", values.Select(x => (DefDatabase<ThingDef>.GetNamedSilentFail(x.Key)?.label ?? x.Key) + " ×" + x.Value));
         }
 
+        private static string PoliticalRewardText(int kind, PoliticsRules.Spec spec) =>
+            PoliticsRules.RecruitmentReward(kind) ?? ItemText(spec.Rewards);
+
         private string PoliticalContractBlock(Map map)
         {
             var spec = ActivePoliticalSpec();
@@ -200,6 +212,15 @@ namespace SWGalactic
             var faction = ContractFaction;
             if (faction == null || spec.Slot != PoliticsRules.Slot(faction.def.defName)) return "Фракция недоступна.";
             if (faction.PlayerGoodwill <= -50 && activeContract.kind != 8) return "Фракция не заключает этот договор при вражде.";
+            if (activeContract.kind >= PoliticsRules.TrackerContract)
+            {
+                if (faction.PlayerGoodwill < 20 || politicalDebt > 0) return "Для найма нужны отношения от +20 и погашенный долг.";
+                if (PoliticsRules.HunterRecruitContract(activeContract.kind))
+                {
+                    string block = ContractRecruitBlock(activeContract.kind);
+                    if (block != null) return block;
+                }
+            }
             int delta = PoliticsRules.ActualDelta(faction.PlayerGoodwill, spec.Goodwill);
             if (delta != 0 && !faction.CanChangeGoodwillFor(Faction.OfPlayer, delta)) return "Фракция не принимает помощь.";
             foreach (var item in spec.Costs)
@@ -216,13 +237,26 @@ namespace SWGalactic
             var faction = ContractFaction;
             int kind = activeContract.kind;
             int delta = PoliticsRules.ActualDelta(faction.PlayerGoodwill, spec.Goodwill);
-            if (spec.Costs.Count > 0 && !Consume(map, spec.Costs)) return false;
+            if (PoliticsRules.HunterRecruitContract(kind))
+            {
+                if (!HirePoliticalHunter(map, kind, spec)) return false;
+            }
+            else
+            {
+                if (spec.Costs.Count > 0 && !Consume(map, spec.Costs)) return false;
+                if (kind == PoliticsRules.RobotContract && !TryGiveStack(map, map.Center, "SW_HunterRobotModule", 1))
+                {
+                    foreach (var item in spec.Costs) Give(map, map.Center, item.Key, item.Value);
+                    return false;
+                }
+            }
             activeContract = null; // claim once, before emitting rewards/letters
             nextContract = Now + 18 * Rules.TicksPerDay;
             if (kind == 9) politicalDebt = PoliticsRules.MaxDebt;
             if (kind == 8) politicalDebt = 0;
             if (delta != 0) faction.TryAffectGoodwillWith(Faction.OfPlayer, delta, true, true);
-            foreach (var reward in spec.Rewards) Give(map, map.Center, reward.Key, reward.Value);
+            if (kind != PoliticsRules.RobotContract)
+                foreach (var reward in spec.Rewards) Give(map, map.Center, reward.Key, reward.Value);
             int wanted = spec.Slot == PoliticsRules.Empire ? -8 : spec.Slot == PoliticsRules.Alliance ? 9 : 0;
             ShiftPolitics(map, faction, spec.Influence, wanted, 5);
             if (kind == 5 || kind == 11)
@@ -240,7 +274,7 @@ namespace SWGalactic
                 var sector = Sector(map, true);
                 if (sector != null) sector.blockadeUntil = 0;
             }
-            Letter("Контракт выполнен", spec.Title + ". Награда: " + ItemText(spec.Rewards) +
+            Letter("Контракт выполнен", spec.Title + ". Награда: " + PoliticalRewardText(kind, spec) +
                 ". Изменение отношений: +" + delta + ". Влияние региона обновлено.", map);
             return true;
         }
