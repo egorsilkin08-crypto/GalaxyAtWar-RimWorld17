@@ -28,6 +28,12 @@ namespace SWGalactic
             "SW_MobileWalker" => DroidRole.Walker,
             _ => DroidRole.Probe
         };
+        private bool IsHunterRobot => kindDef?.defName == "SW_MobileKindHunterRobot";
+        private float EffectiveRange => IsHunterRobot ? PoliticsRules.HunterRobotRange : Rules.MobileRange(Role);
+        private int EffectiveInterval => IsHunterRobot ? PoliticsRules.HunterRobotInterval : Rules.MobileActionInterval(Role);
+        private float EffectiveDamage(bool marked) => IsHunterRobot
+            ? PoliticsRules.HunterRobotDamage * (marked ? Rules.ProbeDamageMultiplier : 1f)
+            : Rules.MobileDamage(Role, marked);
         public bool Operational => Spawned && !Destroyed && !Dead && !Downed && Faction == Faction.OfPlayer;
         // All mobile armed droids (combat units and walkers) that enter a hostile
         // player settlement patrol autonomously. Utility and probe droids are excluded.
@@ -72,7 +78,7 @@ namespace SWGalactic
         }
 
         internal bool Enemy(Pawn p) => p != null && p != this && p.Spawned && p.Map == Map && !p.Dead && !p.Downed && p.HostileTo(this);
-        internal bool VisibleEnemy(Pawn p) => Enemy(p) && p.Position.DistanceTo(Position)<=Rules.MobileRange(Role)
+        internal bool VisibleEnemy(Pawn p) => Enemy(p) && p.Position.DistanceTo(Position)<=EffectiveRange
             && GenSight.LineOfSight(Position,p.Position,Map);
         internal bool Walkable(IntVec3 cell)
         {
@@ -252,7 +258,7 @@ namespace SWGalactic
         {
             string original=base.GetInspectString();
             string command=order switch {DroidOrder.Follow=>"Следование",DroidOrder.Hold=>"Удержание позиции",DroidOrder.Move=>"Перемещение",DroidOrder.Patrol=>"Автопатруль",_=>"Атака"};
-            return original+"\nПриказ: "+command+"\nВладелец: "+(owner!=null && !owner.Destroyed && !owner.Dead?owner.LabelShort:"нет");
+            return original+(IsHunterRobot ? "\nМодель: ищейка · 11 урона / 4 с · дальность 12 клеток" : "")+"\nПриказ: "+command+"\nВладелец: "+(owner!=null && !owner.Destroyed && !owner.Dead?owner.LabelShort:"нет");
         }
 
         internal Job NextJob()
@@ -275,10 +281,10 @@ namespace SWGalactic
                         .OrderBy(x => x.Position.DistanceToSquared(Position)).FirstOrDefault();
                     if (target != null)
                     {
-                        if (target.Position.DistanceTo(Position) <= Rules.MobileRange(Role)
+                        if (target.Position.DistanceTo(Position) <= EffectiveRange
                             && GenSight.LineOfSight(Position, target.Position, Map)) return Idle();
-                        if (CellFinder.TryFindRandomCellNear(target.Position, Map, Math.Max(2, (int)Rules.MobileRange(Role) - 2),
-                            c => Walkable(c) && c.DistanceTo(target.Position) <= Rules.MobileRange(Role)
+                        if (CellFinder.TryFindRandomCellNear(target.Position, Map, Math.Max(2, (int)EffectiveRange - 2),
+                            c => Walkable(c) && c.DistanceTo(target.Position) <= EffectiveRange
                                 && GenSight.LineOfSight(c, target.Position, Map), out desired))
                             return JobMaker.MakeJob(JobDefOf.Goto, desired);
                     }
@@ -291,8 +297,8 @@ namespace SWGalactic
                 else if(!VisibleEnemy(attackTarget))
                 {
                     // The native pathfinder selects a reachable firing position near the moving target.
-                    if(!CellFinder.TryFindRandomCellNear(attackTarget.Position,Map,Math.Max(2,(int)Rules.MobileRange(Role)-2),
-                        c=>c.DistanceTo(attackTarget.Position)<=Rules.MobileRange(Role) && Walkable(c)
+                    if(!CellFinder.TryFindRandomCellNear(attackTarget.Position,Map,Math.Max(2,(int)EffectiveRange-2),
+                        c=>c.DistanceTo(attackTarget.Position)<=EffectiveRange && Walkable(c)
                         && GenSight.LineOfSight(c,attackTarget.Position,Map),out desired))desired=IntVec3.Invalid;
                 }
             }
@@ -324,7 +330,7 @@ namespace SWGalactic
             if(!CanRunDroidAI || !this.IsHashIntervalTick(60))return;
             int now=GalacticGame.Now;
             if(now<nextAction)return;
-            nextAction=now+Rules.MobileActionInterval(Role);
+            nextAction=now+EffectiveInterval;
             switch(Role)
             {
                 case DroidRole.Research:
@@ -336,13 +342,13 @@ namespace SWGalactic
                     // Repair damaged friendly mobile droids, including downed ones, before buildings.
                     var damaged = Map.mapPawns.AllPawnsSpawned.OfType<MobileDroid>()
                         .Where(x=>x!=this && !x.Dead && !x.Destroyed && x.Faction==Faction.OfPlayer &&
-                            x.Position.DistanceTo(Position)<=Rules.MobileRange(Role) && GenSight.LineOfSight(Position,x.Position,Map))
+                            x.Position.DistanceTo(Position)<=EffectiveRange && GenSight.LineOfSight(Position,x.Position,Map))
                         .SelectMany(x=>x.health.hediffSet.hediffs.OfType<Hediff_Injury>())
                         .Where(h=>h.Severity>0).OrderByDescending(h=>h.Severity).FirstOrDefault();
                     if(damaged!=null){damaged.Heal(Rules.MobilePawnRepair);break;}
                     var b=Map.listerBuildings.allBuildingsColonist
                         .Where(x=>x.Spawned && !x.Destroyed && x.def.useHitPoints && x.MaxHitPoints>0
-                            && x.HitPoints<x.MaxHitPoints && x.Position.DistanceTo(Position)<=Rules.MobileRange(Role)
+                            && x.HitPoints<x.MaxHitPoints && x.Position.DistanceTo(Position)<=EffectiveRange
                             && GenSight.LineOfSight(Position,x.Position,Map))
                         .OrderBy(x=>x.HitPoints/(float)x.MaxHitPoints).FirstOrDefault();
                     if(b!=null)b.HitPoints=Math.Min(b.MaxHitPoints,b.HitPoints+Rules.MobileBuildingRepair);
@@ -357,9 +363,9 @@ namespace SWGalactic
                     if(foe!=null)
                     {
                         Rotation=Rot4.FromAngleFlat((foe.Position-Position).AngleFlat);
-                        bool marked=Map.mapPawns.AllPawnsSpawned.OfType<MobileDroid>().Any(d=>d.Role==DroidRole.Probe && d.Operational
+                        bool marked=Map.mapPawns.AllPawnsSpawned.OfType<MobileDroid>().Any(d=>d.Role==DroidRole.Probe && d.Operational && d.Faction==Faction
                             && d.Position.DistanceTo(foe.Position)<=Rules.ProbeRadius && GenSight.LineOfSight(d.Position,foe.Position,Map));
-                        foe.TakeDamage(new DamageInfo(DamageDefOf.Burn,Rules.MobileDamage(Role,marked),.15f,-1,this));
+                        foe.TakeDamage(new DamageInfo(DamageDefOf.Burn,EffectiveDamage(marked),.15f,-1,this));
                     }
                     break;
             }

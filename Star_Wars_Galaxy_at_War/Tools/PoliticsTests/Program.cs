@@ -49,6 +49,12 @@ static class Program
         Check(!PoliticsRules.ContractOptions(2,19,0,false).Contains(16) && PoliticsRules.ContractOptions(2,20,0,false).Contains(16),"hire threshold");
         Check(!PoliticsRules.ContractOptions(2,100,500,false).Contains(16),"debt blocks hiring");
         Check(PoliticsRules.NewContract(15,0,2).Rewards["SW_HunterRobotModule"]==1,"robot module");
+        int next;
+        Check(PoliticsRules.NextHunterOffer(0,true,out next)==16 && next==1,"Fennec first");
+        Check(PoliticsRules.NextHunterOffer(next,true,out next)==14 && next==2,"tracker second");
+        Check(PoliticsRules.NextHunterOffer(next,true,out next)==15 && next==0,"robot third");
+        Check(PoliticsRules.NextHunterOffer(0,false,out next)==14 && next==2,"already hired skip");
+        Check(PoliticsRules.HunterRobotDamage==11 && PoliticsRules.HunterRobotInterval==240 && PoliticsRules.HunterRobotRange==12f,"distinct combat model");
         Check(PoliticsRules.RecruitmentReward(16)!=null && PoliticsRules.RecruitmentReward(3)==null,"recruitment reward");
         Check(PoliticsRules.NewContract(8,0,2)==null && PoliticsRules.NewContract(9,500,2)==null,"debt guards");
         Console.WriteLine(checks+" political rule assertions passed");

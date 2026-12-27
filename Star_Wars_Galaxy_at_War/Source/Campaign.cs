@@ -414,9 +414,10 @@ namespace SWGalactic
                 return;
             }
 
-            var faction = (politicalDebt > 0 ? factions.FirstOrDefault(f => f.def.defName == "SW_FactionSyndicate") : null)
-                ?? factions[Rand.Range(0, factions.Count)];
-            int kind = PoliticalContractChoice(faction, home);
+            var syndicate = factions.FirstOrDefault(f => f.def.defName == "SW_FactionSyndicate");
+            bool hunterOffer = politicalDebt == 0 && syndicate != null && syndicate.PlayerGoodwill >= 20 && now >= nextHunterOffer;
+            var faction = ((politicalDebt > 0 || hunterOffer) ? syndicate : null) ?? factions[Rand.Range(0, factions.Count)];
+            int kind = hunterOffer ? ChooseHunterOffer(now) : PoliticalContractChoice(faction, home);
             if (kind < 0) { nextContract = now + 7 * Rules.TicksPerDay; return; }
             activeContract = new GalacticContract
             {

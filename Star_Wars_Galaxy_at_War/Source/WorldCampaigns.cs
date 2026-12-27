@@ -12,7 +12,7 @@ namespace SWGalactic
 {
     public sealed partial class GalacticGame
     {
-        private int nextWorldCapture, worldCaptures;
+        private int nextWorldCapture, worldCaptures, nextHunterOffer, hunterOfferIndex;
         private string lastWorldCapture;
         private bool fennecHired;
 
@@ -22,10 +22,14 @@ namespace SWGalactic
             Scribe_Values.Look(ref worldCaptures, "swWorldCaptures");
             Scribe_Values.Look(ref lastWorldCapture, "swLastWorldCapture");
             Scribe_Values.Look(ref fennecHired, "swFennecHired");
+            Scribe_Values.Look(ref nextHunterOffer, "swNextHunterOffer");
+            Scribe_Values.Look(ref hunterOfferIndex, "swHunterOfferIndex");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 nextWorldCapture = Math.Max(0, nextWorldCapture);
                 worldCaptures = Math.Max(0, worldCaptures);
+                nextHunterOffer = Math.Max(0, nextHunterOffer);
+                hunterOfferIndex = PoliticsRules.Clamp(hunterOfferIndex, 0, 2);
             }
         }
 
@@ -79,7 +83,7 @@ namespace SWGalactic
                 || winner.RelationKindWith(loser) == FactionRelationKind.Ally || now < nextWorldCapture) return "";
             // No changes while a player's caravan is in the world: protects both
             // current and destination tiles without redirecting native pathfinders.
-            nextWorldCapture = now + 45 * Rules.TicksPerDay;
+            nextWorldCapture = now + 15 * Rules.TicksPerDay; // failed safety gates retry at a later political event
             try
             {
                 var settlements = Find.WorldObjects.Settlements;
@@ -95,6 +99,7 @@ namespace SWGalactic
                 if (target.Faction != loser || !UnprotectedSettlement(target)) return "";
                 target.SetFaction(winner);
                 if (target.Faction != winner) return "";
+                nextWorldCapture = now + 45 * Rules.TicksPerDay;
                 worldCaptures = Math.Min(int.MaxValue - 1, worldCaptures) + 1;
                 lastWorldCapture = target.Label + " — " + loser.Name + " → " + winner.Name;
                 return "\nНа глобальной карте сменился владелец поселения: " + lastWorldCapture + ".";
@@ -109,7 +114,14 @@ namespace SWGalactic
         private bool FennecAvailable()
         {
             if (fennecHired) return false;
-            return !PawnsFinder.AllMapsWorldAndTemporary_Alive.Any(p => p.Faction == Faction.OfPlayer && p.kindDef?.defName == "SW_HunterMoth");
+            return !PawnsFinder.AllMapsWorldAndTemporary_Alive.Any(p => (p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony) && p.kindDef?.defName == "SW_HunterMoth");
+        }
+
+        private int ChooseHunterOffer(int now)
+        {
+            int kind = PoliticsRules.NextHunterOffer(hunterOfferIndex, FennecAvailable(), out hunterOfferIndex);
+            nextHunterOffer = now + 45 * Rules.TicksPerDay;
+            return kind;
         }
 
         private string ContractRecruitBlock(int kind)

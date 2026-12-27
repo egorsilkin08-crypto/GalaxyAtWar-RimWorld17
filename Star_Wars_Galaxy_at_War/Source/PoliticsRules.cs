@@ -10,6 +10,8 @@ namespace SWGalactic
         internal const int Empire = 0, Alliance = 1, Syndicate = 2, Clans = 3;
         internal const int FirstNewContract = 3, TrackerContract = 14, RobotContract = 15, FennecContract = 16, LastContract = 16;
         internal const int MaxDebt = 500;
+        internal const int HunterRobotDamage = 11, HunterRobotInterval = 240;
+        internal const float HunterRobotRange = 12f;
         internal static readonly string[] FactionIds =
             { "SW_FactionDominion", "SW_FactionAlliance", "SW_FactionSyndicate", "SW_FactionMandalorians" };
         internal static readonly string[] Names =
@@ -67,6 +69,20 @@ namespace SWGalactic
             loserSettlements >= 3 && winnerPresent && !playerTravel;
         internal static int RaidCooldownDays(int baseDays, int wanted) =>
             Math.Max(25, baseDays - (wanted >= 75 ? 5 : wanted >= 50 ? 3 : 0));
+        internal static int NextHunterOffer(int index, bool fennecAvailable, out int nextIndex)
+        {
+            int[] order = { FennecContract, TrackerContract, RobotContract };
+            index = Clamp(index, 0, 2);
+            for (int i = 0; i < order.Length; i++)
+            {
+                int current = (index + i) % order.Length;
+                if (order[current] == FennecContract && !fennecAvailable) continue;
+                nextIndex = (current + 1) % order.Length;
+                return order[current];
+            }
+            nextIndex = 0;
+            return TrackerContract;
+        }
         internal static bool HunterRecruitContract(int kind) => kind == TrackerContract || kind == FennecContract;
         internal static string RecruitmentReward(int kind) => kind == FennecContract ? "Феннек Шанд вступает в колонию"
             : kind == TrackerContract ? "Следопыт вступает в колонию" : null;

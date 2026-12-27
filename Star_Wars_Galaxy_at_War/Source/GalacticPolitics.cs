@@ -142,7 +142,7 @@ namespace SWGalactic
             int before = PoliticsRules.Controller(sector.Values);
             int roll = Rand.Range(0, 4);
             string report;
-            if (roll == 0 && factions[0] != null && factions[1] != null)
+            if (roll == 0 && factions[0] != null && factions[1] != null && factions[0].RelationKindWith(factions[1]) != FactionRelationKind.Ally)
             {
                 // Transfer a regular inactive NPC settlement if all safety gates pass.
                 int winner = Rand.Range(0, 100) < sector.empire * 100 / Math.Max(1, sector.empire + sector.alliance)
@@ -158,7 +158,7 @@ namespace SWGalactic
                 sector.wanted = PoliticsRules.Clamp(sector.wanted + 5, 0, 100);
                 report = "Имперская блокада: автоматические галактические поставки мода задержаны на 6 дней. Обычные караваны и торговля RimWorld не блокируются.";
             }
-            else if (roll == 2 && factions[0] != null && factions[1] != null && sector.empire >= 35 && sector.alliance >= 15)
+            else if (roll == 2 && factions[0] != null && factions[1] != null && factions[0].RelationKindWith(factions[1]) != FactionRelationKind.Ally && sector.empire >= 35 && sector.alliance >= 15)
             {
                 sector.Set(PoliticsRules.Shift(sector.Values, present, PoliticsRules.Alliance, 7, PoliticsRules.Empire));
                 report = "В регионе действует восстание: влияние Альянса выросло, Империи — снизилось.";
@@ -189,7 +189,7 @@ namespace SWGalactic
             var options = PoliticsRules.ContractOptions(PoliticsRules.Slot(faction.def.defName), faction.PlayerGoodwill,
                 politicalDebt, PoliticsSupplyBlocked(map, Now));
             if (politicalDebt > 0 && PoliticsRules.Slot(faction.def.defName) == PoliticsRules.Syndicate) return 8;
-            if (!FennecAvailable()) options = options.Where(k => k != PoliticsRules.FennecContract).ToArray();
+            options = options.Where(k => k < PoliticsRules.TrackerContract).ToArray(); // paid hunter offers have a separate rotation
             return options.Length == 0 ? -1 : options[Rand.Range(0, options.Length)];
         }
         private PoliticsRules.Spec ActivePoliticalSpec() => activeContract == null ? null
