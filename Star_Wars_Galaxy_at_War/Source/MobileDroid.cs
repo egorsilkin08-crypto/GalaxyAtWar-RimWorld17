@@ -41,6 +41,8 @@ namespace SWGalactic
             && Faction != null && Faction != Faction.OfPlayer && Faction.HostileTo(Faction.OfPlayer)
             && Map != null && Map.mapPawns.AllPawnsSpawned.Any(p => p != this && !p.Dead && p.Faction == Faction.OfPlayer);
         private bool CanRunDroidAI => Operational || HostileSettlementCombatant;
+        internal CompVehicleCrew Crew => this.TryGetComp<CompVehicleCrew>();
+        private bool CanOperateVehicle => Crew?.CanOperate != false;
         public bool OwnerHere => owner != null && owner.Spawned && !owner.Dead && !owner.Destroyed && owner.Faction == Faction.OfPlayer && owner.Map == Map;
 
         public override void SpawnSetup(Map map, bool respawningAfterLoad)
@@ -82,7 +84,7 @@ namespace SWGalactic
             && GenSight.LineOfSight(Position,p.Position,Map);
         internal bool Walkable(IntVec3 cell)
         {
-            if (!CanRunDroidAI || !cell.IsValid || !cell.InBounds(Map) || cell.Fogged(Map) || !cell.Standable(Map))
+            if (!CanRunDroidAI || !CanOperateVehicle || !cell.IsValid || !cell.InBounds(Map) || cell.Fogged(Map) || !cell.Standable(Map))
                 return false;
 
             // A walker has a 2x2 definition footprint. Validate every occupied tile at
@@ -100,10 +102,30 @@ namespace SWGalactic
         private void ChangeOrder(DroidOrder next, IntVec3 cell, Pawn target)
         {
             if (!Operational) return;
+            if (!CanOperateVehicle && next != DroidOrder.Hold) { Reject("Сначала посадите пилота."); return; }
             order=next;
             destination=cell;
             attackTarget=target;
             if(jobs?.curJob != null) jobs.EndCurrentJob(JobCondition.InterruptForced);
+        }
+        internal void CrewChanged()
+        {
+            if (!Spawned || !Operational || CanOperateVehicle) return;
+            order = DroidOrder.Hold;
+            attackTarget = null;
+            destination = IntVec3.Invalid;
+            pather?.StopDead();
+            if (jobs?.curJob != null) jobs.EndCurrentJob(JobCondition.InterruptForced);
+        }
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            if (Spawned && Crew?.Count > 0) Crew.Evacuate(Map, Position);
+            base.DeSpawn(mode);
+        }
+        public override void Kill(DamageInfo? dinfo, Hediff exactCulprit = null)
+        {
+            if (Spawned && Crew?.Count > 0) Crew.Evacuate(Map, Position);
+            base.Kill(dinfo, exactCulprit);
         }
         private void EnsurePatrolRoute(bool force = false)
         {
@@ -169,6 +191,7 @@ namespace SWGalactic
         {
             if (!Operational) return;
             var options = new List<FloatMenuOption>();
+            Crew?.AddOptions(options);
             options.Add(new FloatMenuOption("Переместить — указать клетку", () => BeginMoveTargeting()));
             options.Add(new FloatMenuOption("Следовать за владельцем", () =>
             {
@@ -189,7 +212,7 @@ namespace SWGalactic
             options.Add(new FloatMenuOption("Свернуть в модуль", () =>
             {
                 if (!GalacticGame.TryFoldMobile(this))
-                    Reject("Не удалось свернуть дроида: он повреждён или место недоступно.");
+                    Reject(Crew?.Count > 0 ? "Сначала высадите весь экипаж." : "Не удалось свернуть дроида: он повреждён или место недоступно.");
             }));
             Find.WindowStack.Add(new FloatMenu(options));
         }
@@ -197,6 +220,7 @@ namespace SWGalactic
         private void BeginMoveTargeting()
         {
             if (!Operational) return;
+            if (!CanOperateVehicle) { Reject("Сначала посадите пилота."); return; }
             Map map = Map;
             Find.Targeter.BeginTargeting(new TargetingParameters
             {
@@ -214,6 +238,7 @@ namespace SWGalactic
         private void BeginAttackTargeting()
         {
             if (!Operational || !Rules.MobileArmed(Role)) return;
+            if (!CanOperateVehicle) { Reject("Сначала посадите пилота."); return; }
             Map map = Map;
             Find.Targeter.BeginTargeting(new TargetingParameters
             {
@@ -246,24 +271,24 @@ namespace SWGalactic
             yield return new Command_Action
             {
                 defaultLabel = "Управление дроидом",
-                defaultDesc = "Открыть приказы выбранного дроида: перемещение, следование, удержание, патруль и атака.",
+                defaultDesc = "Открыть приказы выбранного дроида: перемещение, следование, удержание, патруль и атака. Для техники здесь же посадка и высадка экипажа.",
                 icon = Icon("SWGAW/Resources/CombatDroid"),
                 groupable = false,
                 action = OpenControlMenu
             };
         }
-        public bool CanFold => Operational && health!=null && health.summaryHealth.SummaryHealthPercent>=.999f
+        public bool CanFold => Operational && VehicleCrewRules.CanFold(Crew?.Count ?? 0) && health!=null && health.summaryHealth.SummaryHealthPercent>=.999f
             && !health.hediffSet.hediffs.Any(h=>h is Hediff_Injury || h is Hediff_MissingPart);
         public override string GetInspectString()
         {
             string original=base.GetInspectString();
             string command=order switch {DroidOrder.Follow=>"Следование",DroidOrder.Hold=>"Удержание позиции",DroidOrder.Move=>"Перемещение",DroidOrder.Patrol=>"Автопатруль",_=>"Атака"};
-            return original+(IsHunterRobot ? "\nМодель: ИГ-11 · импульсный карабин ИГ · 11 урона / 4 с · дальность 12 клеток" : "")+"\nПриказ: "+command+"\nВладелец: "+(owner!=null && !owner.Destroyed && !owner.Dead?owner.LabelShort:"нет");
+            return original+(Crew != null && (Crew.Supported || Crew.Count > 0) && Faction == Faction.OfPlayer ? "\n" + Crew.Summary() : "")+(IsHunterRobot ? "\nМодель: ИГ-11 · импульсный карабин ИГ · 11 урона / 4 с · дальность 12 клеток" : "")+"\nПриказ: "+command+"\nВладелец: "+(owner!=null && !owner.Destroyed && !owner.Dead?owner.LabelShort:"нет");
         }
 
         internal Job NextJob()
         {
-            if(!CanRunDroidAI) return Idle();
+            if(!CanRunDroidAI || !CanOperateVehicle) return Idle();
             IntVec3 desired=IntVec3.Invalid;
             if(order==DroidOrder.Move)
             {
@@ -327,10 +352,12 @@ namespace SWGalactic
             if(Faction==Faction.OfPlayer && ModsConfig.BiotechActive && needs?.TryGetNeed<Need_MechEnergy>() is Need_MechEnergy energy)
                 energy.CurLevelPercentage=1f;
             base.Tick();
+            Crew?.TickCrew();
+            if (!CanOperateVehicle) { if (order != DroidOrder.Hold) CrewChanged(); return; }
             if(!CanRunDroidAI || !this.IsHashIntervalTick(60))return;
             int now=GalacticGame.Now;
             if(now<nextAction)return;
-            nextAction=now+EffectiveInterval;
+            nextAction=now+(Crew?.Interval(EffectiveInterval) ?? EffectiveInterval);
             switch(Role)
             {
                 case DroidRole.Research:
@@ -358,7 +385,7 @@ namespace SWGalactic
                     // Armed companion droids defend their owner even when the owner is not drafted.
                     // Requiring Drafted here made them stand idle during ordinary colony raids.
                     Pawn foe=order==DroidOrder.Attack ? (VisibleEnemy(attackTarget)?attackTarget:null)
-                        : (OwnerHere || HostileSettlementCombatant)?Map.mapPawns.AllPawnsSpawned.Where(VisibleEnemy)
+                        : (OwnerHere || Crew?.HasPilot == true || HostileSettlementCombatant)?Map.mapPawns.AllPawnsSpawned.Where(VisibleEnemy)
                             .OrderBy(x=>x.Position.DistanceToSquared(Position)).FirstOrDefault():null;
                     if(foe!=null)
                     {

@@ -82,6 +82,7 @@ namespace SWGalactic
             new Requirement(typeof(MechWeightClassDef), "Heavy", "Biotech", false),
             new Requirement(typeof(MechWeightClassDef), "Light", "Biotech", false),
             new Requirement(typeof(JobDef), "SW_ForceMeditate", "Core", true),
+            new Requirement(typeof(JobDef), "SW_BoardVehicle", "Core", true),
             new Requirement(typeof(ThingDef), "SW_Bacta", "Core", true),
             new Requirement(typeof(RecipeDef), "SW_MakeBacta", "Core", true),
             new Requirement(typeof(ThingDef), "SW_SithHolocron", "Core", true),
