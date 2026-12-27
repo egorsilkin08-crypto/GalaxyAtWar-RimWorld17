@@ -129,6 +129,7 @@ namespace SWGalactic
             if (kind == PoliticsRules.FennecContract && !FennecAvailable()) return "Феннек уже состоит или ранее состояла в колонии.";
             string id = kind == PoliticsRules.FennecContract ? "SW_HunterMoth" : "SW_HunterTracker";
             if (!ModContent.Own(DefDatabase<PawnKindDef>.GetNamedSilentFail(id))
+                || !ModContent.Own(DefDatabase<ThingDef>.GetNamedSilentFail(kind == PoliticsRules.FennecContract ? "SW_HunterMothWeapon" : "SW_HunterTrackerWeapon"))
                 || !ModContent.Own(DefDatabase<ThingDef>.GetNamedSilentFail("SW_ShipSmugglerIncoming")))
                 return "Не найдены данные охотника и транспортного шаттла.";
             return null;
@@ -153,6 +154,14 @@ namespace SWGalactic
                     throw new InvalidOperationException("Invalid hunter recruitment.");
                 if (kind == PoliticsRules.FennecContract)
                     pawn.Name = new NameTriple("Феннек", "Феннек Шанд", "Шанд");
+                else pawn.Name = new NameSingle("Босск");
+                var weapon = DefDatabase<ThingDef>.GetNamedSilentFail(kind == PoliticsRules.FennecContract ? "SW_HunterMothWeapon" : "SW_HunterTrackerWeapon");
+                if (pawn.equipment == null || weapon == null) throw new InvalidOperationException("Hunter weapon missing.");
+                if (pawn.equipment.Primary?.def != weapon)
+                {
+                    pawn.equipment.DestroyAllEquipment();
+                    pawn.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(weapon));
+                }
                 if (!Consume(map, spec.Costs)) { pawn.Destroy(DestroyMode.Vanish); return false; }
                 paid = true;
                 SkyfallerMaker.SpawnSkyfaller(ship, pawn, cell, map);

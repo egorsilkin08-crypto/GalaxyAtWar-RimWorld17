@@ -44,7 +44,7 @@ namespace SWGalactic
                     float range = Role == DroidRole.Walker ? 12 : 9;
                     var target = map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && !p.Downed && p.HostileTo(Faction.OfPlayer) && p.Position.DistanceTo(Position)<=range && GenSight.LineOfSight(Position,p.Position,map))
                         .OrderBy(p=>p.Position.DistanceToSquared(Position)).FirstOrDefault();
-                    if (target != null) target.TakeDamage(new DamageInfo(DamageDefOf.Burn,Rules.StationDamage(Role),.15f,-1,this));
+                    if (target != null) { LaserTraces.Fire(this, target, Role == DroidRole.Walker); target.TakeDamage(new DamageInfo(DamageDefOf.Burn,Rules.StationDamage(Role),.15f,-1,this)); }
                     break;
             }
         }

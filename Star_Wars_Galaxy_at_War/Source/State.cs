@@ -224,6 +224,7 @@ namespace SWGalactic
             Scribe_Values.Look(ref nextTrooperRecruit, "swNextTrooperRecruit", 0);
             Scribe_Values.Look(ref dinDjarinRecruited, "swDinDjarinRecruited", false);
             Scribe_Values.Look(ref councilVotes, "councilVotes");
+            ExposeSenate();
             Scribe_Values.Look(ref nextFestival, "nextFestival");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -254,6 +255,7 @@ namespace SWGalactic
 
         private void Initialize()
         {
+            senateVersion = true;
             int now = Now;
             if (nextReport <= 0)
                 nextReport = now + 3 * Rules.TicksPerDay;
@@ -787,11 +789,6 @@ namespace SWGalactic
 
             DeliverReports(home, now);
             offers.RemoveAll(x => Rules.OfferExpired(now, x.expiry));
-            if (vote == -2 && !Rules.BallotOpen(vote, now, lastCouncil))
-            {
-                vote = -1;
-                Letter(T("Ballot expired", "Голосование завершено"), T("The fictional ballot closed without a vote.", "Шуточное голосование закрыто без участия."), home);
-            }
             if (home == null) return;
             CampaignTick(home, now);
 
@@ -824,18 +821,7 @@ namespace SWGalactic
                 }
             }
 
-            if (now >= nextCouncil)
-            {
-                if (vote == -1)
-                    OpenCouncil(home);
-                else if (vote >= 0)
-                {
-                    Letter(T("Council decision", "Решение сената"), T("Your fictional council vote was counted. The committee celebrates another perfectly pointless meeting.", "Ваш игровой голос учтён. Комитет отметил ещё одно совершенно бессмысленное заседание."), home);
-                    vote = -1;
-                }
-
-                nextCouncil = now + 30 * Rules.TicksPerDay;
-            }
+            SenateTick(home, now);
 
             if (now >= nextFestival)
             {
@@ -1011,16 +997,9 @@ namespace SWGalactic
             QueueReport(now, en, ru);
         }
 
-        private void OpenCouncil(Map m)
-        {
-            vote = -2;
-            lastCouncil = Now;
-            Letter(T("Galactic Senate: ceremonial vote", "Галактический сенат: церемониальное голосование"), T("Open the Galactic tab to cast one purely fictional, non-binding vote for Donald Trump or Vladimir Putin. This is a colony joke, not a real election.", "Откройте «Галактика → Сенат» и отдайте один шуточный, ни на что не влияющий голос за Дональда Трампа или Владимира Путина. Это вымышленное событие, не настоящие выборы."), m);
-        }
-
         public bool Vote(int selection)
         {
-            if (!Rules.BallotOpen(vote, Now, lastCouncil) || (selection != 0 && selection != 1))
+            if (!senateActive || !Rules.BallotOpen(vote, Now, lastCouncil) || (selection != 0 && selection != 1))
                 return false;
             vote = selection;
             councilVotes++;
@@ -1168,7 +1147,7 @@ namespace SWGalactic
             if (pawn == null) return false;
             try
             {
-                pawn.Name = new NameTriple("Дин", "Дин Джарин", "Мандалор");
+                pawn.Name = new NameTriple("Дин", "Дин Джарин", "Джарин");
                 if (pawn.skills != null)
                 {
                     pawn.skills.GetSkill(SkillDefOf.Shooting).Level = Math.Max(16, pawn.skills.GetSkill(SkillDefOf.Shooting).Level);

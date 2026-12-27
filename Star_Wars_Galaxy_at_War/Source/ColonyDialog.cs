@@ -149,7 +149,7 @@ namespace SWGalactic
                 view.Head(names[i] + "   ·   " + count);
                 string reason=Busy(s) ?? Research("SW_DroidEngineering") ?? (role==DroidRole.Walker?Research("SW_WarEngineering"):null)
                     ?? (s.Droids>=Rules.MobileDroidLimit?"Все места заняты.":Panel.Stock(s.pawn.Map,id,1));
-                view.ActionRow("Развернуть",(id == "SW_HunterRobotModule" ? "Дроид-ищейка: 11 урона раз в 4 с, дальность 12 клеток. Используется особый модуль." : details[i]),()=>G.Deploy(s,role),reason);
+                view.ActionRow("Развернуть",(id == "SW_HunterRobotModule" ? "ИГ-11: 11 урона раз в 4 с, дальность 12 клеток. Используется особый модуль." : details[i]),()=>G.Deploy(s,role),reason);
                 if(count>0)view.ActionRow("Свернуть","Возвращает только исправного дроида на его текущей клетке. Повреждённые или отсутствующие на карте не сворачиваются.",()=>G.RecoverDroid(s,role),Busy(s));
             }
             view.Info("Старые стационарные станции","Ранее построенные установки продолжают работать от сети. Новые личные дроиды — отдельные подвижные юниты.");

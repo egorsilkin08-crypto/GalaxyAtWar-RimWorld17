@@ -258,7 +258,7 @@ namespace SWGalactic
         {
             string original=base.GetInspectString();
             string command=order switch {DroidOrder.Follow=>"Следование",DroidOrder.Hold=>"Удержание позиции",DroidOrder.Move=>"Перемещение",DroidOrder.Patrol=>"Автопатруль",_=>"Атака"};
-            return original+(IsHunterRobot ? "\nМодель: ищейка · 11 урона / 4 с · дальность 12 клеток" : "")+"\nПриказ: "+command+"\nВладелец: "+(owner!=null && !owner.Destroyed && !owner.Dead?owner.LabelShort:"нет");
+            return original+(IsHunterRobot ? "\nМодель: ИГ-11 · импульсный карабин ИГ · 11 урона / 4 с · дальность 12 клеток" : "")+"\nПриказ: "+command+"\nВладелец: "+(owner!=null && !owner.Destroyed && !owner.Dead?owner.LabelShort:"нет");
         }
 
         internal Job NextJob()
@@ -365,7 +365,8 @@ namespace SWGalactic
                         Rotation=Rot4.FromAngleFlat((foe.Position-Position).AngleFlat);
                         bool marked=Map.mapPawns.AllPawnsSpawned.OfType<MobileDroid>().Any(d=>d.Role==DroidRole.Probe && d.Operational && d.Faction==Faction
                             && d.Position.DistanceTo(foe.Position)<=Rules.ProbeRadius && GenSight.LineOfSight(d.Position,foe.Position,Map));
-                        foe.TakeDamage(new DamageInfo(DamageDefOf.Burn,EffectiveDamage(marked),.15f,-1,this));
+                        LaserTraces.Fire(this, foe, Role == DroidRole.Walker);
+                        foe.TakeDamage(new DamageInfo(DamageDefOf.Burn,EffectiveDamage(marked),.15f,-1,this, weapon: IsHunterRobot ? DefDatabase<ThingDef>.GetNamedSilentFail("SW_HunterRobotWeapon") : null));
                     }
                     break;
             }

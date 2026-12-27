@@ -65,6 +65,19 @@ namespace SWGalactic
             return value[winner] >= 50 && value.Count(x => x == value[winner]) == 1 ? winner : -1;
         }
 
+        // Each present delegation has one vote. Hostile delegations abstain,
+        // trade factions favor open commerce, military factions favor de-escalation.
+        internal static int DelegateVote(int slot, int goodwill)
+        {
+            if (slot < 0 || slot > 3 || goodwill <= -50) return -1;
+            return slot == Alliance || slot == Syndicate ? 0 : 1;
+        }
+        internal static int SenateWinner(int trade, int amnesty, int player)
+        {
+            trade = Clamp(trade, 0, 4) + (player == 0 ? 1 : 0);
+            amnesty = Clamp(amnesty, 0, 4) + (player == 1 ? 1 : 0);
+            return trade == amnesty ? -1 : trade > amnesty ? 0 : 1;
+        }
         internal static bool CaptureAllowed(int loserSettlements, bool winnerPresent, bool playerTravel) =>
             loserSettlements >= 3 && winnerPresent && !playerTravel;
         internal static int RaidCooldownDays(int baseDays, int wanted) =>
@@ -85,7 +98,7 @@ namespace SWGalactic
         }
         internal static bool HunterRecruitContract(int kind) => kind == TrackerContract || kind == FennecContract;
         internal static string RecruitmentReward(int kind) => kind == FennecContract ? "Феннек Шанд вступает в колонию"
-            : kind == TrackerContract ? "Следопыт вступает в колонию" : null;
+            : kind == TrackerContract ? "Босск вступает в колонию" : null;
         internal static float RaidMultiplier(int goodwill) => goodwill <= -100 ? 1.25f : goodwill <= -75 ? 1.15f : 1f;
         internal static int ActualDelta(int goodwill, int requested) => Clamp(goodwill + requested, -100, 100) - goodwill;
         internal static bool IsValidContract(int kind) => kind >= 0 && kind <= LastContract;
@@ -138,8 +151,8 @@ namespace SWGalactic
                 case 11: return new Spec(Alliance, "Снабжение повстанцев", "Передайте медикаменты и детали для восстановления сети сопротивления. Империя может ухудшить отношения на 5.", 12, 0, 12, Items(("MedicineIndustrial", 4), ("ComponentIndustrial", 4)), Items(("SW_ForceCrystal", 1), ("Silver", 230)));
                 case 12: return new Spec(Empire, "Торговая привилегия", "Лояльной колонии предоставлен обмен промышленными материалами с надбавкой.", 8, 0, 6, Items(("SW_Durasteel", 14)), Items(("Silver", 360), ("ComponentIndustrial", 2)));
                 case 13: return issuer == Empire || issuer == Alliance ? new Spec(issuer, "Резолюция о торговом коридоре", "Поддержите открытие торгового коридора; решение снимает региональную блокаду поставок мода.", 5, 0, 6, Items(("Silver", 150)), Items()) : null;
-                case TrackerContract: return new Spec(Syndicate, "Наём независимого следопыта", "При отношениях +20 и отсутствии долга охотник прибудет на штатном транспортном шаттле как поселенец.", 4, 0, 3, Items(("Silver", 2200)), Items());
-                case RobotContract: return new Spec(Syndicate, "Контракт: дроид-ищейка", "Получите модуль особой модели. Разворачивается и сворачивается через существующие приказы боевых дроидов; требуется исследование дроидов и свободное место.", 4, 0, 3, Items(("Silver", 1100)), Items(("SW_HunterRobotModule", 1)));
+                case TrackerContract: return new Spec(Syndicate, "Наём Босска", "При отношениях +20 и отсутствии долга охотник прибудет на штатном транспортном шаттле как поселенец.", 4, 0, 3, Items(("Silver", 2200)), Items());
+                case RobotContract: return new Spec(Syndicate, "Контракт: ИГ-11", "Получите модуль ИГ-11 со встроенным импульсным карабином. Разворачивается и сворачивается через существующие приказы боевых дроидов; требуется исследование дроидов и свободное место.", 4, 0, 3, Items(("Silver", 1100)), Items(("SW_HunterRobotModule", 1)));
                 case FennecContract: return new Spec(Syndicate, "Наём Феннек Шанд", "При отношениях +20 и отсутствии долга нанимается один раз. Прибудет на шаттле со своей экипировкой.", 6, 0, 5, Items(("Silver", 3200)), Items());
                 default: return null;
             }

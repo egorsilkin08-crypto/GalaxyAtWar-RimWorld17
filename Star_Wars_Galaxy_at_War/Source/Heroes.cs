@@ -35,7 +35,7 @@ namespace SWGalactic
     public static class Heroes
     {
         // Original archetypes: no existing film/game character models or copied artwork.
-        // Fan-reference nicknames only; pawn identities, sprites, equipment and skills remain original.
+        // Fan-reference character names; existing original mod sprites and roles retained.
         public static string Nickname(int index)
         {
             switch (index)
@@ -84,14 +84,14 @@ namespace SWGalactic
 
         public static readonly Hero[] All =
         {
-            new Hero("Дарт", "Лорд ситхов", "Сол", "SW_LightsaberRed", 2600, PathSide.Dark, 350, SkillDefOf.Melee, 15, "SW_Ironkin", armor: "SW_HeroVarekArmor", headgear: "SW_HeroVarekHeadgear"),
-            new Hero("Люк", "Рыцарь-джедай", "Венн", "SW_LightsaberBlue", 2100, PathSide.Light, 180, SkillDefOf.Melee, 13, "SW_Sandkin", armor: "SW_HeroLiorArmor", headgear: "SW_HeroLiorHeadgear"),
-            new Hero("Дарт", "Лорд ситхов", "Тал", "SW_ResonanceGlaive", 2950, PathSide.Dark, 600, SkillDefOf.Intellectual, 16, "SW_Ironkin", armor: "SW_HeroSerevArmor", headgear: "SW_HeroSerevHeadgear"),
-            new Hero("Бен", "Магистр-джедай", "Ро", "SW_LightsaberGreen", 2400, PathSide.Light, 350, SkillDefOf.Social, 15, "SW_Frostkin", armor: "SW_HeroArenArmor", headgear: "SW_HeroArenHeadgear"),
-            new Hero("Йода", "Магистр", "Ваал", "SW_TrainingStaff", 2200, PathSide.Light, 600, SkillDefOf.Intellectual, 17, "SW_Frostkin", armor: "SW_HeroIyrenArmor", headgear: "SW_HeroIyrenHeadgear"),
-            new Hero("Мол", "Лорд ситхов", "Драал", "SW_DoubleBlade", 3000, PathSide.Dark, 350, SkillDefOf.Melee, 16, "SW_Sandkin", armor: "SW_HeroMarekArmor", headgear: "SW_HeroMarekHeadgear"),
-            new Hero("Асока", "Джедай", "Нокс", "SW_CurvedBlade", 2500, PathSide.Light, 180, SkillDefOf.Melee, 14, "SW_Starborn", armor: "SW_HeroAsiraArmor", headgear: "SW_HeroAsiraHeadgear"),
-            new Hero("Хан", "Контрабандист", "Дрифт", "SW_PulseCarbine", 2150, PathSide.None, 0, SkillDefOf.Shooting, 16, "SW_Starborn", armor: "SW_HeroKellanArmor", headgear: "SW_HeroKellanHeadgear"),
+            new Hero("Дарт", "Лорд ситхов", "Вейдер", "SW_LightsaberRed", 2600, PathSide.Dark, 350, SkillDefOf.Melee, 15, "SW_Ironkin", armor: "SW_HeroVarekArmor", headgear: "SW_HeroVarekHeadgear"),
+            new Hero("Люк", "Рыцарь-джедай", "Скайуокер", "SW_LightsaberBlue", 2100, PathSide.Light, 180, SkillDefOf.Melee, 13, "SW_Sandkin", armor: "SW_HeroLiorArmor", headgear: "SW_HeroLiorHeadgear"),
+            new Hero("Дарт", "Лорд ситхов", "Сидиус", "SW_LightsaberRed", 2950, PathSide.Dark, 600, SkillDefOf.Intellectual, 16, "SW_Ironkin", armor: "SW_HeroSerevArmor", headgear: "SW_HeroSerevHeadgear"),
+            new Hero("Оби-Ван", "Магистр-джедай", "Кеноби", "SW_LightsaberBlue", 2400, PathSide.Light, 350, SkillDefOf.Social, 15, "SW_Frostkin", armor: "SW_HeroArenArmor", headgear: "SW_HeroArenHeadgear"),
+            new Hero("Йода", "Магистр", "Йода", "SW_LightsaberGreen", 2200, PathSide.Light, 600, SkillDefOf.Intellectual, 17, "SW_Frostkin", armor: "SW_HeroIyrenArmor", headgear: "SW_HeroIyrenHeadgear"),
+            new Hero("Дарт", "Лорд ситхов", "Мол", "SW_DoubleBlade", 3000, PathSide.Dark, 350, SkillDefOf.Melee, 16, "SW_Sandkin", armor: "SW_HeroMarekArmor", headgear: "SW_HeroMarekHeadgear"),
+            new Hero("Асока", "Джедай", "Тано", "SW_PairedBlade", 2500, PathSide.Light, 180, SkillDefOf.Melee, 14, "SW_Starborn", armor: "SW_HeroAsiraArmor", headgear: "SW_HeroAsiraHeadgear"),
+            new Hero("Хан", "Контрабандист", "Соло", "SW_BlasterPistol", 2150, PathSide.None, 0, SkillDefOf.Shooting, 16, "SW_Starborn", armor: "SW_HeroKellanArmor", headgear: "SW_HeroKellanHeadgear"),
             new Hero("Черчиль", "Великая сигара", "Советник", "SW_GreatCigar", 950, PathSide.None, 0, SkillDefOf.Social, 18, armor: "SW_HeroChurchillArmor", headgear: "SW_HeroChurchillHeadgear")
         };
     }

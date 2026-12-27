@@ -152,7 +152,7 @@ namespace SWGalactic
                 report = "Военная кампания: " + PoliticsRules.Names[winner] + " усиливает контроль в регионе."
                     + CampaignCapture(factions[winner], factions[loser], now);
             }
-            else if (roll == 1 && factions[0] != null && factions[0].PlayerGoodwill <= -25 && sector.empire >= 35)
+            else if (roll == 1 && factions[0] != null && factions[0].PlayerGoodwill <= -25 && sector.empire >= 35 && now >= senateTradeUntil)
             {
                 sector.blockadeUntil = now + 6 * Rules.TicksPerDay;
                 sector.wanted = PoliticsRules.Clamp(sector.wanted + 5, 0, 100);
@@ -166,16 +166,10 @@ namespace SWGalactic
             }
             else
             {
-                // A council resolution: delegates vote using the existing diplomatic
-                // goodwill, rather than a duplicate relationship or election UI.
-                int voters = present.Count(x => x);
-                int support = factions.Count(f => f != null && f.PlayerGoodwill >= 0);
-                bool passed = support * 2 > voters;
-                if (passed) { sector.blockadeUntil = 0; sector.standing = PoliticsRules.Clamp(sector.standing + 3, 0, 100); }
-                else if (factions[0] != null && factions[0].PlayerGoodwill < 0)
-                    sector.blockadeUntil = Math.Max(sector.blockadeUntil, now + 4 * Rules.TicksPerDay);
-                report = "Совет фракций: " + support + " из " + voters + " за свободный торговый коридор. "
-                    + (passed ? "Резолюция принята, ограничения поставок сняты." : "Резолюция не принята; возможны торговые санкции.");
+                // The binding vote is handled exclusively by the Senate.
+                report = senateTradeUntil > now
+                    ? "Дипломатические наблюдатели: утверждённый Сенатом торговый коридор действует."
+                    : "Дипломатические наблюдатели: переговоры отложены до заседания Сената.";
             }
             int after = PoliticsRules.Controller(sector.Values);
             if (before != after) report += "\nНовый контроль: " + (after < 0 ? "спорный" : PoliticsRules.Names[after]) + ".";
@@ -183,7 +177,7 @@ namespace SWGalactic
             QueueReport(now, "A regional political event occurred.", report);
         }
 
-        private bool PoliticsSupplyBlocked(Map map, int now) => Sector(map, false)?.blockadeUntil > now;
+        private bool PoliticsSupplyBlocked(Map map, int now) => now >= senateTradeUntil && Sector(map, false)?.blockadeUntil > now;
         private int PoliticalContractChoice(Faction faction, Map map)
         {
             var options = PoliticsRules.ContractOptions(PoliticsRules.Slot(faction.def.defName), faction.PlayerGoodwill,

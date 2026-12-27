@@ -57,6 +57,13 @@ static class Program
         Check(PoliticsRules.HunterRobotDamage==11 && PoliticsRules.HunterRobotInterval==240 && PoliticsRules.HunterRobotRange==12f,"distinct combat model");
         Check(PoliticsRules.RecruitmentReward(16)!=null && PoliticsRules.RecruitmentReward(3)==null,"recruitment reward");
         Check(PoliticsRules.NewContract(8,0,2)==null && PoliticsRules.NewContract(9,500,2)==null,"debt guards");
+        for (int slot=0;slot<4;slot++) for(int g=-100;g<=100;g++)
+            Check(PoliticsRules.DelegateVote(slot,g)==(g<=-50?-1:slot==0||slot==3?1:0),"delegate participation");
+        for (int a=0;a<=4;a++) for(int b=0;b<=4-a;b++) foreach(int player in new[]{-2,-1,0,1})
+        {
+            int x=a+(player==0?1:0), y=b+(player==1?1:0);
+            Check(PoliticsRules.SenateWinner(a,b,player)==(x==y?-1:x>y?0:1),"senate majority and tie");
+        }
         Console.WriteLine(checks+" political rule assertions passed");
     }
 }
