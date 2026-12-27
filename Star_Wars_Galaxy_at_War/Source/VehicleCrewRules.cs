@@ -11,6 +11,6 @@ namespace SWGalactic
             requiresCrew && eligible && occupied >= 0 && occupied < Capacity;
         internal static bool CanFold(int occupied) => occupied == 0;
         internal static int ShotInterval(int normalInterval, bool requiresCrew, int ready) =>
-            requiresCrew && ready == 1 ? normalInterval + normalInterval / 2 : normalInterval;
+            requiresCrew && ready == 1 ? normalInterval + ((normalInterval / 2 + 59) / 60) * 60 : normalInterval;
     }
 }

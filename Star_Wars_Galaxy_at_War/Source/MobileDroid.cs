@@ -353,7 +353,7 @@ namespace SWGalactic
                 energy.CurLevelPercentage=1f;
             base.Tick();
             Crew?.TickCrew();
-            if (!CanOperateVehicle) { if (order != DroidOrder.Hold) CrewChanged(); return; }
+            if (!CanOperateVehicle) { if (order != DroidOrder.Hold || pather?.Moving == true) CrewChanged(); return; }
             if(!CanRunDroidAI || !this.IsHashIntervalTick(60))return;
             int now=GalacticGame.Now;
             if(now<nextAction)return;
@@ -382,6 +382,7 @@ namespace SWGalactic
                     break;
                 case DroidRole.Combat:
                 case DroidRole.Walker:
+                    if (Crew?.CanFire == false) break;
                     // Armed companion droids defend their owner even when the owner is not drafted.
                     // Requiring Drafted here made them stand idle during ordinary colony raids.
                     Pawn foe=order==DroidOrder.Attack ? (VisibleEnemy(attackTarget)?attackTarget:null)

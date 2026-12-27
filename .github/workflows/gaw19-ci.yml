@@ -18,6 +18,8 @@ jobs:
         run: dotnet build Star_Wars_Galaxy_at_War/Source/GalaxyAtWar.csproj -c Release
       - name: Test political rules
         run: dotnet run --project Star_Wars_Galaxy_at_War/Tools/PoliticsTests/PoliticsTests.csproj -c Release
+      - name: Test crew rules and container transitions
+        run: dotnet run --project Star_Wars_Galaxy_at_War/Tools/CrewTests/CrewTests.csproj -c Release
       - name: Upload compiled mod
         uses: actions/upload-artifact@v4
         with:
