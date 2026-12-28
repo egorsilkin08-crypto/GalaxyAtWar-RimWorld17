@@ -1,3 +1,0 @@
-Unified source patch for the Galaxy at War 1.9.3 vehicle crew implementation. Apply this patch to the root of the supplied GalaxyAtWar_1.9.3_RimWorld17 source tree with git apply. The patch adds distinct piloted tank/walker defs and CompVehicleCrew while preserving existing autonomous droid defs.
-
-Patch contents are maintained as a downloadable overlay in the ChatGPT conversation attachment.
