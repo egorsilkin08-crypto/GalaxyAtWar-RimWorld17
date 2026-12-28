@@ -47,7 +47,8 @@ namespace SWGalactic
             }
         }
 
-        private bool IsActive(Pawn p) => p != null && innerContainer != null && innerContainer.Contains(p)
+        private bool IsAssigned(Pawn p) => p != null && innerContainer != null && innerContainer.Contains(p);
+        private bool IsActive(Pawn p) => IsAssigned(p)
             && !p.Dead && !p.Destroyed && !p.Downed
             && p.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) == true;
         private void Reconcile(ref Pawn p)
@@ -99,15 +100,15 @@ namespace SWGalactic
         {
             if (Props.vehicleType == "Walker")
             {
-                if (!IsActive(pilot)) yield return VehicleCrewRole.Pilot;
-                if (!IsActive(gunner)) yield return VehicleCrewRole.Gunner;
-                if (!IsActive(systemsOperator) && Props.capacity > 2) yield return VehicleCrewRole.SystemsOperator;
+                if (!IsAssigned(pilot)) yield return VehicleCrewRole.Pilot;
+                if (!IsAssigned(gunner)) yield return VehicleCrewRole.Gunner;
+                if (!IsAssigned(systemsOperator) && Props.capacity > 2) yield return VehicleCrewRole.SystemsOperator;
             }
             else
             {
-                if (!IsActive(driver)) yield return VehicleCrewRole.Driver;
+                if (!IsAssigned(driver)) yield return VehicleCrewRole.Driver;
                 if (!IsActive(gunner)) yield return VehicleCrewRole.Gunner;
-                if (!IsActive(commander) && Props.capacity > 2) yield return VehicleCrewRole.Commander;
+                if (!IsAssigned(commander) && Props.capacity > 2) yield return VehicleCrewRole.Commander;
             }
         }
 
