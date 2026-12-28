@@ -1,0 +1,24 @@
+diff --git a/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs b/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
+--- a/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
++++ b/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
+@@
+         public DroidRole Role => def?.defName switch
+         {
++            "SW_RepulsorTank" => DroidRole.Combat,
++            "SW_PilotedWalker" => DroidRole.Walker,
+             "SW_MobileResearch" => DroidRole.Research,
+@@
+         private int EffectiveInterval => IsHunterRobot ? PoliticsRules.HunterRobotInterval : Rules.MobileActionInterval(Role);
++        private CompVehicleCrew VehicleCrew => this.GetComp<CompVehicleCrew>();
++        private bool IsCrewVehicle => def?.defName == "SW_RepulsorTank" || def?.defName == "SW_PilotedWalker";
++        private bool CrewCanMove => !IsCrewVehicle || VehicleCrew?.HasRequiredOperator == true;
++        private bool CrewCanFire => !IsCrewVehicle || (CrewCanMove && VehicleCrew?.HasGunner == true);
+         private float EffectiveDamage(bool marked) => IsHunterRobot
+@@
+-        private bool CanRunDroidAI => Operational || HostileSettlementCombatant;
++        private bool CanRunDroidAI => (Operational || HostileSettlementCombatant) && CrewCanMove;
+@@
+                 case DroidRole.Combat:
+                 case DroidRole.Walker:
++                    if (!CrewCanFire) break;
+                     // Armed companion droids defend their owner even when the owner is not drafted.
