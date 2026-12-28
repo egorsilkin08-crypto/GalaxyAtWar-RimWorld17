@@ -1,0 +1,198 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+
+namespace SWGalactic
+{
+    public enum VehicleCrewRole { Driver, Pilot, Gunner, Commander, SystemsOperator }
+
+    public sealed class CompProperties_VehicleCrew : CompProperties
+    {
+        public string vehicleType = "Tank";
+        public int capacity = 3;
+        public CompProperties_VehicleCrew() { compClass = typeof(CompVehicleCrew); }
+    }
+
+    public sealed class CompVehicleCrew : ThingComp, IThingHolder
+    {
+        private ThingOwner<Pawn> innerContainer;
+        private Pawn driver, pilot, gunner, commander, systemsOperator;
+        public CompProperties_VehicleCrew Props => (CompProperties_VehicleCrew)props;
+        public int Count => innerContainer?.Count ?? 0;
+        public bool HasRequiredOperator => Props.vehicleType == "Walker" ? IsActive(pilot) : IsActive(driver);
+        public bool HasGunner => IsActive(gunner);
+
+        public override void Initialize(CompProperties props)
+        {
+            base.Initialize(props);
+            innerContainer ??= new ThingOwner<Pawn>(this, LookMode.Deep);
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Deep.Look(ref innerContainer, "swVehicleCrew", this);
+            Scribe_References.Look(ref driver, "swVehicleDriver");
+            Scribe_References.Look(ref pilot, "swVehiclePilot");
+            Scribe_References.Look(ref gunner, "swVehicleGunner");
+            Scribe_References.Look(ref commander, "swVehicleCommander");
+            Scribe_References.Look(ref systemsOperator, "swVehicleSystemsOperator");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                innerContainer ??= new ThingOwner<Pawn>(this, LookMode.Deep);
+                Reconcile(ref driver); Reconcile(ref pilot); Reconcile(ref gunner);
+                Reconcile(ref commander); Reconcile(ref systemsOperator);
+            }
+        }
+
+        private bool IsActive(Pawn p) => p != null && innerContainer != null && innerContainer.Contains(p)
+            && !p.Dead && !p.Destroyed && !p.Downed
+            && p.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) == true;
+        private void Reconcile(ref Pawn p)
+        {
+            if (p != null && (innerContainer == null || !innerContainer.Contains(p) || p.Dead || p.Destroyed)) p = null;
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            if (parent.Faction != Faction.OfPlayer || !parent.Spawned) yield break;
+            yield return new Command_Action {
+                defaultLabel = "Экипаж",
+                defaultDesc = "Посадка, назначение должностей и высадка экипажа.",
+                icon = TexCommand.GatherSpot,
+                action = OpenMenu
+            };
+        }
+
+        private void OpenMenu()
+        {
+            var options = new List<FloatMenuOption>();
+            if (innerContainer != null)
+                foreach (Pawn p in innerContainer.ToList()) {
+                    Pawn captured = p;
+                    options.Add(new FloatMenuOption("Высадить: " + p.LabelShort, () => Eject(captured)));
+                }
+
+            if (Count < Props.capacity)
+            {
+                var candidates = parent.Map.mapPawns.FreeColonistsSpawned
+                    .Where(p => p != null && p.Spawned && p.Map == parent.Map && !p.Dead && !p.Downed
+                        && p.Position.DistanceTo(parent.Position) <= 3f && !IsHeld(p));
+                foreach (Pawn p in candidates)
+                {
+                    Pawn captured = p;
+                    foreach (VehicleCrewRole role in AvailableRoles())
+                    {
+                        VehicleCrewRole chosen = role;
+                        options.Add(new FloatMenuOption("Посадить " + p.LabelShort + " — " + RoleName(role),
+                            () => Board(captured, chosen)));
+                    }
+                }
+            }
+            if (options.Count == 0) options.Add(new FloatMenuOption("Нет доступных действий", null));
+            Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        private IEnumerable<VehicleCrewRole> AvailableRoles()
+        {
+            if (Props.vehicleType == "Walker")
+            {
+                if (!IsActive(pilot)) yield return VehicleCrewRole.Pilot;
+                if (!IsActive(gunner)) yield return VehicleCrewRole.Gunner;
+                if (!IsActive(systemsOperator) && Props.capacity > 2) yield return VehicleCrewRole.SystemsOperator;
+            }
+            else
+            {
+                if (!IsActive(driver)) yield return VehicleCrewRole.Driver;
+                if (!IsActive(gunner)) yield return VehicleCrewRole.Gunner;
+                if (!IsActive(commander) && Props.capacity > 2) yield return VehicleCrewRole.Commander;
+            }
+        }
+
+        private static string RoleName(VehicleCrewRole role) => role switch {
+            VehicleCrewRole.Driver => "водитель", VehicleCrewRole.Pilot => "пилот",
+            VehicleCrewRole.Gunner => "наводчик", VehicleCrewRole.Commander => "командир",
+            _ => "оператор систем"
+        };
+        private bool IsHeld(Pawn p) => innerContainer != null && innerContainer.Contains(p);
+
+        private void Board(Pawn pawn, VehicleCrewRole role)
+        {
+            if (pawn == null || !parent.Spawned || !pawn.Spawned || pawn.Map != parent.Map
+                || pawn.Dead || pawn.Downed || Count >= Props.capacity || IsHeld(pawn)
+                || !AvailableRoles().Contains(role))
+            { Reject("Посадка невозможна: место занято или пешка недоступна."); return; }
+
+            Map map = pawn.Map;
+            IntVec3 oldCell = pawn.Position;
+            pawn.DeSpawn();
+            if (!innerContainer.TryAdd(pawn))
+            {
+                IntVec3 restore = oldCell;
+                if (!restore.IsValid || !restore.InBounds(map) || !restore.Standable(map))
+                    CellFinder.TryFindRandomCellNear(parent.Position, map, 5, c => c.Standable(map), out restore);
+                if (restore.IsValid) GenSpawn.Spawn(pawn, restore, map);
+                Reject("Не удалось поместить пешку в отсек экипажа.");
+                return;
+            }
+            switch (role) {
+                case VehicleCrewRole.Driver: driver = pawn; break;
+                case VehicleCrewRole.Pilot: pilot = pawn; break;
+                case VehicleCrewRole.Gunner: gunner = pawn; break;
+                case VehicleCrewRole.Commander: commander = pawn; break;
+                case VehicleCrewRole.SystemsOperator: systemsOperator = pawn; break;
+            }
+            Messages.Message(pawn.LabelShort + " занял место: " + RoleName(role) + ".",
+                new LookTargets(parent), MessageTypeDefOf.PositiveEvent, false);
+        }
+
+        private void Eject(Pawn pawn)
+        {
+            if (pawn == null || !IsHeld(pawn) || parent.Map == null) return;
+            if (!CellFinder.TryFindRandomCellNear(parent.Position, parent.Map, 5,
+                c => c.InBounds(parent.Map) && c.Standable(parent.Map) && c.GetEdifice(parent.Map) == null,
+                out IntVec3 cell))
+            { Reject("Нет свободной клетки для высадки; экипаж остаётся внутри."); return; }
+            ClearRole(pawn);
+            if (innerContainer.Remove(pawn)) GenSpawn.Spawn(pawn, cell, parent.Map);
+        }
+
+        private void ClearRole(Pawn p)
+        {
+            if (driver == p) driver = null; if (pilot == p) pilot = null;
+            if (gunner == p) gunner = null; if (commander == p) commander = null;
+            if (systemsOperator == p) systemsOperator = null;
+        }
+        private void Reject(string msg) => Messages.Message(msg, new LookTargets(parent), MessageTypeDefOf.RejectInput, false);
+
+        public override string CompInspectStringExtra()
+        {
+            Pawn operatorPawn = Props.vehicleType == "Walker" ? pilot : driver;
+            return "Экипаж: " + Count + "/" + Props.capacity + "\n"
+                + (Props.vehicleType == "Walker" ? "Пилот: " : "Водитель: ")
+                + (operatorPawn?.LabelShort ?? "нет") + "\nНаводчик: " + (gunner?.LabelShort ?? "нет");
+        }
+
+        public ThingOwner GetDirectlyHeldThings() => innerContainer;
+        public void GetChildHolders(List<IThingHolder> outChildren)
+        {
+            if (innerContainer == null) return;
+            foreach (Pawn p in innerContainer) if (p is IThingHolder h) outChildren.Add(h);
+        }
+
+        public override void PostDestroy(DestroyMode mode, Map previousMap)
+        {
+            base.PostDestroy(mode, previousMap);
+            if (innerContainer == null || previousMap == null) return;
+            foreach (Pawn p in innerContainer.ToList())
+            {
+                bool found = CellFinder.TryFindRandomCellNear(parent.Position, previousMap, 8,
+                    c => c.InBounds(previousMap) && c.Standable(previousMap), out IntVec3 cell);
+                if (!found) found = CellFinder.TryFindRandomCell(previousMap, c => c.Standable(previousMap), out cell);
+                if (found) { ClearRole(p); if (innerContainer.Remove(p)) GenSpawn.Spawn(p, cell, previousMap); }
+            }
+        }
+    }
+}
