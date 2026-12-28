@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BasePawn">
+    <defName>SW_RepulsorTank</defName>
+    <label>репульсорный танк</label>
+    <description>Пилотируемая боевая машина. Для движения требуется водитель, для стрельбы — наводчик.</description>
+    <thingClass>SWGalactic.MobileDroid</thingClass>
+    <tickerType>Normal</tickerType>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <selectable>true</selectable>
+    <statBases>
+      <MoveSpeed>4.5</MoveSpeed><MarketValue>1100</MarketValue><PsychicSensitivity>0</PsychicSensitivity>
+      <Flammability>0</Flammability><MeatAmount>0</MeatAmount><ToxicResistance>1</ToxicResistance>
+      <ComfyTemperatureMin>-80</ComfyTemperatureMin><ComfyTemperatureMax>110</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.3</ArmorRating_Sharp><ArmorRating_Blunt>0.2</ArmorRating_Blunt><ArmorRating_Heat>0.6</ArmorRating_Heat>
+    </statBases>
+    <tools><li><label>корпус</label><capacities><li>Blunt</li></capacities><power>7</power><cooldownTime>2.4</cooldownTime></li></tools>
+    <race>
+      <renderTree>Misc</renderTree><fleshType>Mechanoid</fleshType><body>Lancer</body>
+      <intelligence>ToolUser</intelligence><thinkTreeMain>SW_MobileDroidThink</thinkTreeMain>
+      <needsRest>false</needsRest><hasGenders>false</hasGenders><foodType>None</foodType>
+      <lifeExpectancy>2500</lifeExpectancy><baseBodySize>1.2</baseBodySize><baseHealthScale>1.25</baseHealthScale>
+      <bloodDef>Filth_MachineBits</bloodDef>
+      <mechWeightClass MayRequire="Ludeon.RimWorld.Biotech">Heavy</mechWeightClass>
+      <maxMechEnergy>100</maxMechEnergy>
+      <lifeStageAges><li><def>MechanoidFullyFormed</def><minAge>0</minAge></li></lifeStageAges>
+    </race>
+    <comps><li Class="SWGalactic.CompProperties_VehicleCrew"><vehicleType>Tank</vehicleType><capacity>3</capacity></li></comps>
+  </ThingDef>
+  <PawnKindDef>
+    <defName>SW_RepulsorTankKind</defName><label>репульсорный танк</label><race>SW_RepulsorTank</race>
+    <combatPower>80</combatPower><isFighter>true</isFighter>
+    <lifeStages><li><bodyGraphicData><texPath>SWGAW/Droids/Combat</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1.8,1.8)</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <ThingDef ParentName="BasePawn">
+    <defName>SW_PilotedWalker</defName>
+    <label>пилотируемый шагоход</label>
+    <description>Тяжёлый пилотируемый шагоход. Для движения требуется пилот, для стрельбы — наводчик.</description>
+    <thingClass>SWGalactic.MobileDroid</thingClass><size>(2,2)</size><tickerType>Normal</tickerType>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault><selectable>true</selectable>
+    <statBases>
+      <MoveSpeed>3.3</MoveSpeed><MarketValue>1800</MarketValue><PsychicSensitivity>0</PsychicSensitivity>
+      <Flammability>0</Flammability><MeatAmount>0</MeatAmount><ToxicResistance>1</ToxicResistance>
+      <ComfyTemperatureMin>-80</ComfyTemperatureMin><ComfyTemperatureMax>110</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.42</ArmorRating_Sharp><ArmorRating_Blunt>0.3</ArmorRating_Blunt><ArmorRating_Heat>0.6</ArmorRating_Heat>
+    </statBases>
+    <tools><li><label>корпус</label><capacities><li>Blunt</li></capacities><power>7</power><cooldownTime>2.4</cooldownTime></li></tools>
+    <race>
+      <renderTree>Misc</renderTree><fleshType>Mechanoid</fleshType><body>Lancer</body>
+      <intelligence>ToolUser</intelligence><thinkTreeMain>SW_MobileDroidThink</thinkTreeMain>
+      <needsRest>false</needsRest><hasGenders>false</hasGenders><foodType>None</foodType>
+      <lifeExpectancy>2500</lifeExpectancy><baseBodySize>1.9</baseBodySize><baseHealthScale>1.75</baseHealthScale>
+      <bloodDef>Filth_MachineBits</bloodDef>
+      <mechWeightClass MayRequire="Ludeon.RimWorld.Biotech">Heavy</mechWeightClass>
+      <maxMechEnergy>100</maxMechEnergy>
+      <lifeStageAges><li><def>MechanoidFullyFormed</def><minAge>0</minAge></li></lifeStageAges>
+    </race>
+    <comps><li Class="SWGalactic.CompProperties_VehicleCrew"><vehicleType>Walker</vehicleType><capacity>3</capacity></li></comps>
+  </ThingDef>
+  <PawnKindDef>
+    <defName>SW_PilotedWalkerKind</defName><label>пилотируемый шагоход</label><race>SW_PilotedWalker</race>
+    <combatPower>140</combatPower><isFighter>true</isFighter>
+    <lifeStages><li><bodyGraphicData><texPath>SWGAW/Droids/Walker</texPath><graphicClass>SWGalactic.Graphic_Multi_AnimatedWalker</graphicClass><drawSize>(2.8,2.8)</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+</Defs>
