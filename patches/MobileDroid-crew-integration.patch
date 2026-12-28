@@ -1,24 +1,37 @@
 diff --git a/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs b/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
 --- a/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
 +++ b/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
-@@
+@@ -23,11 +23,17 @@
          public DroidRole Role => def?.defName switch
          {
 +            "SW_RepulsorTank" => DroidRole.Combat,
 +            "SW_PilotedWalker" => DroidRole.Walker,
              "SW_MobileResearch" => DroidRole.Research,
-@@
+             "SW_MobileRepair" => DroidRole.Repair,
+             "SW_MobileCombat" => DroidRole.Combat,
+             "SW_MobileWalker" => DroidRole.Walker,
+             _ => DroidRole.Probe
+         };
+@@ -31,13 +37,17 @@
+         private bool IsHunterRobot => kindDef?.defName == "SW_MobileKindHunterRobot";
+         private float EffectiveRange => IsHunterRobot ? PoliticsRules.HunterRobotRange : Rules.MobileRange(Role);
          private int EffectiveInterval => IsHunterRobot ? PoliticsRules.HunterRobotInterval : Rules.MobileActionInterval(Role);
 +        private CompVehicleCrew VehicleCrew => this.GetComp<CompVehicleCrew>();
 +        private bool IsCrewVehicle => def?.defName == "SW_RepulsorTank" || def?.defName == "SW_PilotedWalker";
 +        private bool CrewCanMove => !IsCrewVehicle || VehicleCrew?.HasRequiredOperator == true;
 +        private bool CrewCanFire => !IsCrewVehicle || (CrewCanMove && VehicleCrew?.HasGunner == true);
          private float EffectiveDamage(bool marked) => IsHunterRobot
-@@
+             ? PoliticsRules.HunterRobotDamage * (marked ? Rules.ProbeDamageMultiplier : 1f)
+             : Rules.MobileDamage(Role, marked);
+@@ -40,7 +50,7 @@
+         private bool HostileSettlementCombatant => Rules.MobileArmed(Role) && Spawned && !Destroyed && !Dead && !Downed
+             && Faction != null && Faction != Faction.OfPlayer && Faction.HostileTo(Faction.OfPlayer)
+             && Map != null && Map.mapPawns.AllPawnsSpawned.Any(p => p != this && !p.Dead && p.Faction == Faction.OfPlayer);
 -        private bool CanRunDroidAI => Operational || HostileSettlementCombatant;
 +        private bool CanRunDroidAI => (Operational || HostileSettlementCombatant) && CrewCanMove;
-@@
+@@ -356,6 +366,7 @@
                  case DroidRole.Combat:
                  case DroidRole.Walker:
 +                    if (!CrewCanFire) break;
                      // Armed companion droids defend their owner even when the owner is not drafted.
+                     // Requiring Drafted here made them stand idle during ordinary colony raids.
