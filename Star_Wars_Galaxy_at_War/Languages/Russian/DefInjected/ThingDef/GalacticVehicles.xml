@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SW_RepulsorTank.label>репульсорный танк</SW_RepulsorTank.label>
+  <SW_RepulsorTank.description>Пилотируемая репульсорная боевая машина. Для движения требуется водитель, для стрельбы — наводчик.</SW_RepulsorTank.description>
+  <SW_PilotedWalker.label>пилотируемый шагоход</SW_PilotedWalker.label>
+  <SW_PilotedWalker.description>Тяжёлый пилотируемый шагоход. Для движения требуется пилот, для стрельбы — наводчик.</SW_PilotedWalker.description>
+</LanguageData>

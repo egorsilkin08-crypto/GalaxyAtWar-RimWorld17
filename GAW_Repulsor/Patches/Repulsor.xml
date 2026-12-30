@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+ <Operation Class="PatchOperationReplace">
+  <xpath>Defs/PawnKindDef[defName="SW_RepulsorTankKind"]/lifeStages/li/bodyGraphicData/texPath</xpath>
+  <value><texPath>SWGAWRepulsor/HoverTank</texPath></value>
+ </Operation>
+</Patch>

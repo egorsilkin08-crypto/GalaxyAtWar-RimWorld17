@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>SW_BoardVehicle</defName>
+    <driverClass>SWGalactic.JobDriver_BoardVehicle</driverClass>
+    <reportString>посадка в технику.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnExpire>false</checkOverrideOnExpire>
+  </JobDef>
+</Defs>
