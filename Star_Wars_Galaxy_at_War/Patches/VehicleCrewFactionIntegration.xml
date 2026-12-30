@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="SW_FactionDominion"]/pawnGroupMakers/li[kindDef="Combat"]/options</xpath>
+    <value>
+      <SW_RepulsorTankKind>1</SW_RepulsorTankKind>
+      <SW_PilotedWalkerKind>1</SW_PilotedWalkerKind>
+    </value>
+  </Operation>
+</Patch>
