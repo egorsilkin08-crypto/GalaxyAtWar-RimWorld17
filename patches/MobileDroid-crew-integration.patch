@@ -1,39 +1,89 @@
+--- a/Star_Wars_Galaxy_at_War/Source/Rules.cs
++++ b/Star_Wars_Galaxy_at_War/Source/Rules.cs
+@@ -36,7 +36,9 @@
+         Repair,
+         Combat,
+         Walker,
+-        Probe
++        Probe,
++        Tank,
++        PilotedWalker
+@@ -155,7 +157,7 @@
+-        public static int MobileActionInterval(DroidRole role) => role switch { DroidRole.Combat=>300,DroidRole.Walker=>300,_=>750 };
++        public static int MobileActionInterval(DroidRole role) => role switch { DroidRole.Combat=>300,DroidRole.Walker=>300,DroidRole.Tank=>300,DroidRole.PilotedWalker=>300,_=>750 };
+@@ -168,18 +170,21 @@
+             DroidRole.Research => "SW_ResearchDroid", DroidRole.Repair => "SW_RepairDroid",
+             DroidRole.Combat => "SW_CombatDroid", DroidRole.Walker => "SW_WalkerDroid",
+-            DroidRole.Probe => "SW_ProbeDroid", _ => null
++            DroidRole.Probe => "SW_ProbeDroid", DroidRole.Tank => "SW_RepulsorTankModule",
++            DroidRole.PilotedWalker => "SW_PilotedWalkerModule", _ => null
+         };
+         public static string DroidKind(DroidRole role) => role switch
+         { DroidRole.Research=>"SW_MobileKindResearch", DroidRole.Repair=>"SW_MobileKindRepair",
+             DroidRole.Combat=>"SW_MobileKindCombat", DroidRole.Walker=>"SW_MobileKindWalker",
+-            DroidRole.Probe=>"SW_MobileKindProbe", _=>null };
+-        public static bool MobileArmed(DroidRole role) => role == DroidRole.Combat || role == DroidRole.Walker;
+-        public static float MobileRange(DroidRole role) => role == DroidRole.Walker ? 12 : role == DroidRole.Combat ? 10 : role == DroidRole.Repair ? 12 : 0;
+-        public static int MobileDamage(DroidRole role) => role == DroidRole.Walker ? 14 : role == DroidRole.Combat ? 9 : 0;
++            DroidRole.Probe=>"SW_MobileKindProbe", DroidRole.Tank=>"SW_RepulsorTankKind",
++            DroidRole.PilotedWalker=>"SW_PilotedWalkerKind", _=>null };
++        public static bool MobileArmed(DroidRole role) => role == DroidRole.Combat || role == DroidRole.Walker || role == DroidRole.Tank || role == DroidRole.PilotedWalker;
++        public static float MobileRange(DroidRole role) => role == DroidRole.Walker || role == DroidRole.PilotedWalker ? 12 : role == DroidRole.Tank ? 11 : role == DroidRole.Combat ? 10 : role == DroidRole.Repair ? 12 : 0;
++        public static int MobileDamage(DroidRole role) => role == DroidRole.Walker || role == DroidRole.PilotedWalker ? 14 : role == DroidRole.Tank ? 12 : role == DroidRole.Combat ? 9 : 0;
+@@ -181,7 +186,8 @@
+-            count >= 0 && count < MobileDroidLimit && DroidModule(role) != null && research && (role != DroidRole.Walker || war);
++            count >= 0 && count < MobileDroidLimit && DroidModule(role) != null && research &&
++            (role != DroidRole.Walker && role != DroidRole.Tank && role != DroidRole.PilotedWalker || war);
+--- a/Star_Wars_Galaxy_at_War/Source/State.cs
++++ b/Star_Wars_Galaxy_at_War/Source/State.cs
+@@ -31,6 +31,7 @@
+         public int researchDroids, repairDroids, combatDroids, walkerDroids;
++        public int tankDroids, pilotedWalkerDroids;
+@@ -39,17 +40,19 @@
+-        { DroidRole.Research=>researchDroids, DroidRole.Repair=>repairDroids, DroidRole.Combat=>combatDroids, DroidRole.Walker=>walkerDroids,_=>0 };
++        { DroidRole.Research=>researchDroids, DroidRole.Repair=>repairDroids, DroidRole.Combat=>combatDroids,
++          DroidRole.Walker=>walkerDroids, DroidRole.Tank=>tankDroids, DroidRole.PilotedWalker=>pilotedWalkerDroids,_=>0 };
+@@ -46,7 +48,8 @@
+-                case DroidRole.Combat:combatDroids--;break;case DroidRole.Walker:walkerDroids--;break;}
++                case DroidRole.Combat:combatDroids--;break;case DroidRole.Walker:walkerDroids--;break;
++                case DroidRole.Tank:tankDroids--;break;case DroidRole.PilotedWalker:pilotedWalkerDroids--;break;}
+@@ -52,7 +55,7 @@
+-        public int Droids => researchDroids + repairDroids + combatDroids + walkerDroids + LiveDroids.Count();
++        public int Droids => researchDroids + repairDroids + combatDroids + walkerDroids + tankDroids + pilotedWalkerDroids + LiveDroids.Count();
+@@ -93,6 +96,8 @@
+             Scribe_Values.Look(ref walkerDroids, "walkerDroids");
++            Scribe_Values.Look(ref tankDroids, "swTankDroids");
++            Scribe_Values.Look(ref pilotedWalkerDroids, "swPilotedWalkerDroids");
+@@ -654,8 +659,7 @@
+-                droid.order = (role == DroidRole.Combat || role == DroidRole.Walker)
+-                    ? DroidOrder.Patrol : DroidOrder.Follow;
++                droid.order = Rules.MobileArmed(role) ? DroidOrder.Patrol : DroidOrder.Follow;
 --- a/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
 +++ b/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
-@@ -25,13 +25,19 @@
-             "SW_MobileResearch" => DroidRole.Research,
+@@ -26,11 +26,17 @@
              "SW_MobileRepair" => DroidRole.Repair,
              "SW_MobileCombat" => DroidRole.Combat,
              "SW_MobileWalker" => DroidRole.Walker,
-+            "SW_RepulsorTank" => DroidRole.Combat,
-+            "SW_PilotedWalker" => DroidRole.Walker,
++            "SW_RepulsorTank" => DroidRole.Tank,
++            "SW_PilotedWalker" => DroidRole.PilotedWalker,
              _ => DroidRole.Probe
          };
-         private bool IsHunterRobot => kindDef?.defName == "SW_MobileKindHunterRobot";
-         private float EffectiveRange => IsHunterRobot ? PoliticsRules.HunterRobotRange : Rules.MobileRange(Role);
+@@ -31,6 +37,10 @@
          private int EffectiveInterval => IsHunterRobot ? PoliticsRules.HunterRobotInterval : Rules.MobileActionInterval(Role);
 +        private CompVehicleCrew VehicleCrew => this.GetComp<CompVehicleCrew>();
 +        private bool IsCrewVehicle => def?.defName == "SW_RepulsorTank" || def?.defName == "SW_PilotedWalker";
 +        private bool CrewCanMove => !IsCrewVehicle || VehicleCrew?.HasRequiredOperator == true;
 +        private bool CrewCanFire => !IsCrewVehicle || (CrewCanMove && VehicleCrew?.HasGunner == true);
-         private float EffectiveDamage(bool marked) => IsHunterRobot
-             ? PoliticsRules.HunterRobotDamage * (marked ? Rules.ProbeDamageMultiplier : 1f)
-             : Rules.MobileDamage(Role, marked);
-@@ -39,9 +45,9 @@
-         // player settlement patrol autonomously. Utility and probe droids are excluded.
-         private bool HostileSettlementCombatant => Rules.MobileArmed(Role) && Spawned && !Destroyed && !Dead && !Downed
-             && Faction != null && Faction != Faction.OfPlayer && Faction.HostileTo(Faction.OfPlayer)
-             && Map != null && Map.mapPawns.AllPawnsSpawned.Any(p => p != this && !p.Dead && p.Faction == Faction.OfPlayer);
+@@ -43,7 +53,7 @@
 -        private bool CanRunDroidAI => Operational || HostileSettlementCombatant;
 +        private bool CanRunDroidAI => (Operational || HostileSettlementCombatant) && CrewCanMove;
-         public bool OwnerHere => owner != null && owner.Spawned && !owner.Dead && !owner.Destroyed && owner.Faction == Faction.OfPlayer && owner.Map == Map;
- 
-         public override void SpawnSetup(Map map, bool respawningAfterLoad)
-@@ -185,13 +191,14 @@
-                 }));
-             }
-             if (Rules.MobileArmed(Role))
-                 options.Add(new FloatMenuOption("Атаковать выбранную цель", () => BeginAttackTargeting()));
+@@ -87,7 +97,7 @@
+-            if (Role == DroidRole.Walker)
++            if (Role == DroidRole.Walker || Role == DroidRole.PilotedWalker)
+@@ -176,7 +186,7 @@
+-            if (Role == DroidRole.Combat || Role == DroidRole.Walker)
++            if (Rules.MobileArmed(Role))
+@@ -186,11 +196,12 @@
 -            options.Add(new FloatMenuOption("Свернуть в модуль", () =>
 -            {
 -                if (!GalacticGame.TryFoldMobile(this))
@@ -45,22 +95,33 @@
 +                    if (!GalacticGame.TryFoldMobile(this))
 +                        Reject("Не удалось свернуть дроида: он повреждён или место недоступно.");
 +                }));
-             Find.WindowStack.Add(new FloatMenu(options));
-         }
- 
-@@ -242,8 +249,9 @@
-                 yield break;
-             }
+@@ -243,6 +254,7 @@
              if (!Operational) yield break;
  
 +            foreach (var gizmo in base.GetGizmos()) yield return gizmo;
              yield return new Command_Action
-             {
-                 defaultLabel = "Управление дроидом",
-@@ -354,8 +362,9 @@
-                     if(b!=null)b.HitPoints=Math.Min(b.MaxHitPoints,b.HitPoints+Rules.MobileBuildingRepair);
-                     break;
+@@ -252,7 +264,7 @@
+-        public bool CanFold => Operational && health!=null
++        public bool CanFold => !IsCrewVehicle && Operational && health!=null
+@@ -355,6 +367,9 @@
                  case DroidRole.Combat:
                  case DroidRole.Walker:
++                case DroidRole.Tank:
++                case DroidRole.PilotedWalker:
 +                    if (!CrewCanFire) break;
-                     // Armed companion droids defend their owner even when the owner is not drafted.
+@@ -365,7 +380,7 @@
+-                        LaserTraces.Fire(this, foe, Role == DroidRole.Walker);
++                        LaserTraces.Fire(this, foe, Role == DroidRole.Walker || Role == DroidRole.PilotedWalker);
+--- a/Star_Wars_Galaxy_at_War/Source/ColonyDialog.cs
++++ b/Star_Wars_Galaxy_at_War/Source/ColonyDialog.cs
+@@ -140,17 +140,17 @@
+-            string[] names = { "Научный дроид", "Ремонтный дроид", "Боевой дроид", "Шагоход", "Разведывательный зонд" };
+-            string[] details = { "Следует за владельцем и помогает текущему исследованию.", "Восстанавливает 5 прочности здания или 4 ед. повреждения дружественного дроида в пределах 12 клеток.", "Стреляет по выбранному врагу или защищает мобилизованного владельца: 9 урона раз в 5 с, 10 клеток.", "Мобильный тяжёлый дроид: 14 урона раз в 5 с, дальность 12 клеток.", "Быстрый разведчик без оружия. Видимые им враги в 9 клетках получают на 20% больше урона от мобильных боевых дроидов. Бонус не суммируется." };
++            string[] names = { "Научный дроид", "Ремонтный дроид", "Боевой дроид", "Шагоход", "Разведывательный зонд", "Репульсорный танк", "Пилотируемый шагоход" };
++            string[] details = { "Следует за владельцем и помогает текущему исследованию.", "Восстанавливает 5 прочности здания или 4 ед. повреждения дружественного дроида в пределах 12 клеток.", "Стреляет по выбранному врагу или защищает мобилизованного владельца: 9 урона раз в 5 с, 10 клеток.", "Мобильный тяжёлый дроид: 14 урона раз в 5 с, дальность 12 клеток.", "Быстрый разведчик без оружия. Видимые им враги в 9 клетках получают на 20% больше урона от мобильных боевых дроидов. Бонус не суммируется.", "Трёхместная машина: водитель, наводчик и командир. Движение и стрельба требуют экипаж.", "Тяжёлый шагоход: пилот, наводчик и оператор систем. Движение и стрельба требуют экипаж." };
+@@ -150,7 +150,7 @@
+-                string reason=Busy(s) ?? Research("SW_DroidEngineering") ?? (role==DroidRole.Walker?Research("SW_WarEngineering"):null)
++                string reason=Busy(s) ?? Research("SW_DroidEngineering") ?? ((role==DroidRole.Walker || role==DroidRole.Tank || role==DroidRole.PilotedWalker)?Research("SW_WarEngineering"):null)
+@@ -153,7 +153,7 @@
+-                if(count>0)view.ActionRow("Свернуть","Возвращает только исправного дроида на его текущей клетке. Повреждённые или отсутствующие на карте не сворачиваются.",()=>G.RecoverDroid(s,role),Busy(s));
++                if(count>0 && role!=DroidRole.Tank && role!=DroidRole.PilotedWalker)view.ActionRow("Свернуть","Возвращает только исправного дроида на его текущей клетке. Повреждённые или отсутствующие на карте не сворачиваются.",()=>G.RecoverDroid(s,role),Busy(s));
