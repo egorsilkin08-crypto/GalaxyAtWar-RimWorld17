@@ -1,18 +1,13 @@
-diff --git a/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs b/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
 --- a/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
 +++ b/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs
-@@ -23,11 +23,17 @@
-         public DroidRole Role => def?.defName switch
-         {
-+            "SW_RepulsorTank" => DroidRole.Combat,
-+            "SW_PilotedWalker" => DroidRole.Walker,
-             "SW_MobileResearch" => DroidRole.Research,
+@@ -26,11 +26,17 @@
              "SW_MobileRepair" => DroidRole.Repair,
              "SW_MobileCombat" => DroidRole.Combat,
              "SW_MobileWalker" => DroidRole.Walker,
++            "SW_RepulsorTank" => DroidRole.Combat,
++            "SW_PilotedWalker" => DroidRole.Walker,
              _ => DroidRole.Probe
          };
-@@ -31,13 +37,17 @@
          private bool IsHunterRobot => kindDef?.defName == "SW_MobileKindHunterRobot";
          private float EffectiveRange => IsHunterRobot ? PoliticsRules.HunterRobotRange : Rules.MobileRange(Role);
          private int EffectiveInterval => IsHunterRobot ? PoliticsRules.HunterRobotInterval : Rules.MobileActionInterval(Role);
@@ -23,15 +18,35 @@ diff --git a/Star_Wars_Galaxy_at_War/Source/MobileDroid.cs b/Star_Wars_Galaxy_at
          private float EffectiveDamage(bool marked) => IsHunterRobot
              ? PoliticsRules.HunterRobotDamage * (marked ? Rules.ProbeDamageMultiplier : 1f)
              : Rules.MobileDamage(Role, marked);
-@@ -40,7 +50,7 @@
+@@ -40,7 +46,7 @@
          private bool HostileSettlementCombatant => Rules.MobileArmed(Role) && Spawned && !Destroyed && !Dead && !Downed
              && Faction != null && Faction != Faction.OfPlayer && Faction.HostileTo(Faction.OfPlayer)
              && Map != null && Map.mapPawns.AllPawnsSpawned.Any(p => p != this && !p.Dead && p.Faction == Faction.OfPlayer);
 -        private bool CanRunDroidAI => Operational || HostileSettlementCombatant;
 +        private bool CanRunDroidAI => (Operational || HostileSettlementCombatant) && CrewCanMove;
-@@ -356,6 +366,7 @@
+         public bool OwnerHere => owner != null && owner.Spawned && !owner.Dead && !owner.Destroyed && owner.Faction == Faction.OfPlayer && owner.Map == Map;
+ 
+         public override void SpawnSetup(Map map, bool respawningAfterLoad)
+@@ -186,11 +192,12 @@
+             }
+             if (Rules.MobileArmed(Role))
+                 options.Add(new FloatMenuOption("Атаковать выбранную цель", () => BeginAttackTargeting()));
+-            options.Add(new FloatMenuOption("Свернуть в модуль", () =>
+-            {
+-                if (!GalacticGame.TryFoldMobile(this))
+-                    Reject("Не удалось свернуть дроида: он повреждён или место недоступно.");
+-            }));
++            if (!IsCrewVehicle)
++                options.Add(new FloatMenuOption("Свернуть в модуль", () =>
++                {
++                    if (!GalacticGame.TryFoldMobile(this))
++                        Reject("Не удалось свернуть дроида: он повреждён или место недоступно.");
++                }));
+             Find.WindowStack.Add(new FloatMenu(options));
+         }
+ 
+@@ -355,6 +362,7 @@
                  case DroidRole.Combat:
                  case DroidRole.Walker:
 +                    if (!CrewCanFire) break;
                      // Armed companion droids defend their owner even when the owner is not drafted.
-                     // Requiring Drafted here made them stand idle during ordinary colony raids.
