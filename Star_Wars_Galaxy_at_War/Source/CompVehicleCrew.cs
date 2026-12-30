@@ -63,7 +63,7 @@ namespace SWGalactic
             yield return new Command_Action {
                 defaultLabel = "Экипаж",
                 defaultDesc = "Посадка, назначение должностей и высадка экипажа.",
-                icon = TexCommand.GatherSpot,
+                icon = TexCommand.Attack,
                 action = OpenMenu
             };
         }
@@ -148,10 +148,14 @@ namespace SWGalactic
             pawn.DeSpawn();
             if (!innerContainer.TryAdd(pawn))
             {
-                IntVec3 restore = oldCell;
-                if (!restore.IsValid || !restore.InBounds(map) || !restore.Standable(map))
-                    CellFinder.TryFindRandomCellNear(parent.Position, map, 5, c => c.Standable(map), out restore);
-                if (restore.IsValid) GenSpawn.Spawn(pawn, restore, map);
+                IntVec3 restore = IntVec3.Invalid;
+                if (oldCell.IsValid && oldCell.InBounds(map) && oldCell.Standable(map))
+                    restore = oldCell;
+                else if (!CellFinder.TryFindRandomCellNear(parent.Position, map, 5,
+                    c => c.InBounds(map) && c.Standable(map), out restore))
+                    CellFinder.TryFindRandomCell(map, c => c.InBounds(map) && c.Standable(map), out restore);
+                if (restore.IsValid && restore.InBounds(map) && restore.Standable(map))
+                    GenSpawn.Spawn(pawn, restore, map);
                 Reject("Не удалось поместить пешку в отсек экипажа.");
                 return false;
             }
@@ -213,6 +217,9 @@ namespace SWGalactic
                 bool found = CellFinder.TryFindRandomCellNear(parent.Position, previousMap, 8,
                     c => c.InBounds(previousMap) && c.Standable(previousMap), out IntVec3 cell);
                 if (!found) found = CellFinder.TryFindRandomCell(previousMap, c => c.Standable(previousMap), out cell);
+                if (!found)
+                    found = CellFinder.TryFindRandomCell(previousMap,
+                        c => c.InBounds(previousMap) && c.Standable(previousMap), out cell);
                 if (found && innerContainer.Remove(p))
                 {
                     ClearRole(p);
