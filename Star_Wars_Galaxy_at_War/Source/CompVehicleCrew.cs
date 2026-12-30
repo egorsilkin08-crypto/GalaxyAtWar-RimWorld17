@@ -31,6 +31,49 @@ namespace SWGalactic
             innerContainer ??= new ThingOwner<Pawn>(this, LookMode.Deep);
         }
 
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            // Hostile faction vehicles receive an internal crew at first spawn.
+            // Player vehicles remain empty and are crewed through the boarding gizmo.
+            if (respawningAfterLoad || parent.Faction == null || parent.Faction == Faction.OfPlayer
+                || !parent.Faction.HostileTo(Faction.OfPlayer) || Count > 0)
+                return;
+
+            if (Props.vehicleType == "Walker")
+            {
+                AddGeneratedCrew(VehicleCrewRole.Pilot);
+                AddGeneratedCrew(VehicleCrewRole.Gunner);
+                if (Props.capacity > 2) AddGeneratedCrew(VehicleCrewRole.SystemsOperator);
+            }
+            else
+            {
+                AddGeneratedCrew(VehicleCrewRole.Driver);
+                AddGeneratedCrew(VehicleCrewRole.Gunner);
+                if (Props.capacity > 2) AddGeneratedCrew(VehicleCrewRole.Commander);
+            }
+        }
+
+        private void AddGeneratedCrew(VehicleCrewRole role)
+        {
+            Pawn crewPawn = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, parent.Faction);
+            if (crewPawn == null) return;
+            if (!innerContainer.TryAdd(crewPawn))
+            {
+                crewPawn.Destroy(DestroyMode.Vanish);
+                return;
+            }
+            switch (role)
+            {
+                case VehicleCrewRole.Driver: driver = crewPawn; break;
+                case VehicleCrewRole.Pilot: pilot = crewPawn; break;
+                case VehicleCrewRole.Gunner: gunner = crewPawn; break;
+                case VehicleCrewRole.Commander: commander = crewPawn; break;
+                case VehicleCrewRole.SystemsOperator: systemsOperator = crewPawn; break;
+            }
+        }
+
         public override void PostExposeData()
         {
             base.PostExposeData();
