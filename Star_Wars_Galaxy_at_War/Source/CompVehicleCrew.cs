@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace SWGalactic
 {
@@ -80,7 +81,7 @@ namespace SWGalactic
             {
                 var candidates = parent.Map.mapPawns.FreeColonistsSpawned
                     .Where(p => p != null && p.Spawned && p.Map == parent.Map && !p.Dead && !p.Downed
-                        && p.Position.DistanceTo(parent.Position) <= 3f && !IsHeld(p));
+                        && p.Faction == parent.Faction && !p.InMentalState && p.Position.DistanceTo(parent.Position) <= 3f && !IsHeld(p));
                 foreach (Pawn p in candidates)
                 {
                     Pawn captured = p;
@@ -107,7 +108,7 @@ namespace SWGalactic
             else
             {
                 if (!IsAssigned(driver)) yield return VehicleCrewRole.Driver;
-                if (!IsActive(gunner)) yield return VehicleCrewRole.Gunner;
+                if (!IsAssigned(gunner)) yield return VehicleCrewRole.Gunner;
                 if (!IsAssigned(commander) && Props.capacity > 2) yield return VehicleCrewRole.Commander;
             }
         }
