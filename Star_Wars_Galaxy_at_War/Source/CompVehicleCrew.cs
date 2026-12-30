@@ -88,7 +88,7 @@ namespace SWGalactic
                     {
                         VehicleCrewRole chosen = role;
                         options.Add(new FloatMenuOption("Посадить " + p.LabelShort + " — " + RoleName(role),
-                            () => Board(captured, chosen)));
+                            () => StartBoardingJob(captured, chosen)));
                     }
                 }
             }
@@ -119,14 +119,29 @@ namespace SWGalactic
         };
         private bool IsHeld(Pawn p) => innerContainer != null && innerContainer.Contains(p);
 
-        private void Board(Pawn pawn, VehicleCrewRole role)
+        private void StartBoardingJob(Pawn pawn, VehicleCrewRole role)
         {
-            if (pawn == null || !parent.Spawned || !pawn.Spawned || pawn.Map != parent.Map
-                || pawn.Faction != parent.Faction || pawn.Dead || pawn.Downed
-                || pawn.InMentalState || Count >= Props.capacity || IsHeld(pawn)
-                || !AvailableRoles().Contains(role))
+            if (!CanBoard(pawn, role))
             { Reject("Посадка невозможна: место занято или пешка недоступна."); return; }
+            JobDef jobDef = DefDatabase<JobDef>.GetNamedSilentFail("SW_BoardVehicle");
+            if (jobDef == null) { Reject("Не найдено задание посадки в технику."); return; }
+            Job job = JobMaker.MakeJob(jobDef, parent);
+            job.count = (int)role;
+            pawn.jobs.TryTakeOrderedJob(job);
+        }
 
+        public bool CanBoard(Pawn pawn, VehicleCrewRole role)
+        {
+            return pawn != null && parent.Spawned && pawn.Spawned && pawn.Map == parent.Map
+                && pawn.Faction == parent.Faction && !pawn.Dead && !pawn.Downed
+                && !pawn.InMentalState && Count < Props.capacity && !IsHeld(pawn)
+                && AvailableRoles().Contains(role);
+        }
+
+        public bool TryBoard(Pawn pawn, VehicleCrewRole role)
+        {
+            if (!CanBoard(pawn, role) || pawn.Position.DistanceTo(parent.Position) > 1.5f)
+                return false;
             Map map = pawn.Map;
             IntVec3 oldCell = pawn.Position;
             pawn.DeSpawn();
@@ -137,7 +152,7 @@ namespace SWGalactic
                     CellFinder.TryFindRandomCellNear(parent.Position, map, 5, c => c.Standable(map), out restore);
                 if (restore.IsValid) GenSpawn.Spawn(pawn, restore, map);
                 Reject("Не удалось поместить пешку в отсек экипажа.");
-                return;
+                return false;
             }
             switch (role) {
                 case VehicleCrewRole.Driver: driver = pawn; break;
@@ -148,6 +163,7 @@ namespace SWGalactic
             }
             Messages.Message(pawn.LabelShort + " занял место: " + RoleName(role) + ".",
                 new LookTargets(parent), MessageTypeDefOf.PositiveEvent, false);
+            return true;
         }
 
         private void Eject(Pawn pawn)
