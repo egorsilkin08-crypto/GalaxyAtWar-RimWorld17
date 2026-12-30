@@ -253,8 +253,11 @@ namespace SWGalactic
 
         public override void PostDestroy(DestroyMode mode, Map previousMap)
         {
-            base.PostDestroy(mode, previousMap);
-            if (innerContainer == null || previousMap == null) return;
+            if (innerContainer == null || previousMap == null)
+            {
+                base.PostDestroy(mode, previousMap);
+                return;
+            }
             foreach (Pawn p in innerContainer.ToList())
             {
                 bool found = CellFinder.TryFindRandomCellNear(parent.Position, previousMap, 8,
@@ -268,7 +271,13 @@ namespace SWGalactic
                     ClearRole(p);
                     GenSpawn.Spawn(p, cell, previousMap);
                 }
+                else if (!found)
+                {
+                    // Never destroy or discard an occupant if the map has no safe cell.
+                    Log.Error("[Galaxy at War] Could not find an ejection cell for vehicle crew pawn " + p);
+                }
             }
+            base.PostDestroy(mode, previousMap);
         }
     }
 }
