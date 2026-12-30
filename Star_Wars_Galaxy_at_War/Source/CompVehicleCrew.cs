@@ -122,7 +122,8 @@ namespace SWGalactic
         private void Board(Pawn pawn, VehicleCrewRole role)
         {
             if (pawn == null || !parent.Spawned || !pawn.Spawned || pawn.Map != parent.Map
-                || pawn.Dead || pawn.Downed || Count >= Props.capacity || IsHeld(pawn)
+                || pawn.Faction != parent.Faction || pawn.Dead || pawn.Downed
+                || pawn.InMentalState || Count >= Props.capacity || IsHeld(pawn)
                 || !AvailableRoles().Contains(role))
             { Reject("Посадка невозможна: место занято или пешка недоступна."); return; }
 
@@ -156,8 +157,11 @@ namespace SWGalactic
                 c => c.InBounds(parent.Map) && c.Standable(parent.Map) && c.GetEdifice(parent.Map) == null,
                 out IntVec3 cell))
             { Reject("Нет свободной клетки для высадки; экипаж остаётся внутри."); return; }
-            ClearRole(pawn);
-            if (innerContainer.Remove(pawn)) GenSpawn.Spawn(pawn, cell, parent.Map);
+            if (innerContainer.Remove(pawn))
+            {
+                ClearRole(pawn);
+                GenSpawn.Spawn(pawn, cell, parent.Map);
+            }
         }
 
         private void ClearRole(Pawn p)
@@ -192,7 +196,11 @@ namespace SWGalactic
                 bool found = CellFinder.TryFindRandomCellNear(parent.Position, previousMap, 8,
                     c => c.InBounds(previousMap) && c.Standable(previousMap), out IntVec3 cell);
                 if (!found) found = CellFinder.TryFindRandomCell(previousMap, c => c.Standable(previousMap), out cell);
-                if (found) { ClearRole(p); if (innerContainer.Remove(p)) GenSpawn.Spawn(p, cell, previousMap); }
+                if (found && innerContainer.Remove(p))
+                {
+                    ClearRole(p);
+                    GenSpawn.Spawn(p, cell, previousMap);
+                }
             }
         }
     }
