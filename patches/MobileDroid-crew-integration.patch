@@ -50,3 +50,11 @@
                  case DroidRole.Walker:
 +                    if (!CrewCanFire) break;
                      // Armed companion droids defend their owner even when the owner is not drafted.
+@@ -204,6 +204,7 @@
+             }
+             if (!Operational) yield break;
+ 
++            foreach (var gizmo in base.GetGizmos()) yield return gizmo;
+             yield return new Command_Action
+             {
+                 defaultLabel = "Управление дроидом",
