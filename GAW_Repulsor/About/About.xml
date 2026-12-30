@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Galaxy at War — Репульсорный танк</name>
+  <author>Galaxy at War</author>
+  <packageId>GAW.Repulsor</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Необязательный графический модуль для пилотируемого репульсорного танка Galaxy at War. Добавляет текстуры танка отдельному SW_RepulsorTankKind и не меняет обычных боевых дроидов.</description>
+  <modDependencies>
+    <li><packageId>OpenAI.StarWarsGalaxyAtWar</packageId><displayName>Galaxy at War</displayName></li>
+  </modDependencies>
+  <loadAfter><li>OpenAI.StarWarsGalaxyAtWar</li></loadAfter>
+</ModMetaData>
