@@ -2,27 +2,27 @@
 
 Branch: `feature/vehicle-crew-1.9.3`
 
-## Current overlay files
-- `Star_Wars_Galaxy_at_War/Source/CompVehicleCrew.cs`: crew holder, role assignment, inspect/gizmo UI, boarding validation, ejection and destruction recovery.
-- `Star_Wars_Galaxy_at_War/Source/JobDriver_BoardVehicle.cs`: reserved approach job; boarding only after reaching the vehicle.
-- `Star_Wars_Galaxy_at_War/Defs/VehicleCrewJobs.xml`: `SW_BoardVehicle` JobDef.
-- `Star_Wars_Galaxy_at_War/Defs/GalacticVehicles.xml`: distinct tank and piloted walker defs/kinds.
-- `Star_Wars_Galaxy_at_War/Languages/Russian/DefInjected/ThingDef/GalacticVehicles.xml` and `PawnKindDef/GalacticVehicles.xml`: Russian labels.
-- `GAW_Repulsor/About/About.xml` and `Patches/Repulsor.xml`: optional graphic add-on targets only the dedicated tank kind.
-- `patches/MobileDroid-crew-integration.patch`: source hunk to add role mapping, operator gating and disable fold-up for crew vehicles.
+## Added overlay files
+- `Source/CompVehicleCrew.cs`: holder, role assignments, selected-vehicle gizmo, inspection text, boarding validation, ejection and destruction recovery.
+- `Source/JobDriver_BoardVehicle.cs`: reserved approach job; a pawn only enters after reaching the vehicle.
+- `Defs/VehicleCrewJobs.xml`: `SW_BoardVehicle` JobDef.
+- `Defs/GalacticVehicles.xml`: new independent `SW_RepulsorTank` and `SW_PilotedWalker` ThingDefs/PawnKindDefs.
+- Russian ThingDef and PawnKindDef translations.
+- Repulsor add-on metadata and texture patch now target only `SW_RepulsorTankKind`.
+- `patches/MobileDroid-crew-integration.patch`: role mapping, operator movement gate, gunner fire gate, removal of unsafe fold-up for vehicles, and inclusion of component gizmos.
 
-## Verified source facts
-The supplied 1.9.3 archive defines `SW_MobileCombat` and `SW_MobileWalker` as autonomous `SWGalactic.MobileDroid` pawns. The existing Repulsor patch originally changed the generic combat pawn kind's texture. This overlay adds separate DefNames and leaves the original droid Defs untouched.
+## Source-based checks completed
+- The exact 1.9.3 `MobileDroid.cs` was extracted from the user-provided archive.
+- The integration patch was regenerated from that exact file and passed `patch --dry-run -p1`.
+- The new vehicle XML files and language XML files were parsed successfully in the local validation pass.
+- Existing `SW_MobileCombat` and `SW_MobileWalker` DefNames remain unchanged; vehicles have separate DefNames.
+- Core tank Def uses a core texture path; the optional Repulsor add-on changes only the dedicated tank kind.
 
-## Not yet build-ready
-The GitHub `main` branch does not contain the unpacked 1.9.3 source tree or its project references; it contains only older archives and workflow files. The overlay therefore cannot be compiled as a standalone checkout. The integration patch has not been applied to the full `MobileDroid.cs` in GitHub, and no DLL has been built or tested in RimWorld.
+## Release blockers
+- The GitHub `main` branch does not contain the unpacked 1.9.3 source tree, so this branch is still an overlay, not a complete checkout.
+- The integration patch has not been applied to the full `MobileDroid.cs` in GitHub.
+- The new PawnKindDefs do not yet have a player-facing module/production/deployment path.
+- No .NET SDK, RimWorld reference assemblies, or game runtime is available in this execution environment. No DLL compile or in-game simulation has been performed.
+- Runtime checks remain necessary for boarding interruption, save/load, map transfer, death/destruction recovery, combat gating, and ordinary autonomous droid regression.
 
-## Required before release
-1. Import the exact 1.9.3 source tree and project assets into the branch.
-2. Apply and review `MobileDroid-crew-integration.patch` against that exact `MobileDroid.cs`.
-3. Compile against RimWorld 1.7 references with warnings treated as errors.
-4. Fix any compiler or Def-loader errors.
-5. Add production, recruitment, faction and spawn integration for the new PawnKindDefs.
-6. Test boarding, ejection, death/destruction recovery, map transfer, save/load, combat gating and autonomous-droid regression in RimWorld 1.7.
-
-Do not merge to `main` or distribute a release DLL until these checks pass.
+Do not merge to `main` or distribute a release DLL until the source tree is imported, the patch is applied, the build passes, and in-game tests pass.
