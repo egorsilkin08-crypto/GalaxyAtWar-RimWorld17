@@ -45,12 +45,7 @@
              Find.WindowStack.Add(new FloatMenu(options));
          }
  
-@@ -355,6 +362,7 @@
-                 case DroidRole.Combat:
-                 case DroidRole.Walker:
-+                    if (!CrewCanFire) break;
-                     // Armed companion droids defend their owner even when the owner is not drafted.
-@@ -204,6 +204,7 @@
+@@ -243,6 +250,7 @@
              }
              if (!Operational) yield break;
  
@@ -58,3 +53,10 @@
              yield return new Command_Action
              {
                  defaultLabel = "Управление дроидом",
+@@ -355,6 +363,7 @@
+                     break;
+                 case DroidRole.Combat:
+                 case DroidRole.Walker:
++                    if (!CrewCanFire) break;
+                     // Armed companion droids defend their owner even when the owner is not drafted.
+                     // Requiring Drafted here made them stand idle during ordinary colony raids.
