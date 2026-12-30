@@ -1,23 +1,28 @@
-# Vehicle crew work — 1.9.3 branch status
+# Vehicle crew work — Galaxy at War 1.9.3
 
-Branch: feature/vehicle-crew-1.9.3
+Branch: `feature/vehicle-crew-1.9.3`
 
-## Committed files
-- Star_Wars_Galaxy_at_War/Source/CompVehicleCrew.cs
-- Star_Wars_Galaxy_at_War/Defs/GalacticVehicles.xml
-- GAW_Repulsor/Patches/Repulsor.xml
-- patches/MobileDroid-crew-integration.patch
+## Current overlay files
+- `Star_Wars_Galaxy_at_War/Source/CompVehicleCrew.cs`: crew holder, role assignment, inspect/gizmo UI, boarding validation, ejection and destruction recovery.
+- `Star_Wars_Galaxy_at_War/Source/JobDriver_BoardVehicle.cs`: reserved approach job; boarding only after reaching the vehicle.
+- `Star_Wars_Galaxy_at_War/Defs/VehicleCrewJobs.xml`: `SW_BoardVehicle` JobDef.
+- `Star_Wars_Galaxy_at_War/Defs/GalacticVehicles.xml`: distinct tank and piloted walker defs/kinds.
+- `Star_Wars_Galaxy_at_War/Languages/Russian/DefInjected/ThingDef/GalacticVehicles.xml` and `PawnKindDef/GalacticVehicles.xml`: Russian labels.
+- `GAW_Repulsor/About/About.xml` and `Patches/Repulsor.xml`: optional graphic add-on targets only the dedicated tank kind.
+- `patches/MobileDroid-crew-integration.patch`: source hunk to add role mapping, operator gating and disable fold-up for crew vehicles.
 
-## Important repository limitation
-The GitHub repository's main branch currently contains only legacy ZIP archives and build workflows, not the unpacked 1.9.3 source tree. Therefore this feature branch is an overlay, not a complete buildable mod checkout. The supplied 1.9.3 ZIP is the source of truth for the existing MobileDroid.cs and project files. The integration patch has not yet been applied to that file in this repository, and no DLL has been built.
+## Verified source facts
+The supplied 1.9.3 archive defines `SW_MobileCombat` and `SW_MobileWalker` as autonomous `SWGalactic.MobileDroid` pawns. The existing Repulsor patch originally changed the generic combat pawn kind's texture. This overlay adds separate DefNames and leaves the original droid Defs untouched.
 
-## Known remaining work before release
-1. Import the complete 1.9.3 source tree into this branch (or attach the 1.9.3 source archive to a GitHub release and update the build workflow to fetch that exact asset).
-2. Apply patches/MobileDroid-crew-integration.patch to Source/MobileDroid.cs.
-3. Review RimWorld 1.7 API signatures against Krafs.Rimworld.Ref 1.7.5041; compile with warnings as errors.
-4. Fix any XML Def inheritance / race requirements surfaced by the game's Def loader.
-5. Add actual production/recruitment/spawn integration for the new PawnKindDefs.
-6. Run in-game tests for boarding, ejection, death, map transfer, save/load, and ordinary autonomous droid regression.
+## Not yet build-ready
+The GitHub `main` branch does not contain the unpacked 1.9.3 source tree or its project references; it contains only older archives and workflow files. The overlay therefore cannot be compiled as a standalone checkout. The integration patch has not been applied to the full `MobileDroid.cs` in GitHub, and no DLL has been built or tested in RimWorld.
 
-## Safety
-Do not merge into main or distribute a release DLL until all six items are completed. The new vehicle defs are intentionally separate from SW_MobileCombat and SW_MobileWalker so old saves and ordinary droids retain their existing identities.
+## Required before release
+1. Import the exact 1.9.3 source tree and project assets into the branch.
+2. Apply and review `MobileDroid-crew-integration.patch` against that exact `MobileDroid.cs`.
+3. Compile against RimWorld 1.7 references with warnings treated as errors.
+4. Fix any compiler or Def-loader errors.
+5. Add production, recruitment, faction and spawn integration for the new PawnKindDefs.
+6. Test boarding, ejection, death/destruction recovery, map transfer, save/load, combat gating and autonomous-droid regression in RimWorld 1.7.
+
+Do not merge to `main` or distribute a release DLL until these checks pass.
